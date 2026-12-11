@@ -1,0 +1,93 @@
+import {
+  SITE_CONFIG,
+  buildCanonicalUrl,
+  buildOptionalOrganizationFields,
+} from '@/lib/site-config';
+
+export const ORGANIZATION_ID = `${SITE_CONFIG.canonicalUrl}/#organization`;
+export const WEBSITE_ID = `${SITE_CONFIG.canonicalUrl}/#website`;
+export const TERMSET_ID = `${SITE_CONFIG.canonicalUrl}/#termset`;
+
+export interface HowToStepInput {
+  title: string;
+  description: string;
+}
+
+export interface BreadcrumbEntryInput {
+  name: string;
+  routePath: string;
+}
+
+export function buildOrganizationNode() {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: SITE_CONFIG.brandName,
+    description:
+      'Plataforma B2B de licenciamento 1:1, comodato em 24, 36 ou 48 meses e serviços de portaria inteligente, LPR, biometria facial e IA.',
+    url: SITE_CONFIG.canonicalUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: buildCanonicalUrl('/icon'),
+    },
+    areaServed: 'BR',
+    ...buildOptionalOrganizationFields(),
+    knowsAbout: [
+      'Comodato de Hardware',
+      'Controle de Acesso',
+      'Portaria Inteligente',
+      'Visão Computacional (LPR e Biometria Facial)',
+      'Licenciamento B2B',
+      'LGPD',
+    ],
+  };
+}
+
+export function buildWebSiteNode() {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    name: SITE_CONFIG.brandName,
+    description:
+      'Plataforma B2B de licenciamento 1:1, comodato em 24, 36 ou 48 meses e serviços de portaria inteligente, LPR, biometria facial e IA.',
+    url: SITE_CONFIG.canonicalUrl,
+    inLanguage: SITE_CONFIG.locale,
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+export function buildHowToNode(
+  howToId: string,
+  name: string,
+  description: string,
+  steps: readonly HowToStepInput[],
+) {
+  return {
+    '@type': 'HowTo',
+    '@id': howToId,
+    name,
+    description,
+    step: steps.map((stepEntry, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: stepEntry.title,
+      text: stepEntry.description,
+    })),
+  };
+}
+
+export function buildBreadcrumbNode(
+  breadcrumbId: string,
+  entries: readonly BreadcrumbEntryInput[],
+) {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbId,
+    itemListElement: entries.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      ['item']: buildCanonicalUrl(crumb.routePath),
+    })),
+  };
+}

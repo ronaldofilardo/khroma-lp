@@ -1,0 +1,165 @@
+# Governança de Domínio, Crawlers, Telemetria e Integração de Leads
+# Fonte: Modern-SEO-Web-Architect + STE-DEV Trilha L (Fase 1 Elephant)
+
+project:
+  name: "Khroma Landing Page"
+  track: "L" # Site/Landing Page
+  stack_profile: "E" # Next.js App Router SSG + Server Action para lead
+  language: "pt-BR"
+
+domain:
+  canonical_url: "https://khroma.com.br"
+  canonical_status: "PLACEHOLDER_PENDENTE" # Atualizar antes do deploy de produção
+  www_policy: "non-www" # Redirecionamento 301/308: http -> https e www -> non-www
+  strict_alignment:
+    - "Edge redirect 301/308"
+    - "<link rel='canonical'>"
+    - "public/sitemap.xml (src/app/sitemap.ts)"
+    - "JSON-LD @id e url"
+    - "robots.txt Sitemap directive"
+  isolated_subdomains:
+    - url: "https://app.khroma.com.br"
+      purpose: "Khroma CRM autenticado (Trilha S)"
+      robots_policy: "Disallow: /"
+      meta_robots: "noindex, nofollow"
+
+routes:
+  - path: "/"
+    purpose: "Hub institucional com separação para Gestores, Integradores e Clientes Finais"
+    rendering: "SSG"
+    indexable: true
+  - path: "/para-gestores"
+    purpose: "Plataforma Khroma CRM para gestão regional de integradores e Distribuidor Autorizado"
+    rendering: "SSG"
+    indexable: true
+  - path: "/para-integradores"
+    purpose: "Fornecimento de equipamentos com IA embarcada, gestão de carteira/estoque e gateway Asaas"
+    rendering: "SSG"
+    indexable: true
+  - path: "/para-clientes"
+    purpose: "Atendimento regional via CPF/CNPJ para Residências, Condomínios, Empresas e Indústrias"
+    rendering: "SSG"
+    indexable: true
+  - path: "/servicos"
+    purpose: "Catálogo completo de serviços de portaria, visão computacional e vigilância perimetral"
+    rendering: "SSG"
+    indexable: true
+  - path: "/equipamentos"
+    purpose: "Equipamentos homologados em comodato B2B (24, 36 ou 48 meses) e compatibilidade"
+    rendering: "SSG"
+    indexable: true
+  - path: "/conhecimento"
+    purpose: "Base de conhecimento RAG/GEO com 11 módulos e frontmatter versionado"
+    rendering: "SSG"
+    indexable: true
+  - path: "/glossario"
+    purpose: "Glossário prático da operação Khroma com DefinedTermSet"
+    rendering: "SSG"
+    indexable: true
+  - path: "/privacidade"
+    purpose: "Política de Privacidade LGPD"
+    rendering: "SSG"
+    indexable: false # meta robots: noindex, follow
+  - path: "/termos"
+    purpose: "Termos de Uso"
+    rendering: "SSG"
+    indexable: false # meta robots: noindex, follow
+
+robots_txt:
+  preset: "PRESET_1_MAX_GEO_AEO"
+  rationale: "Site institucional/B2B buscando máxima visibilidade em buscadores tradicionais e citações em IAs ao vivo."
+  allow_assets:
+    - "/*.css$"
+    - "/*.js$"
+    - "/*.webp$"
+    - "/*.avif$"
+    - "/*.svg$"
+    - "/*.woff2$"
+  disallow_paths:
+    - "/api/"
+  bot_specific_rules:
+    Googlebot:
+      disallow: ["/api/"]
+    Bingbot:
+      disallow: ["/api/"]
+      crawl_delay: 5
+    SemrushBot:
+      disallow: ["/api/"]
+      crawl_delay: 10
+  allow_ai_search_bots:
+    - "Googlebot"
+    - "Bingbot"
+    - "OAI-SearchBot"
+    - "ChatGPT-User"
+    - "GPTBot"
+    - "Claude-SearchBot"
+    - "Claude-User"
+    - "ClaudeBot"
+    - "anthropic-ai"
+    - "PerplexityBot"
+    - "Perplexity-User"
+    - "Applebot"
+    - "Google-Extended"
+    - "DeepSeekBot"
+    - "YouBot"
+    - "MistralAI-User"
+    - "TavilyBot"
+    - "Amazonbot"
+  block_parasite_bots:
+    - "Bytespider"
+    - "MJ12bot"
+    - "DotBot"
+    - "Scrapy"
+    - "img2dataset"
+  sitemap_url: "https://khroma.com.br/sitemap.xml"
+
+llms_txt:
+  path: "/llms.txt"
+  purpose: "Manifesto Markdown na raiz resumindo entidade Khroma, hierarquia, diferenciais, URLs canônicas e limites."
+
+webmaster_verification:
+  google_search_console:
+    method: "env_meta_tag_or_static_file"
+    env_var: "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"
+    static_file_alternative: "public/google<hash>.html"
+    status: "PENDENTE_HASH_PRODUCAO"
+  bing_webmaster:
+    file: "public/BingSiteAuth.xml"
+    status: "PENDENTE_XML_PRODUCAO"
+
+telemetry:
+  enabled: false
+  decision: "OPCAO_1_SEM_GA4_V1"
+  cookie_banner_required: false
+  third_party_pixels: []
+  measurement_sources:
+    - "Google Search Console"
+    - "Bing Webmaster Tools"
+    - "Khroma CRM (leads com origin=LANDING_EXTERNAL)"
+
+lead_integration:
+  target_endpoint: "${KHROMA_CRM_URL}/api/leads/ingest"
+  http_method: "POST"
+  auth_header: "x-khroma-lead-secret"
+  server_env_vars:
+    - "KHROMA_CRM_URL"
+    - "KHROMA_LEAD_INGESTION_SECRET"
+  env_mapping: "LP: KHROMA_LEAD_INGESTION_SECRET === CRM: LEAD_INGESTION_SECRET"
+  missing_env_behavior: "fail-closed (retorna erro interno controlado na LP se KHROMA_CRM_URL ou KHROMA_LEAD_INGESTION_SECRET estiverem ausentes)"
+  forbidden_client_prefix: "NEXT_PUBLIC_" # R-31: segredo jamais exposto no bundle
+  payload_contract:
+    name: "string (trim, min 2, max 160)"
+    email: "string (trim, email, max 254)"
+    phone: "string (trim, mínimo 10 dígitos numéricos após remover máscara com DDD brasileiro válido, max 20 chars — alinhado a lead-phone-rules.ts do CRM para evitar UNROUTED silencioso)"
+    origin: "LANDING_EXTERNAL"
+    message: "string (trim, max 1000, prefixada com [Perfil: Parceiro B2B] ou [Perfil: Cliente Final])"
+  security_and_resilience:
+    validation: "Zod no servidor (Server Action) e no cliente apenas para UX"
+    honeypot_field: "companyWebsite" # campo oculto; se preenchido retorna sucesso silencioso sem enviar ao CRM
+    rate_limit_per_ip: "5 req/min"
+    rate_limit_scope: "Memória local na v1 (instância única); migrar para Redis/WAF em escala multi-instância"
+    forward_client_ip: "Extrair IP via headers() do Next.js e repassar x-forwarded-for ao CRM"
+    timeout_ms: 5000 # AbortSignal.timeout(5000)
+    max_retries: 3 # backoff exponencial apenas em falha transitória 5xx/rede
+    lgpd_consent: "Checkbox não pré-marcado obrigatório com link para /privacidade"
+    safe_logging: "correlation_id obrigatório; proibido logar e-mail ou telefone em claro"

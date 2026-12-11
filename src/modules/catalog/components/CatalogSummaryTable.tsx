@@ -1,0 +1,65 @@
+import { Container, Section } from '@/design-system';
+
+export interface CatalogTableRow {
+  code: string;
+  name: string;
+  primaryColumn: string;
+  secondaryColumn: string;
+}
+
+interface CatalogSummaryTableProps {
+  id?: string;
+  title: string;
+  subtitle: string;
+  headers: readonly [string, string, string, string];
+  rows: readonly CatalogTableRow[];
+}
+
+export function CatalogSummaryTable({
+  id,
+  title,
+  subtitle,
+  headers,
+  rows,
+}: CatalogSummaryTableProps) {
+  return (
+    <Section id={id} tone="muted" ariaLabel={title}>
+      <Container>
+        <div className="space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
+              {title}
+            </h2>
+            <p className="text-base" style={{ color: 'var(--ink-secondary)' }}>
+              {subtitle}
+            </p>
+          </div>
+          <div className="overflow-x-auto border" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--radius-md)' }}>
+            <table className="w-full border-collapse text-left text-sm" style={{ backgroundColor: 'var(--surface-card)' }}>
+              <thead style={{ backgroundColor: 'var(--surface-accent)', color: 'var(--ink-inverse)' }}>
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">{headers[0]}</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">{headers[1]}</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">{headers[2]}</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">{headers[3]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.code} className="border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <th scope="row" className="px-4 py-3 font-mono text-xs font-semibold" style={{ color: 'var(--surface-accent)' }}>
+                      {row.code}
+                    </th>
+                    <td className="px-4 py-3 font-medium" style={{ color: 'var(--ink-primary)' }}>{row.name}</td>
+                    <td className="px-4 py-3" style={{ color: 'var(--ink-secondary)' }}>{row.primaryColumn}</td>
+                    <td className="px-4 py-3" style={{ color: 'var(--ink-secondary)' }}>{row.secondaryColumn}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}

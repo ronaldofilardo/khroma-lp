@@ -1,0 +1,89 @@
+# KHROMA LP — Registro de Decisões e Escopo (STE-DEV)
+
+**Versão:** 1.0  
+**Data:** 2026-12-10  
+**Fluxo:** A — Criar do Zero  
+**Trilha:** L — Site/Landing Page (sem login, sem banco próprio, sem RBAC/RLS)  
+**Perfil de Stack:** E — Next.js App Router SSG + TypeScript `strict` + Server Action para ingestão de leads  
+**Fonte de Verdade STE-DEV:** `ste-dev` v3.4.1 (`C:\Users\ronal\.gemini\config\skills\ste-dev\`)
+
+---
+
+## 1. Brief Consolidado (Fase 0)
+
+Landing Page oficial da **Khroma**, desenvolvida em repositório separado (`c:\apps\khroma-LP`) do CRM autenticado (`c:\apps\khroma`, Trilha S).
+
+- **Modelo de Público (Híbrido):**
+  - Rota principal `/`: captação e credenciamento de **Parceiros B2B** (Integradores, Gestores e Distribuidores Autorizados) interessados em operar totens e controle de acesso em comodato com licenciamento 1:1 e cobrança automatizada.
+  - Rota dedicada `/para-clientes`: captação de **Clientes Finais** (Condomínios e Empresas) com roteamento regional automático por DDD ao Integrador credenciado.
+- **Destino único dos leads:** envio server-to-server para `POST ${KHROMA_CRM_URL}/api/leads/ingest` do Khroma CRM com header `x-khroma-lead-secret` e `origin: "LANDING_EXTERNAL"`. A LP **não persiste leads em banco próprio**.
+- **Otimização:** aderência estrita ao **Modern SEO Cluster** (`SEO`, `AEO`, `GEO`, `AIO`, `SXO + CRO`).
+
+---
+
+## 2. Decisões Técnicas e Estratégia de Renderização (Fase 1)
+
+| Decisão | Valor Escolhido | Referência / Justificativa |
+| :--- | :--- | :--- |
+| Framework e Stack | Next.js 15+ App Router (SSG) + React + TypeScript `strict` + Tailwind CSS / CSS Tokens | Perfil E (`criar-landing.md`), SSR/SSG-First |
+| Gerenciador de Pacotes | `pnpm` | R-11 |
+| Validação de Borda | `zod` no servidor (Server Action) e no cliente (UX) | R-07 |
+| Testes | Vitest (testes lineares unitários e de integração, complexidade $\le 5$) | R-15, `testes.md` |
+| Lint e Gates | ESLint Flat Config canônico da `ste-dev` (`assets/eslint.config.mjs`) + `scripts/verificar.ps1` | R-02, R-03, R-06, R-29 |
+| Idioma | Identificadores/código em inglês; UI, copy e mensagens ao usuário em `pt-BR` | R-01 |
+| Direção Visual | Tokens semânticos provisórios (sem hex solto em JSX); revisão visual definitiva pendente | R-12 + decisão Fase 0 |
+| Telemetria & Cookies | **Sem GA4 / sem pixels na v1** (Opção 1) — dispensa banner de cookies | Decisão Fase 0 + LGPD |
+| Governança de Bots (`robots.txt`) | **Preset 1 (Máxima Visibilidade GEO/AEO)** | `Modern-SEO-Web-Architect` |
+
+### Estratégia por Rota (R-51)
+| Rota | Estratégia | Cache / Observação |
+| :--- | :--- | :--- |
+| `/` | SSG (`force-static`) | HTML pré-renderizado no build; submissão do formulário via Server Action |
+| `/para-clientes` | SSG (`force-static`) | HTML pré-renderizado no build; submissão do formulário via Server Action |
+| `/privacidade`, `/termos` | SSG (`force-static`) | Páginas legais com `<meta name="robots" content="noindex, follow">` |
+| `/sitemap.xml`, `/robots.txt` | Gerados no build (`sitemap.ts`, `robots.ts`) | Alinhados 100% ao domínio canônico |
+
+> **Restrição de build (`next.config.ts`):** `output: 'export'` é **proibido**, pois a Server Action de submissão de leads exige runtime Node/Vercel ativo.
+
+---
+
+## 3. Escopo de Regras Aplicáveis (Trilha L)
+
+- **Aplicáveis e Obrigatórias:** R-01, R-02, R-03 (limites de linhas e complexidade por arquivo), R-04, R-05, R-06, R-07, R-08, R-11, R-12, R-13, R-14, R-15, R-22 (comentários $\le 25$ palavras), R-23, R-25, R-26, R-27, R-28, R-29 (zero `alert`/`confirm`/`prompt`), R-31 (segredos nunca em `NEXT_PUBLIC_*`), R-35 (envelope `{ success, data }` / `{ success: false, error }` se houver handler), R-36 (rate limit $\le 5$ req/min no envio de lead), R-38 (LGPD), R-42 (borda HTTPS/HSTS/CSP/CORS), R-43 (segredos em env de servidor), R-45 (`pnpm audit` / SCA), R-46 (anti-XSS), R-48 (zero dead code / `knip`), R-49 (CWV / imagens AVIF-WebP), R-51 (assets/cache/compressão).
+- **N/A (Não Aplicáveis — Trilha L sem banco próprio, sem login e sem pagamentos na LP):**
+  - R-09 (RBAC), R-10 (Migrations), R-24 (RLS), R-30 (Webhook de pagamento), R-32 (Seeds), R-33 (Soft delete), R-34 (Auditoria DB), R-37 (Versionamento API pública), R-39 (Anti-IDOR), R-40 (Pooler DB), R-41 (Sessão/Login), R-44 (AuditLog DB — logs da LP usam apenas `correlation_id` sem PII), R-47 (Locking DB), R-50 (Consultas N+1 DB).
+
+---
+
+## 4. Conformidade LGPD (R-38) e Segurança de Borda (R-42)
+
+### 4.1 Conformidade LGPD
+- **CF-01 (Transparência e Base Legal):** Página `/privacidade` acessível no rodapé e no formulário, descrevendo finalidade dos dados enviados ao CRM Khroma (triagem e retorno comercial por parceiro regional).
+- **CF-02 (Consentimento Ativo):** Checkbox de aceite **não pré-marcado** obrigatório no formulário, vinculando o envio à ciência da Política de Privacidade.
+- **CF-05 (Minimização de Dados):** Coletar apenas `name`, `email`, `phone` (com DDD), perfil de interesse e observação opcional. Proibido solicitar CPF/CNPJ ou documentos sensíveis na LP v1.
+- **Cookies:** Sem cookies não essenciais na v1 (sem GA4/pixel), dispensando banner de consentimento de cookies.
+- **Status Jurídico:** Textos de `/privacidade` e `/termos` nascem marcados como `PENDENTE_VALIDACAO_JURIDICA` até revisão jurídica formal.
+
+### 4.2 Segurança de Borda, Formulário e Segredos
+- **Segredos (R-31 / R-43):** `KHROMA_CRM_URL` e `KHROMA_LEAD_INGESTION_SECRET` (mapeada na LP para `LEAD_INGESTION_SECRET` esperada pelo CRM em `route.ts`) residem exclusivamente no servidor. `.env.example` lista apenas os nomes das variáveis.
+- **Comportamento Fail-Closed:** se `KHROMA_CRM_URL` ou `KHROMA_LEAD_INGESTION_SECRET` estiverem ausentes em runtime, a LP **aborta o envio** e retorna erro controlado (nunca opera sem autenticação).
+- **Anti-Spam, IP e Rate Limit (R-36):** Campo honeypot oculto (`companyWebsite`) + rate limit por IP ($\le 5$ envios/min). O rate limiter em memória atende a v1 em instância única; em escala serverless multi-instância, migrar para Redis/WAF. `submit-lead-action.ts` extrai o IP via `headers()` do Next.js e repassa `x-forwarded-for` ao CRM.
+- **Resiliência:** `AbortSignal.timeout(5_000)` + até 3 tentativas em erro transitório de rede/5xx; fallback exibido inline caso o CRM esteja indisponível.
+- **Logs Limpos:** Logar apenas `correlation_id`, status HTTP e código de erro; **nunca** logar nome, e-mail, telefone ou mensagem do lead em claro.
+- **Cabeçalhos de Segurança (`next.config.ts`):** `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, HSTS (`max-age=31536000; includeSubDomains` após homologação HTTPS) e CSP sem `unsafe-eval`.
+
+---
+
+## 5. Pendências Abertas (Bloqueadores de Produção, Não de Estruturação)
+
+1. **Domínio Final:** substituir placeholder `https://khroma.com.br` e `https://app.khroma.com.br` quando o domínio oficial for registrado/apontado.
+2. **Direção Visual Definitiva:** aplicar identidade visual (cores, fontes da marca e logo oficial) sobre os tokens CSS semânticos antes do lançamento.
+3. **Validação Jurídica:** aprovar o texto final de `/privacidade` e `/termos`.
+4. **Dados Institucionais E-E-A-T:** inserir Razão Social, CNPJ, endereço e canal DPO reais no rodapé e nos metadados da organização.
+5. **Tokens Webmaster:** inserir `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (ou `google<hash>.html`) e `public/BingSiteAuth.xml` antes do go-live.
+
+---
+
+## 6. Débitos Técnicos Registrados
+
+- **`DT-01` — Direção Visual Definitiva (Pendente):** Paleta final da marca, tipografia licenciada/local, logotipo oficial e assets visuais definitivos permanecem como débito aberto. A Fatia 1 utiliza tokens CSS semânticos provisórios em `src/styles/tokens.css` com contraste WCAG AA e antialiasing para permitir aplicação futura da identidade visual sem refatoração estrutural (R-12).

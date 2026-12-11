@@ -1,0 +1,72 @@
+'use client';
+
+import type {
+  ConsumerUnitType,
+  LeadAudienceProfile,
+  PartnerInterestProfile,
+} from '../domain/lead-schema-rules';
+import type { LeadFormValues } from '../hooks/use-lead-form';
+
+interface LeadProfileSelectProps {
+  audienceProfile: LeadAudienceProfile;
+  partnerProfile: PartnerInterestProfile;
+  consumerUnitType: ConsumerUnitType;
+  onChange: <Key extends keyof LeadFormValues>(field: Key, value: LeadFormValues[Key]) => void;
+}
+
+const selectStyle = {
+  backgroundColor: 'var(--surface-canvas)',
+  color: 'var(--ink-primary)',
+  borderColor: 'var(--border-subtle)',
+  borderRadius: 'var(--radius-sm)',
+};
+
+export function LeadProfileSelect({
+  audienceProfile,
+  partnerProfile,
+  consumerUnitType,
+  onChange,
+}: LeadProfileSelectProps) {
+  if (audienceProfile === 'PARTNER_B2B') {
+    return (
+      <div>
+        <label htmlFor="lead-partner-profile" className="block text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
+          Perfil de atuação
+        </label>
+        <select
+          id="lead-partner-profile"
+          name="partnerProfile"
+          value={partnerProfile}
+          onChange={(event) => onChange('partnerProfile', event.target.value as PartnerInterestProfile)}
+          className="mt-1 w-full border px-3 py-2 text-base"
+          style={selectStyle}
+        >
+          <option value="INTEGRADOR">Integrador (instalação e clientes finais)</option>
+          <option value="GESTOR">Gestor (gestão comercial de carteira)</option>
+          <option value="DISTRIBUIDOR">Gestor com Estoque de Distribuição (Distribuidor Autorizado)</option>
+        </select>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <label htmlFor="lead-consumer-unit-type" className="block text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
+        Onde será instalado? (CPF ou CNPJ)
+      </label>
+      <select
+        id="lead-consumer-unit-type"
+        name="consumerUnitType"
+        value={consumerUnitType}
+        onChange={(event) => onChange('consumerUnitType', event.target.value as ConsumerUnitType)}
+        className="mt-1 w-full border px-3 py-2 text-base"
+        style={selectStyle}
+      >
+        <option value="CONDOMINIO">Condomínio (residencial ou empresarial)</option>
+        <option value="EMPRESA">Empresa</option>
+        <option value="INDUSTRIA">Indústria</option>
+        <option value="RESIDENCIA">Residência</option>
+      </select>
+    </div>
+  );
+}
