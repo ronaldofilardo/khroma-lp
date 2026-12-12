@@ -25,27 +25,38 @@ export function buildProfilePrefix(submission: LeadSubmissionInput): string {
 
 export function buildMetadataTags(submission: LeadSubmissionInput): string {
   const tags = ['[LGPD: aceito]'];
-  if (submission.sourcePage) {
-    tags.push(`[Origem: ${submission.sourcePage}]`);
-  }
-  if (submission.utmSummary) {
-    tags.push(`[UTM: ${submission.utmSummary}]`);
-  }
+  if (submission.sourcePage) tags.push(`[Origem: ${submission.sourcePage}]`);
+  if (submission.utmSummary) tags.push(`[UTM: ${submission.utmSummary}]`);
   return tags.join(' ');
 }
 
+export function buildContextTags(submission: LeadSubmissionInput): string {
+  const entries: readonly [string, string][] = [
+    ['Emp', submission.organizationName],
+    ['Loc', submission.cityState],
+    ['Doc', submission.taxId],
+    ['Reg', submission.targetRegion],
+    ['Exp', submission.experienceSummary],
+  ];
+  return entries
+    .filter((pair) => pair[1].trim().length > 0)
+    .map((pair) => `[${pair[0]}: ${pair[1].trim()}]`)
+    .join(' ');
+}
+
 export function buildCrmLeadPayload(submission: LeadSubmissionInput): CrmLeadPayload {
-  const prefix = buildProfilePrefix(submission);
-  const trackingTags = buildMetadataTags(submission);
-  const trimmedNotes = submission.notes.trim();
-  const segments = [prefix, trackingTags, trimmedNotes].filter((part) => part.length > 0);
-  const combinedMessage = segments.join(' ');
+  const segments = [
+    buildProfilePrefix(submission),
+    buildMetadataTags(submission),
+    buildContextTags(submission),
+    submission.notes.trim(),
+  ].filter((part) => part.length > 0);
 
   return {
     name: submission.name.trim(),
     email: submission.email.trim(),
     phone: submission.phone.trim(),
     origin: 'LANDING_EXTERNAL',
-    message: combinedMessage.slice(0, 1000),
+    message: segments.join(' ').slice(0, 1000),
   };
 }

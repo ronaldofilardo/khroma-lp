@@ -7,6 +7,7 @@ import {
 } from '@/content/consumer-hero-content';
 import { Container, Section } from '@/design-system';
 import { CatalogTeaserSection } from '@/modules/catalog/components/CatalogTeaserSection';
+import { ClientAudiencesSection } from '@/modules/landing/components/ClientAudiencesSection';
 import { ComparisonTableSection } from '@/modules/landing/components/ComparisonTableSection';
 import { FaqSection } from '@/modules/landing/components/FaqSection';
 import { HeroSection } from '@/modules/landing/components/HeroSection';
@@ -21,9 +22,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Khroma | Residências, Condomínios, Empresas e Indústrias',
+  title: 'Clientes | KHROMA & Co. — Relacionamento e Atendimento',
   description:
-    'Atualize equipamentos pagando licença de uso mensal ao integrador regional e melhore vigilância, identificação, fluxo de pessoal e comportamento (CPF/CNPJ).',
+    'Atendimento comercial KHROMA para condomínios, residências, empresas, indústrias, comércios e propriedades rurais com triagem centralizada.',
   routePath: '/para-clientes',
   indexable: true,
   ogImagePath: '/para-clientes/opengraph-image',
@@ -34,34 +35,39 @@ export default function ConsumersPage() {
     <>
       <JsonLdScript graph={buildConsumerJsonLdGraph(FAQ_CONSUMER_ENTRIES, HOW_IT_WORKS_CONSUMER)} />
       <HeroSection content={HERO_CONSUMER_CONTENT} />
+      <ClientAudiencesSection />
       <KeyTakeawaysSection
-        title="Benefícios para residências, condomínios, empresas e indústrias"
+        title="Possibilidades de contratação para a sua operação"
         takeaways={KEY_TAKEAWAYS_CONSUMER}
       />
       <CatalogTeaserSection audience="consumer" />
       <ComparisonTableSection
         id="comparativo-clientes"
         tableContent={COMPARISON_CONSUMER}
-        cta={{ label: 'Solicitar atendimento regional', href: '#contato-cliente' }}
+        cta={{ label: 'Falar com um especialista', href: '#formulario' }}
       />
       <HowItWorksSection id="implantacao" content={HOW_IT_WORKS_CONSUMER} />
       <TrustAuthoritySection title="Segurança de Dados e Proteção LGPD" pillars={TRUST_CONSUMER_ITEMS} />
       <FaqSection id="faq-clientes" title="Perguntas frequentes" entries={FAQ_CONSUMER_ENTRIES} />
-      <Section id="contato-cliente" tone="muted" ariaLabel="Solicitar atendimento regional">
+      <Section id="formulario" tone="muted" ariaLabel="Solicitar atendimento comercial">
         <Container>
           <div className="mx-auto max-w-2xl space-y-6">
             <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--surface-accent)' }}>
+                Solicitar atendimento comercial
+              </p>
               <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
                 Solicitar atendimento na sua região
               </h2>
               <p className="text-base" style={{ color: 'var(--ink-secondary)' }}>
-                Informe seu telefone com DDD para encaminhamento automático ao integrador credenciado da sua região.
+                Todos os leads chegam à KHROMA para triagem e encaminhamento ao parceiro regional adequado.
               </p>
             </div>
             <LeadForm
               audienceProfile="CONSUMER_CLIENT"
-              submitLabel="Solicitar atendimento regional"
-              trustNote="Licença de uso mensal via integrador · Sem compra de equipamentos"
+              formVariant="consumer"
+              submitLabel="Solicitar atendimento"
+              trustNote="Triagem centralizada na KHROMA · Dados protegidos conforme LGPD"
             />
           </div>
         </Container>

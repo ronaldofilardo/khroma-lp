@@ -10,8 +10,8 @@ export interface KnowledgeModuleMeta {
 export const KNOWLEDGE_MODULES: readonly KnowledgeModuleMeta[] = [
   {
     slug: '1-visao-geral-e-cadeia-hierarquica', fileName: '1-visao-geral-e-cadeia-hierarquica.md',
-    title: 'Visão Geral e Cadeia Hierárquica Khroma',
-    summary: 'Papéis da Operadora, Gestor no Khroma CRM, Integrador e Cliente Final.',
+    title: 'Visão Geral e Cadeia Hierárquica KHROMA',
+    summary: 'Papéis da Operadora, Master (Gestor no CRM KHROMA), Integrador e Cliente Final.',
     status: 'publicado', openQuestions: [],
   },
   {
@@ -41,7 +41,7 @@ export const KNOWLEDGE_MODULES: readonly KnowledgeModuleMeta[] = [
   {
     slug: '6-custodia-de-carteira-e-continuidade-operacional', fileName: '6-custodia-de-carteira-e-continuidade-operacional.md',
     title: 'Custódia de Carteira e Continuidade Operacional',
-    summary: 'Assunção temporária pela Operadora na saída de gestores sem recadastro.',
+    summary: 'Assunção temporária pela Operadora na saída de parceiros Master sem recadastro.',
     status: 'publicado', openQuestions: [],
   },
   {
@@ -52,8 +52,8 @@ export const KNOWLEDGE_MODULES: readonly KnowledgeModuleMeta[] = [
   },
   {
     slug: '8-equipamentos-em-comodato-e-conectividade-4g', fileName: '8-equipamentos-em-comodato-e-conectividade-4g.md',
-    title: 'Equipamentos em Comodato e Conectividade 4G',
-    summary: 'Equipamentos homologados em comodato B2B (totens, câmera IP 2MP e 4G).',
+    title: 'Equipamentos KHROMA Indústria e Conectividade 4G',
+    summary: 'Totens, câmera IP 2MP e conectividade 4G em comercialização, locação ou comodato.',
     status: 'publicado', openQuestions: [],
   },
   {
@@ -70,7 +70,7 @@ export const KNOWLEDGE_MODULES: readonly KnowledgeModuleMeta[] = [
   },
   {
     slug: '11-como-se-credenciar-integrador-ou-gestor', fileName: '11-como-se-credenciar-integrador-ou-gestor.md',
-    title: 'Como se Credenciar como Integrador ou Gestor Khroma',
+    title: 'Como se Credenciar como Integrador ou Master KHROMA',
     summary: 'Passo a passo de solicitação, triagem, escolha de cobrança e início no CRM.',
     status: 'publicado', openQuestions: [],
   },

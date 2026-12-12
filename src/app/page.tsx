@@ -1,8 +1,9 @@
-import { HOME_HERO_CONTENT, ROLE_COMPARISON_ROWS } from '@/content/home-hub-content';
-import { CatalogSummaryTable } from '@/modules/catalog/components/CatalogSummaryTable';
-import { CatalogTeaserSection } from '@/modules/catalog/components/CatalogTeaserSection';
-import { AudienceTriadSection } from '@/modules/landing/components/AudienceTriadSection';
+import { HOME_FAQ_ENTRIES, HOME_KEY_TAKEAWAYS } from '@/content/home-faq-content';
+import { HOME_HERO_CONTENT } from '@/content/home-hub-content';
+import { EcosystemOverviewSection } from '@/modules/landing/components/EcosystemOverviewSection';
+import { FaqSection } from '@/modules/landing/components/FaqSection';
 import { HeroSection } from '@/modules/landing/components/HeroSection';
+import { KeyTakeawaysSection } from '@/modules/landing/components/KeyTakeawaysSection';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
 import { buildHomeHubGraph } from '@/modules/seo/graph-audience-builders';
 import { buildPageMetadata } from '@/modules/seo/metadata-builder';
@@ -10,9 +11,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Khroma | Portaria Inteligente, Controle de Acesso e IA',
+  title: 'KHROMA & Co. | Ecossistema de Tecnologia e Automação',
   description:
-    'Plataforma de portaria inteligente, controle de acesso, câmeras e totens conectando Gestores, Integradores e clientes finais em todo o Brasil.',
+    'A KHROMA & Co. desenvolve soluções inteligentes (KHROMA One), equipamentos (KHROMA Indústria), rede de parceiros (ORBITAL) e atendimento a clientes.',
   routePath: '/',
   indexable: true,
 });
@@ -20,17 +21,11 @@ export const metadata = buildPageMetadata({
 export default function HomePage() {
   return (
     <>
-      <JsonLdScript graph={buildHomeHubGraph()} />
+      <JsonLdScript graph={buildHomeHubGraph(HOME_FAQ_ENTRIES)} />
       <HeroSection content={HOME_HERO_CONTENT} />
-      <AudienceTriadSection />
-      <CatalogSummaryTable
-        id="papeis"
-        title="Quem faz o quê na rede Khroma"
-        subtitle="Separação objetiva entre gestão regional, implantação comercial e contratação na ponta."
-        headers={['Papel', 'Foco Principal', 'Responsabilidades', 'Acesso ao CRM']}
-        rows={ROLE_COMPARISON_ROWS}
-      />
-      <CatalogTeaserSection audience="hub" />
+      <KeyTakeawaysSection title="Principais pontos da KHROMA & Co." takeaways={HOME_KEY_TAKEAWAYS} />
+      <EcosystemOverviewSection />
+      <FaqSection id="faq-home" title="Perguntas frequentes" entries={HOME_FAQ_ENTRIES} />
     </>
   );
 }

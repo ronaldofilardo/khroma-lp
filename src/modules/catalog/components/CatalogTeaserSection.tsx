@@ -9,7 +9,7 @@ const TEASER_SUBTITLE_BY_AUDIENCE: Record<'hub' | 'partner' | 'consumer', string
   partner:
     'Fornecimento de equipamentos de ponta com serviços de IA embarcada, licenciamento 1:1 e sinais lógicos no CRM enquanto você define seu próprio preço.',
   consumer:
-    'Serviços completos de portaria, vigilância, identificação e IA com equipamentos disponibilizados por licença de uso mensal pelo integrador local, sem compra de hardware.',
+    'Soluções completas de portaria, vigilância, identificação e IA com equipamentos fornecidos nos modelos comerciais aplicáveis via parceiro regional.',
 };
 
 const HARDWARE_COPY_BY_AUDIENCE: Record<'hub' | 'partner' | 'consumer', string> = {
@@ -17,7 +17,7 @@ const HARDWARE_COPY_BY_AUDIENCE: Record<'hub' | 'partner' | 'consumer', string> 
   partner:
     'Totem Piso 2,5 m, Totem Parede 1,6 m, Totem com LED, Mídia Outdoor, Câmera IP 2MP, Roteador 4G e Chip 4G com rastreio por S/N e homologação de preexistentes.',
   consumer:
-    'Totens de piso, parede e LED, Mídia Outdoor, Câmera IP 2MP, Roteador 4G e Chip 4G sem necessidade de compra inicial.',
+    'Totens de vigilância, piso e parede, estruturas de monitoramento, câmera IP 2MP, roteador 4G e equipamentos de conectividade.',
 };
 
 export function CatalogTeaserSection({ audience = 'hub' }: CatalogTeaserSectionProps) {
@@ -29,8 +29,8 @@ export function CatalogTeaserSection({ audience = 'hub' }: CatalogTeaserSectionP
           <div className="max-w-3xl space-y-3">
             <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
               {isConsumer
-                ? 'Serviços inteligentes e equipamentos sem compra de hardware'
-                : 'Portfólio completo: serviços especializados e equipamentos em comodato'}
+                ? 'Soluções inteligentes e equipamentos para a sua operação'
+                : 'Portfólio completo: soluções especializadas e equipamentos'}
             </h2>
             <p className="text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
               {TEASER_SUBTITLE_BY_AUDIENCE[audience]}
@@ -71,8 +71,8 @@ export function CatalogTeaserSection({ audience = 'hub' }: CatalogTeaserSectionP
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold" style={{ color: 'var(--ink-primary)' }}>
                   {isConsumer
-                    ? 'Equipamentos por Licença de Uso Mensal'
-                    : 'Equipamentos em Comodato (24, 36 ou 48 meses)'}
+                    ? 'Equipamentos e Modelos Comerciais'
+                    : 'Equipamentos KHROMA Indústria (Comercialização, Locação e Comodato)'}
                 </h3>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                   {HARDWARE_COPY_BY_AUDIENCE[audience]}
@@ -80,7 +80,7 @@ export function CatalogTeaserSection({ audience = 'hub' }: CatalogTeaserSectionP
               </div>
               <div className="mt-5 flex flex-wrap gap-3">
                 <ActionLink href="/equipamentos" variant="secondary">
-                  {isConsumer ? 'Ver equipamentos disponíveis' : 'Ver equipamentos em comodato'}
+                  {isConsumer ? 'Ver equipamentos disponíveis' : 'Ver equipamentos KHROMA Indústria'}
                 </ActionLink>
               </div>
             </article>

@@ -24,7 +24,7 @@ export function buildConsumerJsonLdGraph(
       '@type': 'WebPage',
       '@id': webpageId,
       url: pageUrl,
-      name: 'Khroma | Equipamentos e Serviços por Licença Mensal sem Compra',
+      name: 'KHROMA & Co. | Atendimento para Clientes Finais',
       description:
         'Atualize equipamentos pagando licença de uso mensal ao integrador regional e melhore vigilância, identificação, fluxo de pessoal e comportamento (CPF/CNPJ).',
       inLanguage: SITE_CONFIG.locale,
@@ -35,14 +35,14 @@ export function buildConsumerJsonLdGraph(
     {
       '@type': 'Service',
       '@id': `${pageUrl}/#service`,
-      name: 'Automação, vigilância e equipamentos por licença de uso mensal Khroma',
+      name: 'Automação, vigilância e equipamentos por licença de uso mensal KHROMA',
       serviceType: 'Licença de uso mensal de equipamentos e serviços de segurança',
       areaServed: 'BR',
       provider: { '@id': ORGANIZATION_ID },
     },
     buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
-      { name: 'Khroma', routePath: '/' },
-      { name: 'Para Clientes Finais', routePath: '/para-clientes' },
+      { name: 'KHROMA & Co.', routePath: '/' },
+      { name: 'Clientes', routePath: '/para-clientes' },
     ]),
   ];
 

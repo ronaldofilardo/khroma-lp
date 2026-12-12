@@ -21,11 +21,21 @@ describe('knowledge-loader', () => {
     (slug) => {
       const doc = getKnowledgeDocBySlug(slug);
       expect(doc).not.toBeNull();
-      expect(doc?.description.length).toBeLessThanOrEqual(155);
-      expect(doc?.html).not.toContain('<h1');
-      expect(doc?.html).not.toContain('dateModified:');
-      expect(doc?.html).not.toContain('.md"');
-      expect(INTERNAL_PRICES.some((priceText) => doc?.html.includes(priceText))).toBe(false);
+      const loaded = doc!;
+      expect(loaded.html).not.toContain('<h1');
+      expect(loaded.html).not.toContain('dateModified:');
+      expect(loaded.html).not.toContain('.md"');
+      expect(INTERNAL_PRICES.some((priceText) => loaded.html.includes(priceText))).toBe(false);
+    },
+  );
+
+  it.each(KNOWLEDGE_MODULES.map((entry) => entry.slug))(
+    'garante description completa <= 155 chars e FAQs extraidas: %s',
+    (slug) => {
+      const loaded = getKnowledgeDocBySlug(slug)!;
+      expect(loaded.description.length).toBeLessThanOrEqual(155);
+      expect(loaded.description.endsWith('…')).toBe(false);
+      expect(loaded.faqs.length).toBeGreaterThanOrEqual(1);
     },
   );
 });

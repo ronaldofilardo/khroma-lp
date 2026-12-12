@@ -15,14 +15,6 @@ export interface FaqEntry {
   answer: string;
 }
 
-const SOFTWARE_FEATURES = [
-  'Comodato de hardware homologado em 24, 36 ou 48 meses rastreado por número de série (S/N)',
-  'Licenciamento 1:1 sem saldo pré-pago: 1ª licença cheia, 2ª com acerto pró-rata e recorrência mensal da 3ª em diante',
-  'Integração nativa com gateway Asaas para gestão de cobrança de cada cliente (ou Canal Próprio)',
-  'Isolamento entre gestão no CRM (sinais lógicos) e execução de serviços de vídeo/IA pelos parceiros',
-  'Custódia nativa de carteira, criptografia AES-256-GCM e auditoria append-only LGPD',
-] as const;
-
 export function buildB2bJsonLdGraph(
   faqEntries: readonly FaqEntry[] = [],
   howTo?: HowItWorksContent,
@@ -37,28 +29,17 @@ export function buildB2bJsonLdGraph(
       '@type': 'WebPage',
       '@id': webpageId,
       url: pageUrl,
-      name: 'Khroma para Integradores | Comodato e Licenciamento 1:1',
+      name: 'KHROMA para Integradores | Rede ORBITAL e Licenciamento 1:1',
       description:
-        'Implante serviços de portaria, vigilância e IA com equipamentos em comodato de 24, 36 ou 48 meses, autonomia de preço e licenciamento 1:1.',
+        'Implante soluções de portaria, vigilância e IA com equipamentos por comercialização, locação ou comodato, autonomia de preço e licenciamento 1:1.',
       inLanguage: SITE_CONFIG.locale,
       mainEntityOfPage: { '@id': webpageId },
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': ORGANIZATION_ID },
     },
-    {
-      '@type': 'SoftwareApplication',
-      '@id': `${SITE_CONFIG.canonicalUrl}/#platform`,
-      name: 'Khroma CRM',
-      description:
-        'CRM completo para integradores gerirem do cadastro do cliente à instalação final: estoque por S/N, licenças 1:1, comodato e cobrança via gateway Asaas.',
-      url: pageUrl,
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web',
-      featureList: [...SOFTWARE_FEATURES],
-      publisher: { '@id': ORGANIZATION_ID },
-    },
     buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
-      { name: 'Khroma', routePath: '/' },
+      { name: 'KHROMA & Co.', routePath: '/' },
+      { name: 'Parceiros ORBITAL', routePath: '/parceiros' },
       { name: 'Para Integradores', routePath: '/para-integradores' },
     ]),
     buildDefinedTermSetNode(),

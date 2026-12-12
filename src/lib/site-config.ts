@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
-  brandName: 'Khroma',
-  tagline: 'Plataforma B2B para Integradores de Automação',
+  brandName: 'KHROMA & Co.',
+  tagline: 'Ecossistema de Tecnologia e Automação',
   canonicalUrl: 'https://khroma.com.br',
   crmUrl: 'https://app.khroma.com.br',
   llmsUrl: 'https://khroma.com.br/llms.txt',

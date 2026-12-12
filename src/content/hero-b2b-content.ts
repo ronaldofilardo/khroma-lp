@@ -11,16 +11,16 @@ export const HERO_B2B_CONTENT: HeroContent = {
   eyebrow: 'Plataforma B2B para segurança e automação',
   headline: 'Fornecedor de equipamentos de ponta com IA embarcada e gestão da carteira no CRM',
   subtitle:
-    'Resolva em uma só plataforma o fornecimento de equipamentos de ponta com serviços de IA embarcada, o controle de estoque por S/N e a gestão completa da carteira de clientes finais — do cadastro à cobrança via gateway Asaas ou Canal Próprio, sem compra inicial e sem saldo pré-pago.',
+    'Resolva em uma só plataforma o fornecimento de equipamentos de ponta com serviços de IA embarcada, o controle de estoque por S/N e a gestão completa da carteira de clientes finais — do cadastro à cobrança via gateway Asaas ou Canal Próprio, com licenciamento 1:1 sem saldo pré-pago.',
   primaryCta: {
-    label: 'Quero ser parceiro Khroma',
+    label: 'Quero ser parceiro KHROMA',
     href: '#cadastro-integrador',
   },
   secondaryCta: {
     label: 'Sou cliente final',
     href: '/para-clientes',
   },
-  trustNote: 'Triagem direta com a equipe Khroma · Sem compra inicial de hardware',
+  trustNote: 'Triagem direta com a equipe KHROMA · Comodato, locação ou comercialização conforme equipamento',
 };
 
 export const KEY_TAKEAWAYS_B2B: readonly string[] = [

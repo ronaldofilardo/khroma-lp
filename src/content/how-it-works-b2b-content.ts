@@ -16,9 +16,9 @@ export interface TrustPillar {
 }
 
 export const HOW_IT_WORKS_B2B: HowItWorksContent = {
-  questionHeading: 'Como funciona a operação de um parceiro na plataforma Khroma?',
+  questionHeading: 'Como funciona a operação de um parceiro na plataforma KHROMA?',
   directAnswer:
-    'Após aprovação pela Operadora ou Gestor, o integrador acessa o CRM Khroma para cadastrar o cliente final, acompanhar o estoque consignado por número de série, fazer a instalação em comodato, gerenciar licenças 1:1 e controlar a cobrança de cada cliente via gateway Asaas integrado ou Canal Próprio.',
+    'Após aprovação pela Operadora ou Master, o integrador acessa o CRM KHROMA para cadastrar o cliente final, acompanhar o estoque consignado por número de série, fazer a instalação em comodato, gerenciar licenças 1:1 e controlar a cobrança de cada cliente via gateway Asaas integrado ou Canal Próprio.',
   steps: [
     {
       stepNumber: '01',

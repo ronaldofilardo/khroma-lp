@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import type {
   LeadAudienceProfile,
-  LeadSubmissionRawInput,
+  LeadFormVariant,
   PartnerInterestProfile,
 } from '../domain/lead-schema-rules';
 import { submitLeadAction } from '../server/submit-lead-action';
 import {
+  buildLeadSubmissionInput,
   createInitialFormValues,
   type LeadActionExecutor,
   type LeadFormState,
@@ -29,24 +30,17 @@ export async function runLeadSubmission(
   audienceProfile: LeadAudienceProfile,
   executor: LeadActionExecutor,
   onStateChange: (nextState: LeadFormState) => void,
+  formVariant: LeadFormVariant = 'default',
 ): Promise<boolean> {
   onStateChange({ status: 'loading', feedbackMessage: '', fieldErrors: {} });
-
   const browserContext = readBrowserLeadContext();
-
-  const submissionPayload: LeadSubmissionRawInput = {
-    name: values.name,
-    email: values.email,
-    phone: values.phone,
+  const submissionPayload = buildLeadSubmissionInput(
+    values,
     audienceProfile,
-    partnerProfile: audienceProfile === 'PARTNER_B2B' ? values.partnerProfile : undefined,
-    consumerUnitType: audienceProfile === 'CONSUMER_CLIENT' ? values.consumerUnitType : undefined,
-    notes: values.notes,
-    lgpdAccepted: values.lgpdAccepted as true,
-    companyWebsite: values.companyWebsite,
-    sourcePage: browserContext.sourcePage,
-    utmSummary: browserContext.utmSummary,
-  };
+    formVariant,
+    browserContext.sourcePage,
+    browserContext.utmSummary,
+  );
 
   try {
     const result = await executor(submissionPayload);
@@ -74,6 +68,7 @@ export function useLeadForm(
   audienceProfile: LeadAudienceProfile,
   executor: LeadActionExecutor = submitLeadAction,
   defaultPartnerProfile: PartnerInterestProfile = 'INTEGRADOR',
+  formVariant: LeadFormVariant = 'default',
 ) {
   const [values, setValues] = useState<LeadFormValues>(() =>
     createInitialFormValues(defaultPartnerProfile),
@@ -89,7 +84,13 @@ export function useLeadForm(
   }
 
   async function handleFormSubmit() {
-    const succeeded = await runLeadSubmission(values, audienceProfile, executor, setFormState);
+    const succeeded = await runLeadSubmission(
+      values,
+      audienceProfile,
+      executor,
+      setFormState,
+      formVariant,
+    );
     if (succeeded) {
       setValues(createInitialFormValues(defaultPartnerProfile));
     }

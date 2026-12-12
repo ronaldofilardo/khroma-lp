@@ -35,19 +35,19 @@ export const PILLARS_B2B: readonly ValuePillar[] = [
   {
     title: 'Custódia de Carteira Sem Recadastro',
     summary:
-      'Em caso de saída de um Gestor, a carteira passa para custódia temporária da Operadora Khroma preservando contratos, histórico operacional e faturamentos até transferência auditada.',
+      'Em caso de saída de um Master, a carteira passa para custódia temporária da Operadora KHROMA preservando contratos, histórico operacional e faturamentos até transferência auditada.',
   },
 ];
 
 export const COMPARISON_B2B: ComparisonTableContent = {
   title: 'Comparativo operacional para parceiros de segurança e automação',
   subtitle:
-    'Diferenças estruturais entre operações fragmentadas em planilhas e a gestão centralizada na plataforma Khroma.',
-  headers: ['Critério Operacional', 'Operação Tradicional', 'Plataforma Khroma'],
+    'Diferenças estruturais entre operações fragmentadas em planilhas e a gestão centralizada na plataforma KHROMA.',
+  headers: ['Critério Operacional', 'Operação Tradicional', 'Plataforma KHROMA'],
   rows: [
     {
       criterion: 'Fornecedor e IA embarcada',
-      traditional: 'Compra de hardware caro e serviços de IA fragmentados em terceiros',
+      traditional: 'Aquisição integral sem suporte contínuo e serviços de IA fragmentados em terceiros',
       khroma: 'Equipamentos de ponta em comodato (24, 36 ou 48 meses) com serviços de IA embarcada',
     },
     {

@@ -3,14 +3,17 @@
 import type { FormEvent } from 'react';
 import type {
   LeadAudienceProfile,
+  LeadFormVariant,
   PartnerInterestProfile,
 } from '../domain/lead-schema-rules';
 import { useLeadForm } from '../hooks/use-lead-form';
 import { LeadFormFields } from './LeadFormFields';
+import { LeadFormStatus } from './LeadFormStatus';
 
 interface LeadFormProps {
   audienceProfile: LeadAudienceProfile;
   defaultPartnerProfile?: PartnerInterestProfile;
+  formVariant?: LeadFormVariant;
   submitLabel: string;
   trustNote: string;
 }
@@ -18,6 +21,7 @@ interface LeadFormProps {
 export function LeadForm({
   audienceProfile,
   defaultPartnerProfile,
+  formVariant = 'default',
   submitLabel,
   trustNote,
 }: LeadFormProps) {
@@ -25,6 +29,7 @@ export function LeadForm({
     audienceProfile,
     undefined,
     defaultPartnerProfile,
+    formVariant,
   );
   const isLoading = formState.status === 'loading';
 
@@ -46,6 +51,7 @@ export function LeadForm({
     >
       <LeadFormFields
         audienceProfile={audienceProfile}
+        formVariant={formVariant}
         values={values}
         fieldErrors={formState.fieldErrors}
         onChange={updateField}
@@ -71,35 +77,7 @@ export function LeadForm({
         </p>
       </div>
 
-      {formState.status === 'error' ? (
-        <p
-          role="alert"
-          className="border p-3 text-sm font-medium"
-          style={{
-            backgroundColor: 'var(--status-error-bg)',
-            borderColor: 'var(--status-error-border)',
-            color: 'var(--status-error-ink)',
-            borderRadius: 'var(--radius-sm)',
-          }}
-        >
-          {formState.feedbackMessage}
-        </p>
-      ) : null}
-
-      {formState.status === 'success' ? (
-        <p
-          role="status"
-          className="border p-3 text-sm font-medium"
-          style={{
-            backgroundColor: 'var(--status-success-bg)',
-            borderColor: 'var(--status-success-border)',
-            color: 'var(--status-success-ink)',
-            borderRadius: 'var(--radius-sm)',
-          }}
-        >
-          {formState.feedbackMessage}
-        </p>
-      ) : null}
+      <LeadFormStatus formState={formState} />
     </form>
   );
 }

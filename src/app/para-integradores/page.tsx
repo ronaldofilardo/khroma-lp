@@ -19,7 +19,7 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Khroma para Integradores | Comodato e Licenciamento 1:1',
+  title: 'KHROMA & Co. para Integradores | Rede ORBITAL',
   description:
     'Fornecedor de equipamentos de ponta com IA embarcada, gestão da carteira de clientes finais, estoque por S/N e cobrança via gateway Asaas integrado.',
   routePath: '/para-integradores',
@@ -32,7 +32,7 @@ export default function IntegradoresPage() {
       <JsonLdScript graph={buildB2bJsonLdGraph(FAQ_B2B_ENTRIES, HOW_IT_WORKS_B2B)} />
       <HeroSection content={HERO_B2B_CONTENT} />
       <KeyTakeawaysSection title="Principais pontos para Integradores" takeaways={KEY_TAKEAWAYS_B2B} />
-      <ValuePillarsSection title="Operação do Integrador na Plataforma Khroma" pillars={PILLARS_B2B} />
+      <ValuePillarsSection title="Operação do Integrador na Plataforma KHROMA" pillars={PILLARS_B2B} />
       <CatalogTeaserSection audience="partner" />
       <ComparisonTableSection
         id="comparativo"
@@ -47,10 +47,10 @@ export default function IntegradoresPage() {
           <div className="mx-auto max-w-2xl space-y-6">
             <div className="space-y-2">
               <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
-                Solicitar credenciamento como Integrador Khroma
+                Solicitar credenciamento como Integrador KHROMA
               </h2>
               <p className="text-base" style={{ color: 'var(--ink-secondary)' }}>
-                Preencha seus dados com DDD para triagem direta da equipe regional Khroma.
+                Preencha seus dados com DDD para triagem direta da equipe regional KHROMA.
               </p>
             </div>
             <LeadForm

@@ -41,9 +41,9 @@ export function LeadProfileSelect({
           className="mt-1 w-full border px-3 py-2 text-base"
           style={selectStyle}
         >
-          <option value="INTEGRADOR">Integrador (instalação e clientes finais)</option>
-          <option value="GESTOR">Gestor (gestão comercial de carteira)</option>
-          <option value="DISTRIBUIDOR">Gestor com Estoque de Distribuição (Distribuidor Autorizado)</option>
+          <option value="INTEGRADOR">Integrador (implantação e carteira de clientes)</option>
+          <option value="GESTOR">Master (desenvolvimento regional e rede de integradores)</option>
+          <option value="DISTRIBUIDOR">Master com Estoque (Distribuidor Autorizado)</option>
         </select>
       </div>
     );
@@ -52,7 +52,7 @@ export function LeadProfileSelect({
   return (
     <div>
       <label htmlFor="lead-consumer-unit-type" className="block text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
-        Onde será instalado? (CPF ou CNPJ)
+        Segmento de interesse (CPF ou CNPJ)
       </label>
       <select
         id="lead-consumer-unit-type"
@@ -63,9 +63,11 @@ export function LeadProfileSelect({
         style={selectStyle}
       >
         <option value="CONDOMINIO">Condomínio (residencial ou empresarial)</option>
+        <option value="RESIDENCIA">Residência</option>
         <option value="EMPRESA">Empresa</option>
         <option value="INDUSTRIA">Indústria</option>
-        <option value="RESIDENCIA">Residência</option>
+        <option value="COMERCIO">Comércio</option>
+        <option value="PROPRIEDADE_RURAL">Propriedade rural</option>
       </select>
     </div>
   );

@@ -2,7 +2,7 @@ import {
   CRM_BASE_PRODUCT,
   SERVICE_CATEGORIES,
 } from '@/content/services-catalog-content';
-import { Container, Section } from '@/design-system';
+import { ActionLink, Container, Section } from '@/design-system';
 import { CatalogDualCta } from '@/modules/catalog/components/CatalogDualCta';
 import { CatalogGridSection } from '@/modules/catalog/components/CatalogGridSection';
 import { CatalogSummaryTable } from '@/modules/catalog/components/CatalogSummaryTable';
@@ -13,9 +13,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Serviços Khroma | Portaria, LPR, Biometria e IA',
+  title: 'Serviços KHROMA & Co. | Portaria, LPR, Biometria e IA',
   description:
-    'Conheça os serviços de portaria inteligente, LPR, biometria facial, vigilância colaborativa e analíticos de IA via integradores Khroma.',
+    'Conheça os serviços de portaria inteligente, LPR, biometria facial, vigilância colaborativa e analíticos de IA via integradores KHROMA.',
   routePath: '/servicos',
   indexable: true,
 });
@@ -33,7 +33,7 @@ export default function ServicesCatalogPage() {
   return (
     <>
       <JsonLdScript graph={buildServicesGraph()} />
-      <Section ariaLabel="Catálogo de serviços Khroma">
+      <Section ariaLabel="Catálogo de serviços KHROMA & Co.">
         <Container>
           <div className="max-w-3xl space-y-5">
             <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>
@@ -47,6 +47,11 @@ export default function ServicesCatalogPage() {
               implantarem serviços com áudio, vídeo e analíticos de IA, com preços definidos por cada integrador
               conforme o projeto da unidade.
             </p>
+            <div>
+              <ActionLink href="/solucoes" variant="secondary">
+                Ver visão por segmento na KHROMA One
+              </ActionLink>
+            </div>
           </div>
         </Container>
       </Section>
@@ -72,7 +77,7 @@ export default function ServicesCatalogPage() {
       <CatalogSummaryTable
         id="resumo-servicos"
         title="Matriz consolidada de serviços e públicos atendidos"
-        subtitle="Visão estruturada dos serviços disponíveis via integradores credenciados Khroma."
+        subtitle="Visão estruturada dos serviços disponíveis via integradores credenciados KHROMA."
         headers={['Código', 'Serviço', 'Categoria', 'Público']}
         rows={allEntries}
       />

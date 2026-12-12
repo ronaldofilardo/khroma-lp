@@ -6,14 +6,15 @@ import { SITE_CONFIG } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Página não encontrada',
   description:
-    'O endereço acessado não existe ou foi movido. Navegue pelas soluções Khroma para parceiros B2B ou atendimento a condomínios, empresas, indústrias e residências.',
+    'O endereço acessado não existe ou foi movido. Navegue pelas soluções KHROMA para parceiros B2B ou atendimento a condomínios, empresas, indústrias e residências.',
   robots: { index: false, follow: true },
 };
 
 const RECOVERY_LINKS = [
-  { href: '/para-integradores', label: 'Para Integradores' },
-  { href: '/para-clientes', label: 'Clientes Finais' },
-  { href: '/para-integradores#como-funciona', label: 'Como Funciona' },
+  { href: '/parceiros', label: 'Parceiros ORBITAL' },
+  { href: '/para-clientes', label: 'Clientes' },
+  { href: '/solucoes', label: 'Soluções KHROMA One' },
+  { href: '/equipamentos', label: 'Equipamentos KHROMA Indústria' },
 ] as const;
 
 export default function NotFoundPage() {
@@ -56,8 +57,8 @@ export default function NotFoundPage() {
             ))}
           </div>
           <div className="pt-2">
-            <ActionLink href="/#perfis" variant="primary">
-              Escolher seu perfil na Khroma
+            <ActionLink href="/para-clientes#formulario" variant="primary">
+              Falar com a KHROMA
             </ActionLink>
           </div>
         </div>

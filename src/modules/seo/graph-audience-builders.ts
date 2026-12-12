@@ -11,7 +11,7 @@ import {
 } from './graph-base-entities';
 import type { FaqEntry } from './graph-b2b-builder';
 
-export function buildHomeHubGraph() {
+export function buildHomeHubGraph(faqEntries: readonly FaqEntry[] = []) {
   const webpageId = `${SITE_CONFIG.canonicalUrl}/#webpage`;
   return {
     '@context': 'https://schema.org',
@@ -22,15 +22,27 @@ export function buildHomeHubGraph() {
         '@type': 'WebPage',
         '@id': webpageId,
         url: SITE_CONFIG.canonicalUrl,
-        name: 'Khroma | Portaria Inteligente, Controle de Acesso e IA',
+        name: 'KHROMA & Co. | Ecossistema de Tecnologia e Automação',
         description:
-          'Plataforma de portaria inteligente, controle de acesso, câmeras e totens conectando Gestores, Integradores e clientes finais em todo o Brasil.',
+          'Ecossistema de tecnologia que desenvolve soluções inteligentes, equipamentos e oportunidades de negócios para diferentes segmentos do mercado.',
         inLanguage: SITE_CONFIG.locale,
         mainEntityOfPage: { '@id': webpageId },
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': ORGANIZATION_ID },
       },
       buildDefinedTermSetNode(),
+      ...(faqEntries.length > 0
+        ? [{
+            '@type': 'FAQPage',
+            '@id': `${SITE_CONFIG.canonicalUrl}/#faq-home`,
+            isPartOf: { '@id': webpageId },
+            mainEntity: faqEntries.map((entry) => ({
+              '@type': 'Question',
+              name: entry.question,
+              acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+            })),
+          }]
+        : []),
     ],
   };
 }
@@ -50,7 +62,7 @@ export function buildGestorJsonLdGraph(
         '@type': 'WebPage',
         '@id': webpageId,
         url: pageUrl,
-        name: 'Khroma para Gestores e Distribuidores Regionais',
+        name: 'KHROMA para Master e Distribuidores Regionais',
         description:
           'Lidere carteira regional de integradores, opere Estoque de Distribuição e participe da apuração sem split bancário com custódia nativa.',
         inLanguage: SITE_CONFIG.locale,
@@ -61,14 +73,15 @@ export function buildGestorJsonLdGraph(
       {
         '@type': 'Service',
         '@id': `${pageUrl}/#service`,
-        name: 'Gestão regional de carteira e distribuição autorizada Khroma',
+        name: 'Desenvolvimento regional de mercados e distribuição autorizada KHROMA',
         serviceType: 'Gestão comercial de rede B2B e distribuição regional de hardware',
         areaServed: 'BR',
         provider: { '@id': ORGANIZATION_ID },
       },
       buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
-        { name: 'Khroma', routePath: '/' },
-        { name: 'Para Gestores e Distribuidores', routePath: '/para-gestores' },
+        { name: 'KHROMA & Co.', routePath: '/' },
+        { name: 'Parceiros ORBITAL', routePath: '/parceiros' },
+        { name: 'Para Master e Distribuidores', routePath: '/para-gestores' },
       ]),
       buildHowToNode(`${pageUrl}/#howto`, howTo.questionHeading, howTo.directAnswer, howTo.steps),
       {

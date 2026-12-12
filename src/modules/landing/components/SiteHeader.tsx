@@ -2,6 +2,14 @@ import Link from 'next/link';
 import { ActionLink, Container } from '@/design-system';
 import { SITE_CONFIG } from '@/lib/site-config';
 
+const HEADER_NAV_LINKS = [
+  { href: '/', label: 'Início' },
+  { href: '/para-clientes', label: 'Clientes' },
+  { href: '/parceiros', label: 'Parceiros' },
+  { href: '/solucoes', label: 'Soluções' },
+  { href: '/equipamentos', label: 'Equipamentos' },
+] as const;
+
 export function SiteHeader() {
   return (
     <header
@@ -24,25 +32,20 @@ export function SiteHeader() {
             aria-label="Navegação principal"
             className="order-3 flex w-full flex-nowrap items-center gap-4 overflow-x-auto pb-1 text-sm font-medium sm:gap-5 lg:order-2 lg:w-auto lg:overflow-visible lg:pb-0"
           >
-            <Link href="/para-gestores" className="whitespace-nowrap" style={{ color: 'var(--ink-secondary)' }}>
-              Gestores
-            </Link>
-            <Link href="/para-integradores" className="whitespace-nowrap" style={{ color: 'var(--ink-secondary)' }}>
-              Integradores
-            </Link>
-            <Link href="/para-clientes" className="whitespace-nowrap" style={{ color: 'var(--ink-secondary)' }}>
-              Clientes
-            </Link>
-            <Link href="/servicos" className="whitespace-nowrap" style={{ color: 'var(--ink-secondary)' }}>
-              Serviços
-            </Link>
-            <Link href="/equipamentos" className="whitespace-nowrap" style={{ color: 'var(--ink-secondary)' }}>
-              Equipamentos
-            </Link>
+            {HEADER_NAV_LINKS.map((navLink) => (
+              <Link
+                key={navLink.href}
+                href={navLink.href}
+                className="whitespace-nowrap"
+                style={{ color: 'var(--ink-secondary)' }}
+              >
+                {navLink.label}
+              </Link>
+            ))}
           </nav>
           <span className="order-2 shrink-0 whitespace-nowrap lg:order-3">
-            <ActionLink href="/#perfis" variant="primary">
-              Falar com a Khroma
+            <ActionLink href="/para-clientes#formulario" variant="primary">
+              Falar com a KHROMA
             </ActionLink>
           </span>
         </div>

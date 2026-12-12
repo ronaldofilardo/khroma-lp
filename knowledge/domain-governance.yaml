@@ -25,11 +25,19 @@ domain:
 
 routes:
   - path: "/"
-    purpose: "Hub institucional com separação para Gestores, Integradores e Clientes Finais"
+    purpose: "Página institucional KHROMA & Co. com quatro áreas de atuação e três frentes"
+    rendering: "SSG"
+    indexable: true
+  - path: "/parceiros"
+    purpose: "Ecossistema ORBITAL para Master e Integradores com diagrama orbital e CRM"
+    rendering: "SSG"
+    indexable: true
+  - path: "/solucoes"
+    purpose: "KHROMA One: inteligência, pilares e aplicações por segmento"
     rendering: "SSG"
     indexable: true
   - path: "/para-gestores"
-    purpose: "Plataforma Khroma CRM para gestão regional de integradores e Distribuidor Autorizado"
+    purpose: "Página direta para Master (perfil Gestor no sistema) e Distribuidor Autorizado"
     rendering: "SSG"
     indexable: true
   - path: "/para-integradores"
@@ -45,7 +53,7 @@ routes:
     rendering: "SSG"
     indexable: true
   - path: "/equipamentos"
-    purpose: "Equipamentos homologados em comodato B2B (24, 36 ou 48 meses) e compatibilidade"
+    purpose: "KHROMA Indústria: equipamentos físicos em comercialização, locação ou comodato"
     rendering: "SSG"
     indexable: true
   - path: "/conhecimento"

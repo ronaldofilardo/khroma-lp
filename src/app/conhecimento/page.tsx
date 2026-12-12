@@ -8,9 +8,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Base de Conhecimento Técnica | Khroma',
+  title: 'Base de Conhecimento Técnica | KHROMA & Co.',
   description:
-    'Módulos técnicos sobre comodato em 24, 36 ou 48 meses, licenciamento 1:1, segurança LGPD, serviços e equipamentos homologados.',
+    'Módulos técnicos sobre comodato em 24, 36 ou 48 meses, licenciamento 1:1, segurança LGPD, soluções e equipamentos KHROMA Indústria.',
   routePath: '/conhecimento',
   indexable: true,
 });
@@ -21,26 +21,32 @@ export default function KnowledgeHubPage() {
   return (
     <>
       <JsonLdScript graph={buildKnowledgeHubGraph()} />
-      <Section ariaLabel="Base de Conhecimento Técnica Khroma">
+      <Section ariaLabel="Base de Conhecimento Técnica KHROMA & Co.">
         <Container>
           <div className="mx-auto max-w-4xl space-y-8">
             <header className="space-y-4">
               <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>
-                Documentação Canônica · GEO &amp; Engenharia
+                Guias técnicos · KHROMA &amp; Co.
               </p>
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
-                Base de Conhecimento Técnica Khroma
+                Base de Conhecimento Técnica KHROMA &amp; Co.
               </h1>
               <p className="text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                 Especificações públicas sobre cadeia hierárquica, comodato por S/N, segurança LGPD e arquitetura do CRM,
                 serviços operacionais executados pelos parceiros e hardware homologado.
               </p>
               <div className="flex flex-wrap gap-3">
-                <ActionLink href="/servicos" variant="secondary">
-                  Ver serviços
+                <ActionLink href="/solucoes" variant="secondary">
+                  KHROMA One
                 </ActionLink>
                 <ActionLink href="/equipamentos" variant="secondary">
-                  Ver equipamentos
+                  KHROMA Indústria
+                </ActionLink>
+                <ActionLink href="/parceiros" variant="secondary">
+                  Parceiros ORBITAL
+                </ActionLink>
+                <ActionLink href="/servicos" variant="secondary">
+                  Catálogo de Serviços
                 </ActionLink>
                 <ActionLink href="/glossario" variant="secondary">
                   Glossário Técnico

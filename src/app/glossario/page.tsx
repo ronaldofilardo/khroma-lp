@@ -7,9 +7,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Glossário Técnico | Khroma',
+  title: 'Glossário Técnico | KHROMA & Co.',
   description:
-    'Definições canônicas de comodato em 24, 36 ou 48 meses, Direito de Uso, Custódia de Carteira, Portaria Inteligente, LPR e Biometria Facial.',
+    'Definições de ORBITAL, Master, KHROMA One, KHROMA Indústria, comodato, Direito de Uso, Custódia de Carteira, Portaria, LPR e Biometria.',
   routePath: '/glossario',
   indexable: true,
 });
@@ -18,15 +18,15 @@ export default function GlossaryPage() {
   return (
     <>
       <JsonLdScript graph={buildGlossaryGraph()} />
-      <Section ariaLabel="Glossário Técnico Khroma">
+      <Section ariaLabel="Glossário Técnico KHROMA & Co.">
         <Container>
           <div className="mx-auto max-w-3xl space-y-8">
             <header className="space-y-4">
               <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>
-                Glossário Prático da Operação Khroma
+                Glossário da operação KHROMA
               </p>
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
-                Glossário Técnico Khroma
+                Glossário Técnico KHROMA &amp; Co.
               </h1>
               <p className="text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                 Conceitos fundamentais sobre comodato, licenciamento 1:1, operação dos parceiros e conformidade LGPD.
@@ -56,11 +56,14 @@ export default function GlossaryPage() {
             </dl>
 
             <div className="flex flex-wrap gap-3">
-              <ActionLink href="/servicos" variant="secondary">
-                Ver serviços
+              <ActionLink href="/solucoes" variant="secondary">
+                Soluções KHROMA One
               </ActionLink>
               <ActionLink href="/equipamentos" variant="secondary">
-                Ver equipamentos
+                KHROMA Indústria
+              </ActionLink>
+              <ActionLink href="/parceiros" variant="secondary">
+                Parceiros ORBITAL
               </ActionLink>
               <ActionLink href="/conhecimento" variant="secondary">
                 Base de Conhecimento

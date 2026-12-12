@@ -1,5 +1,6 @@
 // @ts-check
 import tseslint from 'typescript-eslint';
+import nextPlugin from '@next/eslint-plugin-next';
 
 /** Configuração canônica ESLint Flat Config para a Khroma LP (STE-DEV 3.4.1). */
 export default tseslint.config(
@@ -12,6 +13,13 @@ export default tseslint.config(
     ],
   },
   ...tseslint.configs.recommended,
+  {
+    plugins: { '@next/next': nextPlugin },
+    rules: {
+      ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs['core-web-vitals'].rules,
+    },
+  },
   {
     files: ['**/*.{ts,tsx}'],
     rules: {

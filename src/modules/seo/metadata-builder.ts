@@ -7,6 +7,8 @@ interface PageMetadataInput {
   routePath: string;
   indexable: boolean;
   ogImagePath?: string;
+  ogType?: 'website' | 'article';
+  modifiedTime?: string;
 }
 
 export function buildPageMetadata({
@@ -15,6 +17,8 @@ export function buildPageMetadata({
   routePath,
   indexable,
   ogImagePath = '/opengraph-image',
+  ogType = 'website',
+  modifiedTime,
 }: PageMetadataInput): Metadata {
   const canonicalUrl = buildCanonicalUrl(routePath);
   const ogImageUrl = buildCanonicalUrl(ogImagePath);
@@ -53,7 +57,8 @@ export function buildPageMetadata({
       url: canonicalUrl,
       siteName: SITE_CONFIG.brandName,
       locale: 'pt_BR',
-      type: 'website',
+      type: ogType,
+      ...(ogType === 'article' && modifiedTime ? { modifiedTime } : {}),
       images: [
         {
           url: ogImageUrl,

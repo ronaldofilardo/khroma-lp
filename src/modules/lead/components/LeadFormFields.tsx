@@ -1,18 +1,25 @@
 'use client';
 
-import type { LeadAudienceProfile } from '../domain/lead-schema-rules';
+import type { LeadAudienceProfile, LeadFormVariant } from '../domain/lead-schema-rules';
 import type { LeadFormValues } from '../hooks/use-lead-form';
 import { LeadExtraFields } from './LeadExtraFields';
 import { LeadTextField } from './LeadTextField';
 
 interface LeadFormFieldsProps {
   audienceProfile: LeadAudienceProfile;
+  formVariant: LeadFormVariant;
   values: LeadFormValues;
   fieldErrors: Record<string, string>;
   onChange: <Key extends keyof LeadFormValues>(field: Key, value: LeadFormValues[Key]) => void;
 }
 
-export function LeadFormFields({ audienceProfile, values, fieldErrors, onChange }: LeadFormFieldsProps) {
+export function LeadFormFields({
+  audienceProfile,
+  formVariant,
+  values,
+  fieldErrors,
+  onChange,
+}: LeadFormFieldsProps) {
   return (
     <div className="space-y-4">
       <LeadTextField
@@ -50,8 +57,9 @@ export function LeadFormFields({ audienceProfile, values, fieldErrors, onChange 
       </div>
       <LeadExtraFields
         audienceProfile={audienceProfile}
+        formVariant={formVariant}
         values={values}
-        lgpdError={fieldErrors.lgpdAccepted}
+        fieldErrors={fieldErrors}
         onChange={onChange}
       />
     </div>

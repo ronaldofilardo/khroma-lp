@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const dynamic = 'force-static';
-export const alt = 'Khroma — Equipamentos e segurança por licença de uso mensal para residências, condomínios, empresas e indústrias';
+export const alt = 'KHROMA & Co. — Atendimento para Condomínios, Residências, Empresas, Indústrias, Comércios e Propriedades rurais';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -21,21 +21,9 @@ export default function ConsumersOpenGraphImage() {
           fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <span
-            style={{
-              fontSize: 36,
-              fontWeight: 700,
-              letterSpacing: '-0.02em',
-            }}
-          >
-            Khroma
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <span style={{ fontSize: 36, fontWeight: 700, letterSpacing: '-0.02em' }}>
+            KHROMA &amp; Co.
           </span>
           <span
             style={{
@@ -47,36 +35,20 @@ export default function ConsumersOpenGraphImage() {
               borderRadius: 8,
             }}
           >
-            Condomínios, Empresas, Indústrias e Residências · CPF ou CNPJ
+            Clientes · CPF ou CNPJ
           </span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div
-            style={{
-              fontSize: 50,
-              fontWeight: 700,
-              lineHeight: 1.15,
-              letterSpacing: '-0.02em',
-              maxWidth: 1000,
-            }}
-          >
-            Atualize equipamentos e serviços de segurança pagando licença de uso mensal ao integrador
+          <div style={{ fontSize: 50, fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', maxWidth: 1000 }}>
+            Soluções inteligentes, equipamentos e atendimento regional para a sua operação
           </div>
-          <div
-            style={{
-              fontSize: 26,
-              color: '#e2e8f0',
-              lineHeight: 1.35,
-            }}
-          >
-            Atendimento por Integrador regional credenciado · Sem compra de hardware
+          <div style={{ fontSize: 24, color: '#e2e8f0', lineHeight: 1.35 }}>
+            Condomínios · Residências · Empresas · Indústrias · Comércios · Propriedades rurais
           </div>
         </div>
       </div>
     ),
-    {
-      ...size,
-    },
+    { ...size },
   );
 }

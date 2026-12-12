@@ -23,9 +23,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Khroma CRM para Gestores | Plataforma para Integradores',
+  title: 'KHROMA para Master | Rede ORBITAL e Distribuição',
   description:
-    'Precisa gerir integradores sem planilhas? O Khroma CRM centraliza carteira regional, leads, Estoque de Distribuição e apuração transparente.',
+    'Desenvolva mercados e redes de integradores com o CRM KHROMA. Centralize carteira regional, leads, Estoque de Distribuição e apuração transparente.',
   routePath: '/para-gestores',
   indexable: true,
 });
@@ -35,32 +35,32 @@ export default function GestoresPage() {
     <>
       <JsonLdScript graph={buildGestorJsonLdGraph(FAQ_GESTOR_ENTRIES, HOW_IT_WORKS_GESTOR)} />
       <HeroSection content={HERO_GESTOR_CONTENT} />
-      <KeyTakeawaysSection title="Principais pontos para Gestores" takeaways={KEY_TAKEAWAYS_GESTOR} />
+      <KeyTakeawaysSection title="Principais pontos para Master" takeaways={KEY_TAKEAWAYS_GESTOR} />
       <ValuePillarsSection title="Estrutura para Gestão Regional e Distribuição" pillars={PILLARS_GESTOR} />
       <ComparisonTableSection
         id="comparativo-gestores"
         tableContent={COMPARISON_GESTOR}
-        cta={{ label: 'Quero gerir minha carteira no Khroma CRM', href: '#cadastro-gestor' }}
+        cta={{ label: 'Quero operar minha carteira no CRM KHROMA', href: '#cadastro-gestor' }}
       />
       <HowItWorksSection id="como-funciona-gestor" content={HOW_IT_WORKS_GESTOR} />
       <TrustAuthoritySection title="Governança de Carteira e Auditoria" pillars={TRUST_GESTOR_ITEMS} />
-      <FaqSection id="faq-gestores" title="Perguntas frequentes de Gestores e Distribuidores" entries={FAQ_GESTOR_ENTRIES} />
-      <Section id="cadastro-gestor" tone="muted" ariaLabel="Solicitar credenciamento de Gestor">
+      <FaqSection id="faq-gestores" title="Perguntas frequentes de Master e Distribuidores" entries={FAQ_GESTOR_ENTRIES} />
+      <Section id="cadastro-gestor" tone="muted" ariaLabel="Solicitar credenciamento de Master">
         <Container>
           <div className="mx-auto max-w-2xl space-y-6">
             <div className="space-y-2">
               <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
-                Solicitar credenciamento como Gestor ou Distribuidor
+                Solicitar credenciamento como Master ou Distribuidor
               </h2>
               <p className="text-base" style={{ color: 'var(--ink-secondary)' }}>
-                Informe sua região de atuação para análise direta da Operadora Khroma.
+                Informe sua região de atuação para análise direta da Operadora KHROMA.
               </p>
             </div>
             <LeadForm
               audienceProfile="PARTNER_B2B"
               defaultPartnerProfile="GESTOR"
-              submitLabel="Solicitar credenciamento de Gestor"
-              trustNote="Análise pela Operadora Khroma · Dados protegidos conforme LGPD"
+              submitLabel="Solicitar credenciamento de Master"
+              trustNote="Análise pela Operadora KHROMA · Dados protegidos conforme LGPD"
             />
           </div>
         </Container>

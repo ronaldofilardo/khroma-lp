@@ -2,8 +2,8 @@ import { FAQ_CONSUMER_ENTRIES } from '@/content/consumer-faq-table-content';
 import { FAQ_B2B_ENTRIES } from '@/content/faq-b2b-content';
 import { FAQ_GESTOR_ENTRIES } from '@/content/gestor-content';
 import {
-  COMODATO_TERMS_LABEL,
   HARDWARE_CATALOG_ENTRIES,
+  formatCommercialModelsLabel,
 } from '@/content/hardware-catalog-content';
 import { ROLE_COMPARISON_ROWS } from '@/content/home-hub-content';
 import {
@@ -33,9 +33,9 @@ function formatServicesSection(): string {
 function formatHardwareSection(): string {
   const lines = HARDWARE_CATALOG_ENTRIES.map(
     (entry) =>
-      `- **${entry.code} — ${entry.name}** [${entry.category} · ${entry.comodatoMonths}]: ${entry.summary} Vínculo obrigatório: ${entry.mandatoryServices}. Compatibilidade: ${entry.optionalCompatibility}.`,
+      `- **${entry.code} — ${entry.name}** [${entry.pdfGroup} · ${formatCommercialModelsLabel(entry.commercialModels)}]: ${entry.summary} Vínculo: ${entry.mandatoryServices}. Compatibilidade: ${entry.optionalCompatibility}.`,
   );
-  return `## Catálogo de Equipamentos em Comodato (${COMODATO_TERMS_LABEL})\n${lines.join('\n')}`;
+  return `## Catálogo de Equipamentos KHROMA Indústria\n${lines.join('\n')}`;
 }
 
 export function buildLlmsFullContent(): string {
@@ -47,16 +47,16 @@ export function buildLlmsFullContent(): string {
 
   const sections = [
     `# ${SITE_CONFIG.brandName} — Especificação Completa para Agentes de IA (llms-full.txt)\n\n> ${SITE_CONFIG.tagline}. Idioma: ${SITE_CONFIG.locale}. URL Canônica: ${SITE_CONFIG.canonicalUrl}. CRM Autenticado: ${SITE_CONFIG.crmUrl}.`,
-    `## Separação dos 3 Públicos na Rede Khroma\n${rolesLines.join('\n')}`,
-    `## Arquitetura de Dados e Política Comercial\n- **Isolamento de Mídia no CRM:** o CRM administrativo Khroma não trafega, captura nem armazena fotos ou vídeos; processa apenas sinais lógicos (ONLINE, OFFLINE, ERROR, ACCESS_GRANTED) para liberar a operação aos parceiros.\n- **Serviços com Imagem e Vídeo:** portaria inteligente, vigilância colaborativa, LPR, biometria facial e analíticos operam com áudio, imagem e vídeo na camada operacional dos parceiros credenciados sob LGPD.\n- **Autonomia de Preços:** a Khroma não expõe preços finais na Landing Page porque cada Integrador define livremente o valor repassado à sua carteira de clientes.\n- **Comodato B2B vs. Licença Mensal:** o comodato de hardware (24, 36 ou 48 meses) é firmado entre Khroma e Integrador; o cliente final não paga comodato, mas sim uma recorrência mensal ao integrador pela licença de uso.`,
+    `## Separação dos 3 Públicos na Rede KHROMA\n${rolesLines.join('\n')}`,
+    `## Arquitetura de Dados e Política Comercial\n- **Isolamento de Mídia no CRM:** o CRM administrativo KHROMA (parte do pacote ORBITAL) não trafega, captura nem armazena fotos ou vídeos; processa apenas sinais lógicos (ONLINE, OFFLINE, ERROR, ACCESS_GRANTED) para liberar a operação aos parceiros.\n- **Serviços com Imagem e Vídeo:** portaria inteligente, vigilância colaborativa, LPR, biometria facial e analíticos operam com áudio, imagem e vídeo na camada operacional dos parceiros credenciados sob LGPD.\n- **Autonomia de Preços:** a KHROMA não expõe preços finais na Landing Page porque cada Integrador define livremente o valor repassado à sua carteira de clientes.\n- **Modelos Comerciais KHROMA Indústria:** equipamentos físicos operam em comercialização, locação ou comodato (24, 36 ou 48 meses para parceiros elegíveis) conforme cada equipamento.`,
     formatServicesSection(),
     formatHardwareSection(),
     `## Glossário Técnico (${buildCanonicalUrl('/glossario')})\n${glossaryLines.join('\n')}`,
-    formatFaqSection('Perguntas Frequentes — Gestores e Distribuidores (/para-gestores)', FAQ_GESTOR_ENTRIES),
+    formatFaqSection('Perguntas Frequentes — Master e Distribuidores (/para-gestores)', FAQ_GESTOR_ENTRIES),
     formatFaqSection('Perguntas Frequentes — Integradores (/para-integradores)', FAQ_B2B_ENTRIES),
-    formatFaqSection('Perguntas Frequentes — Clientes Finais: Condomínios, Empresas, Indústrias e Residências (/para-clientes)', FAQ_CONSUMER_ENTRIES),
+    formatFaqSection('Perguntas Frequentes — Clientes Finais (/para-clientes)', FAQ_CONSUMER_ENTRIES),
     `## Base de Conhecimento Técnica Completa (${buildCanonicalUrl('/conhecimento')})\n\n${knowledgeSections.join('\n\n---\n\n')}`,
-    `## Rotas Canônicas\n- ${buildCanonicalUrl('/')}\n- ${buildCanonicalUrl('/para-gestores')}\n- ${buildCanonicalUrl('/para-integradores')}\n- ${buildCanonicalUrl('/para-clientes')}\n- ${buildCanonicalUrl('/servicos')}\n- ${buildCanonicalUrl('/equipamentos')}\n- ${buildCanonicalUrl('/conhecimento')}\n- ${buildCanonicalUrl('/glossario')}\n- ${buildCanonicalUrl('/sitemap.xml')}`,
+    `## Rotas Canônicas\n- ${buildCanonicalUrl('/')}\n- ${buildCanonicalUrl('/para-clientes')}\n- ${buildCanonicalUrl('/parceiros')}\n- ${buildCanonicalUrl('/solucoes')}\n- ${buildCanonicalUrl('/equipamentos')}\n- ${buildCanonicalUrl('/para-gestores')}\n- ${buildCanonicalUrl('/para-integradores')}\n- ${buildCanonicalUrl('/servicos')}\n- ${buildCanonicalUrl('/conhecimento')}\n- ${buildCanonicalUrl('/glossario')}\n- ${buildCanonicalUrl('/sitemap.xml')}`,
   ];
 
   return `${sections.join('\n\n')}\n`;

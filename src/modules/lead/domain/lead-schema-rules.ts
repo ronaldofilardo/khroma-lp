@@ -1,53 +1,49 @@
 import { z } from 'zod';
+import {
+  consumerUnitTypeSchema,
+  hasValidBrazilianPhoneDigits,
+  hasValidTaxIdDigits,
+  leadAudienceProfileSchema,
+  leadFormVariantSchema,
+  partnerInterestProfileSchema,
+} from './lead-enums-rules';
 
-export const leadAudienceProfileSchema = z.enum(['PARTNER_B2B', 'CONSUMER_CLIENT']);
-export const partnerInterestProfileSchema = z.enum(['INTEGRADOR', 'GESTOR', 'DISTRIBUIDOR']);
-export const consumerUnitTypeSchema = z.enum(['CONDOMINIO', 'EMPRESA', 'INDUSTRIA', 'RESIDENCIA']);
+export * from './lead-enums-rules';
 
-export type LeadAudienceProfile = z.infer<typeof leadAudienceProfileSchema>;
-export type PartnerInterestProfile = z.infer<typeof partnerInterestProfileSchema>;
-export type ConsumerUnitType = z.infer<typeof consumerUnitTypeSchema>;
+const optionalText = (maxLength: number) => z.string().trim().max(maxLength).optional().default('');
 
-function hasValidBrazilianPhoneDigits(rawPhone: string): boolean {
-  const digitsOnly = rawPhone.replace(/\D/g, '');
-  return digitsOnly.length >= 10 && digitsOnly.length <= 13;
-}
-
-export const leadSubmissionSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, 'Informe seu nome completo (mínimo 2 caracteres).')
-    .max(160, 'Nome deve ter no máximo 160 caracteres.'),
-  email: z
-    .string()
-    .trim()
-    .email('Informe um e-mail válido.')
-    .max(254, 'E-mail deve ter no máximo 254 caracteres.'),
-  phone: z
-    .string()
-    .trim()
-    .max(20, 'Telefone deve ter no máximo 20 caracteres.')
-    .refine(
-      hasValidBrazilianPhoneDigits,
-      'Informe o telefone com DDD válido (mínimo 10 dígitos).',
-    ),
-  audienceProfile: leadAudienceProfileSchema,
-  partnerProfile: partnerInterestProfileSchema.optional(),
-  consumerUnitType: consumerUnitTypeSchema.optional(),
-  notes: z
-    .string()
-    .trim()
-    .max(800, 'Observação deve ter no máximo 800 caracteres.')
-    .optional()
-    .default(''),
-  lgpdAccepted: z.literal(true, {
-    message: 'É necessário aceitar a Política de Privacidade.',
-  }),
-  companyWebsite: z.string().max(200).optional().default(''),
-  sourcePage: z.string().trim().max(120).optional().default(''),
-  utmSummary: z.string().trim().max(240).optional().default(''),
-});
+export const leadSubmissionSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Informe seu nome completo (mínimo 2 caracteres).').max(160),
+    email: z.string().trim().email('Informe um e-mail válido.').max(254),
+    phone: z.string().trim().max(20).refine(hasValidBrazilianPhoneDigits, 'Informe o telefone com DDD válido (mínimo 10 dígitos).'),
+    audienceProfile: leadAudienceProfileSchema,
+    partnerProfile: partnerInterestProfileSchema.optional(),
+    consumerUnitType: consumerUnitTypeSchema.optional(),
+    formVariant: leadFormVariantSchema.optional().default('default'),
+    organizationName: optionalText(120),
+    cityState: optionalText(80),
+    taxId: optionalText(20),
+    targetRegion: optionalText(80),
+    experienceSummary: optionalText(120),
+    notes: z.string().trim().max(450, 'Observação deve ter no máximo 450 caracteres.').optional().default(''),
+    lgpdAccepted: z.literal(true, { message: 'É necessário aceitar a Política de Privacidade.' }),
+    companyWebsite: z.string().max(200).optional().default(''),
+    sourcePage: optionalText(120),
+    utmSummary: optionalText(240),
+  })
+  .superRefine((submission, ctx) => {
+    const needsCity = submission.formVariant === 'consumer' || submission.formVariant === 'orbital';
+    if (needsCity && submission.cityState.length < 2) {
+      ctx.addIssue({ code: 'custom', path: ['cityState'], message: 'Informe cidade e estado.' });
+    }
+    if (submission.formVariant === 'orbital' && submission.organizationName.length < 2) {
+      ctx.addIssue({ code: 'custom', path: ['organizationName'], message: 'Informe a empresa ou razão social.' });
+    }
+    if (submission.formVariant === 'orbital' && !hasValidTaxIdDigits(submission.taxId)) {
+      ctx.addIssue({ code: 'custom', path: ['taxId'], message: 'Informe um CPF ou CNPJ válido.' });
+    }
+  });
 
 export type LeadSubmissionInput = z.infer<typeof leadSubmissionSchema>;
 export type LeadSubmissionRawInput = z.input<typeof leadSubmissionSchema>;

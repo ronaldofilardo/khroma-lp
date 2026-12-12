@@ -22,12 +22,11 @@ export function CatalogDualCta() {
                 Implante no condomínio, empresa, indústria ou residência
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                Receba atendimento de um integrador regional credenciado na sua cidade para dimensionar serviços e
-                equipamentos por licença de uso mensal, sem comprar hardware.
+                Receba atendimento após triagem na KHROMA para dimensionar soluções e equipamentos no modelo comercial adequado ao seu projeto.
               </p>
             </div>
             <div className="mt-5">
-              <ActionLink href="/para-clientes#contato-cliente" variant="primary">
+              <ActionLink href="/para-clientes#formulario" variant="primary">
                 Sou Cliente Final
               </ActionLink>
             </div>
@@ -49,7 +48,7 @@ export function CatalogDualCta() {
                 Oferte na sua carteira ou opere uma carteira regional
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                Integradores implantam e definem o preço ao cliente; Gestores e Distribuidores lideram carteiras
+                Integradores implantam e definem o preço ao cliente; parceiros Master lideram carteiras
                 regionais com custódia nativa.
               </p>
             </div>
@@ -62,7 +61,7 @@ export function CatalogDualCta() {
                 className="text-sm font-semibold underline"
                 style={{ color: 'var(--surface-accent)' }}
               >
-                Sou Gestor / Distribuidor
+                Sou Master / Distribuidor
               </Link>
             </div>
           </article>

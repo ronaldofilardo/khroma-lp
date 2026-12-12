@@ -3,9 +3,9 @@ import { TERMSET_ID } from './graph-base-entities';
 export const DEFINED_TERMS = [
   {
     id: 'comodato-hardware',
-    name: 'Comodato de Hardware Khroma',
+    name: 'Comodato de Hardware KHROMA',
     description:
-      'Modelo B2B de cessão de uso de totens, câmera IP 2MP, roteador 4G e chip 4G entre a Khroma e o Integrador em ciclos de 24, 36 ou 48 meses contados da instalação, permitindo ao integrador ofertar licença de uso mensal ao cliente final sem compra de hardware.',
+      'Modelo B2B de cessão de uso de equipamentos elegíveis entre a KHROMA e o Integrador em ciclos de 24, 36 ou 48 meses contados da instalação, coexistindo com opções de comercialização e locação conforme cada equipamento.',
   },
   {
     id: 'direito-de-uso',
@@ -17,19 +17,19 @@ export const DEFINED_TERMS = [
     id: 'isolamento-de-midia-crm',
     name: 'Isolamento de Mídia no CRM',
     description:
-      'Regra técnica interna do CRM Khroma que trafega e armazena apenas sinais lógicos (ONLINE, OFFLINE, ERROR, ACCESS_GRANTED) para liberar a operação aos parceiros, os quais executam os serviços de imagem e vídeo conforme a LGPD.',
+      'Regra técnica interna do CRM KHROMA que trafega e armazena apenas sinais lógicos (ONLINE, OFFLINE, ERROR, ACCESS_GRANTED) para liberar a operação aos parceiros, os quais executam os serviços de imagem e vídeo conforme a LGPD.',
   },
   {
     id: 'custodia-de-carteira',
     name: 'Custódia de Carteira',
     description:
-      'Mecanismo nativo de continuidade operacional em que a Operadora Khroma assume temporariamente a gestão de integradores e clientes quando um gestor se desliga da rede, preservando histórico, licenças e cobranças até transferência auditada.',
+      'Mecanismo nativo de continuidade operacional em que a Operadora KHROMA assume temporariamente a gestão de integradores e clientes quando um Master se desliga da rede, preservando histórico, licenças e cobranças até transferência auditada.',
   },
   {
     id: 'portaria-inteligente',
     name: 'Portaria Inteligente',
     description:
-      'Serviço operacional (KMS-0102) executado pelo parceiro credenciado combinando videochamada, telefonia SIP e controle remoto de acesso condominial ou corporativo após liberação lógica do CRM Khroma.',
+      'Serviço operacional (KMS-0102) executado pelo parceiro credenciado combinando videochamada, telefonia SIP e controle remoto de acesso condominial ou corporativo após liberação lógica do CRM KHROMA.',
   },
   {
     id: 'lpr-leitura-de-placas',
@@ -43,13 +43,37 @@ export const DEFINED_TERMS = [
     description:
       'Serviço de reconhecimento facial (KMS-0107 e KMS-0109 com 30 dias de retenção) para autenticação de pedestres em portarias, operado na infraestrutura do integrador e parceiros sob LGPD.',
   },
+  {
+    id: 'orbital',
+    name: 'ORBITAL',
+    description:
+      'Arquitetura de parceria da KHROMA & Co. que organiza núcleo (KHROMA), planetas (Master), satélites (Integradores) e clientes em ciclo contínuo de recorrência, com o CRM integrado à estrutura operacional.',
+  },
+  {
+    id: 'master',
+    name: 'Master',
+    description:
+      'Parceiro regional do ecossistema ORBITAL responsável por desenvolver territórios, mercados e redes de Integradores, podendo atuar também como Distribuidor Autorizado com Estoque de Distribuição.',
+  },
+  {
+    id: 'khroma-one',
+    name: 'KHROMA One',
+    description:
+      'Frente de soluções e inteligência da KHROMA & Co. voltada a aplicações residenciais, corporativas (Indústria 5.0 e Comércio Inteligente), agropecuárias e de vigilância colaborativa.',
+  },
+  {
+    id: 'khroma-industria',
+    name: 'KHROMA Indústria',
+    description:
+      'Frente responsável pelo desenvolvimento, fabricação e fornecimento de equipamentos físicos (totens, estruturas de monitoramento, câmeras e conectividade) em comercialização, locação ou comodato.',
+  },
 ] as const;
 
 export function buildDefinedTermSetNode() {
   const termSetReference = {
     '@type': 'DefinedTermSet',
     '@id': TERMSET_ID,
-    name: 'Glossário Técnico Khroma',
+    name: 'Glossário Técnico KHROMA & Co.',
   };
 
   return {

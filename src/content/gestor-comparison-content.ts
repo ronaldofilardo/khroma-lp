@@ -1,15 +1,15 @@
 import type { ComparisonTableContent } from './pillars-b2b-content';
 
 export const COMPARISON_GESTOR: ComparisonTableContent = {
-  title: 'Por que gerir sua rede de integradores no Khroma CRM',
+  title: 'Por que gerir sua rede de integradores no CRM KHROMA',
   subtitle:
-    'Comparação direta entre acompanhar parceiros em planilhas soltas e operar tudo na plataforma Khroma CRM.',
-  headers: ['Desafio do Gestor', 'Gestão Manual / Planilhas', 'Plataforma Khroma CRM'],
+    'Comparação direta entre acompanhar parceiros em planilhas soltas e operar tudo na plataforma CRM KHROMA.',
+  headers: ['Desafio do Master', 'Gestão Manual / Planilhas', 'Plataforma CRM KHROMA'],
   rows: [
     {
       criterion: 'Gestão de integradores e coordenadores',
       traditional: 'Cadastros espalhados sem visão unificada de leads e carteira',
-      khroma: 'Gestão centralizada de integradores, leads regionais e licenças ativas no Khroma CRM',
+      khroma: 'Gestão centralizada de integradores, leads regionais e licenças ativas no CRM KHROMA',
     },
     {
       criterion: 'Estoque regional e abastecimento',

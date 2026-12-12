@@ -3,10 +3,10 @@ import { SITE_CONFIG } from '@/lib/site-config';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_CONFIG.brandName} — Plataforma B2B de Comodato e Automação`,
+    name: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`,
     short_name: SITE_CONFIG.brandName,
     description:
-      'Plataforma B2B de licenciamento 1:1, comodato em 24, 36 ou 48 meses e serviços de portaria inteligente, LPR, biometria facial e IA.',
+      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA One, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

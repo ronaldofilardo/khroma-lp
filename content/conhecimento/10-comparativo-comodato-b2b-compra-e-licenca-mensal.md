@@ -1,31 +1,40 @@
 ---
-dateModified: 2026-12-11
-version: "1.0"
+version: "2.0"
+description: "Compare modelos tradicionais de compra avulsa e software puro com o ecossistema integrado KHROMA One, KHROMA Indústria e ORBITAL."
 ---
 
-# 10. Comparativo: Comodato B2B, Compra Tradicional e Licença Mensal
+# 10. Comparativo: Compra Tradicional, Software Puro e Ecossistema KHROMA
 
-> **Em resumo:** Enquanto a compra tradicional imobiliza caixa em equipamentos que envelhecem e o software puro exige que o integrador ou cliente compre todo o hardware por conta própria, o ecossistema Khroma combina comodato B2B de 24, 36 ou 48 meses para o integrador com recorrência mensal de licença de uso para o cliente final.
+> **Em resumo:** Enquanto a aquisição isolada imobiliza capital sem integração e o software puro exige que o integrador monte toda a infraestrutura por conta própria, o ecossistema KHROMA integra soluções (KHROMA One), hardware em modelos flexíveis (KHROMA Indústria) e CRM operacional (ORBITAL).
 
-## Matriz Comparativa de Modelos
+## Matriz Comparativa Entre Modelos de Mercado
 
-| Critério | Compra Tradicional de Hardware | Software Puro (Sem Hardware) | Ecossistema Khroma (Comodato B2B + Licença Mensal) |
+| Critério Operacional | Compra Tradicional Isolada | Software Puro (Sem Hardware) | Ecossistema KHROMA & Co. |
 | :--- | :--- | :--- | :--- |
-| **Desembolso inicial em equipamentos** | Alto investimento imediato na compra de totens e câmeras | Integrador ou cliente precisa comprar 100% do hardware fora | **Zero compra inicial:** comodato B2B (24, 36 ou 48 meses) ao integrador; licença mensal ao cliente |
-| **Atualização de equipamentos antigos** | Exige nova compra integral quando o parque fica obsoleto | Depende integralmente de reposição custeada pelo comprador | Substituição ágil por S/N e possibilidade de aproveitar câmeras compatíveis já existentes |
-| **Serviços com IA embarcada** | Muitas vezes restritos ou cobrados em ferramentas separadas | Exige integrar hardware e software de múltiplos fornecedores | Portaria, LPR, Biometria Facial, Mapa de Calor, Contador de Objetos e Perímetro homologados juntos |
-| **Fluxo financeiro do integrador** | Capital imobilizado e risco de estoque parado | Cobrança de licenças separada da entrega física de hardware | Sem saldo pré-pago (1ª cheia, 2ª acerto, 3ª+ recorrente) + gateway Asaas integrado ou Canal Próprio |
-| **O que o cliente final contrata** | Compra de patrimônio sujeito a depreciação e manutenção avulsa | Contrato separado de software sem cobertura física | Recorrência mensal pela licença de uso dos equipamentos e serviços com o integrador regional |
+| **Disponibilização de hardware** | Alto desembolso único sem vínculo com evolução tecnológica | Integrador ou cliente precisa buscar 100% do hardware fora | Comercialização, locação ou comodato B2B (24, 36 ou 48 meses) conforme cada equipamento |
+| **Atualização e substituição** | Exige nova aquisição integral quando o parque fica obsoleto | Reposição totalmente desconectada da camada de licenças | Substituição rastreada por `S/N` e aproveitamento de câmeras compatíveis existentes |
+| **Soluções de inteligência e IA** | Recursos limitados ou fragmentados em sistemas desconexos | Exige integrar hardware e software de múltiplos fornecedores | Portaria, Vigilância, LPR, Biometria Facial, Mapa de Calor, Contador e Perímetro no mesmo ecossistema |
+| **Operação comercial do integrador** | Planilhas paralelas e estoque sem histórico unificado | Cobrança de licenças separada da entrega física de equipamentos | Licenciamento 1:1 sem saldo pré-pago + Gateway Asaas integrado ou Canal Próprio no CRM |
+| **Continuidade e governança** | Risco de ruptura em trocas de distribuidor ou técnico | Sem custódia formal de carteira na troca de gestão | Custódia nativa de carteira pela Operadora e proteção de dados sob LGPD |
+
+## Como Escolher o Modelo Comercial Adequado
+
+- **Comercialização:** indicada quando a operação ou o parceiro opta pela aquisição direta de equipamentos físicos elegíveis do catálogo industrial.
+- **Locação:** indicada para operações que preferem assinatura operacional vinculada ao contrato de serviço.
+- **Comodato B2B (24, 36 ou 48 meses):** indicado para Integradores credenciados que desejam escalar carteira com equipamentos rastreados por `S/N` sem imobilizar capital na aquisição dos itens elegíveis.
 
 ## Perguntas Frequentes
 
-### Qual a diferença prática para o integrador entre comodato Khroma e compra de equipamentos?
-No comodato B2B (24, 36 ou 48 meses), o integrador escala a carteira de clientes sem imobilizar capital na compra de totens e câmeras e conta com rastreabilidade por S/N e logística reversa.
+### Qual a diferença prática para o Integrador entre comodato, locação e comercialização?
+A KHROMA Indústria disponibiliza comercialização, locação e comodato conforme o equipamento. No comodato B2B (24, 36 ou 48 meses), o Integrador escala a carteira com rastreabilidade por `S/N` e logística reversa sem imobilizar capital inicial nos itens elegíveis.
 
-### E para o cliente final, vale mais comprar ou pagar recorrência mensal de licença de uso?
-Na licença de uso mensal com o integrador, residências, condomínios, empresas e indústrias modernizam o monitoramento e a identificação sem descapitalizar o orçamento com compra de hardware.
+### Quais formatos comerciais o cliente final pode contratar na ponta?
+Com apoio do parceiro regional credenciado, condomínios, residências, empresas, indústrias, comércios e propriedades rurais contratam soluções e equipamentos nos modelos comerciais aplicáveis ao projeto.
+
+### Posso combinar equipamentos novos da KHROMA Indústria com câmeras existentes?
+Sim. O Integrador avalia os dispositivos já instalados no local para aproveitar o que for tecnicamente compatível e complementar apenas os pontos necessários com novos equipamentos.
 
 ## Limites Explícitos
 
-- Os prazos de comodato de 24, 36 ou 48 meses aplicam-se exclusivamente à relação B2B entre Khroma e Integrador.
-- Consulte [Equipamentos em Comodato](/equipamentos) e [Para Clientes Finais](/para-clientes).
+- Os prazos de comodato de 24, 36 ou 48 meses aplicam-se à relação B2B entre KHROMA e Integrador credenciado.
+- Consulte [Equipamentos KHROMA Indústria](/equipamentos) e [Clientes](/para-clientes).

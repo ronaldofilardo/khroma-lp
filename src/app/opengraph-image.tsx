@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const dynamic = 'force-static';
-export const alt = 'Khroma — Plataforma B2B de Comodato, Licenciamento 1:1 e Serviços de Segurança';
+export const alt = 'KHROMA & Co. — Ecossistema ORBITAL, KHROMA One e KHROMA Indústria';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
               letterSpacing: '-0.02em',
             }}
           >
-            Khroma
+            KHROMA &amp; Co.
           </span>
           <span
             style={{
@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
               borderRadius: 8,
             }}
           >
-            Plataforma B2B · Comodato · LGPD
+            KHROMA One · KHROMA Indústria · ORBITAL
           </span>
         </div>
 
@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
               maxWidth: 980,
             }}
           >
-            Comodato de hardware em 24, 36 ou 48 meses, licenciamento 1:1 e serviços de segurança e IA
+            Soluções inteligentes, equipamentos e oportunidades de negócios em ecossistema integrado
           </div>
           <div
             style={{
@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.35,
             }}
           >
-            Para Gestores, Integradores, Condomínios, Empresas, Indústrias e Residências
+            Para Master, Integradores e Clientes Finais em todo o Brasil
           </div>
         </div>
       </div>

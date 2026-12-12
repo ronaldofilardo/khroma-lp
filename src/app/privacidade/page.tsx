@@ -1,21 +1,22 @@
-import type { Metadata } from 'next';
 import { Container, Section } from '@/design-system';
-import { SITE_CONFIG, buildCanonicalUrl, getSiteEntityProfile } from '@/lib/site-config';
+import { SITE_CONFIG, getSiteEntityProfile } from '@/lib/site-config';
+import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: 'Política de Privacidade',
-  description: 'Diretrizes de tratamento de dados pessoais e conformidade LGPD da Khroma Landing Page.',
-  alternates: { canonical: buildCanonicalUrl('/privacidade') },
-  robots: { index: false, follow: true },
-};
+export const metadata = buildPageMetadata({
+  title: 'Política de Privacidade | KHROMA & Co.',
+  description:
+    'Diretrizes de tratamento de dados pessoais, finalidade comercial e conformidade LGPD da plataforma KHROMA & Co.',
+  routePath: '/privacidade',
+  indexable: false,
+});
 
 export default function PrivacyPage() {
   const entity = getSiteEntityProfile();
   const dpoNotice = entity.dpoContact
     ? `Solicitações de acesso, correção ou eliminação de dados devem ser encaminhadas ao Encarregado (DPO): ${entity.dpoContact}.`
-    : 'Solicitações de acesso, correção ou eliminação de dados pessoais (LGPD) podem ser protocoladas diretamente pelos canais oficiais da Khroma.';
+    : 'Solicitações de acesso, correção ou eliminação de dados pessoais (LGPD) podem ser protocoladas diretamente pelos canais oficiais da KHROMA & Co.';
 
   return (
     <Section ariaLabel="Política de Privacidade">
@@ -32,9 +33,11 @@ export default function PrivacyPage() {
               1. Dados coletados e finalidade
             </h2>
             <p>
-              Esta página coleta exclusivamente os dados informados nos formulários de contato (nome, e-mail,
-              telefone com DDD, perfil e mensagem opcional) para triagem comercial e atendimento regional
-              pela equipe Khroma ou parceiro credenciado.
+              Coletamos os dados informados nos formulários de contato: nome completo, e-mail, telefone com DDD,
+              segmento de interesse ou perfil de atuação, empresa ou condomínio (ou razão social), cidade e estado,
+              CPF ou CNPJ (na parceria ORBITAL), região pretendida, experiência no setor e descrição opcional, além
+              da página de origem e parâmetros de campanha (UTM), para triagem e atendimento regional pela KHROMA &amp;
+              Co. ou parceiro credenciado.
             </p>
           </section>
           <section className="space-y-2">
@@ -42,8 +45,8 @@ export default function PrivacyPage() {
               2. Destino e armazenamento
             </h2>
             <p>
-              A Landing Page não mantém banco de dados próprio. As informações são transmitidas via servidor
-              para o CRM Khroma sob criptografia e trilha de auditoria.
+              A Landing Page não mantém banco de dados próprio. As informações são transmitidas via servidor para o
+              CRM KHROMA sob criptografia e trilha de auditoria.
             </p>
           </section>
           <section className="space-y-2">

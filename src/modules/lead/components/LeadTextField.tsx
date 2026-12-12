@@ -7,6 +7,7 @@ interface LeadTextFieldProps {
   type: 'text' | 'email' | 'tel';
   autoComplete: string;
   placeholder?: string;
+  required?: boolean;
   value: string;
   errorMessage?: string;
   onChange: (nextValue: string) => void;
@@ -26,6 +27,7 @@ export function LeadTextField({
   type,
   autoComplete,
   placeholder,
+  required = true,
   value,
   errorMessage,
   onChange,
@@ -41,7 +43,7 @@ export function LeadTextField({
         id={id}
         name={name}
         type={type}
-        required
+        required={required}
         autoComplete={autoComplete}
         placeholder={placeholder}
         value={value}

@@ -19,6 +19,8 @@ const requiredVars = [
   'NEXT_PUBLIC_ORG_LEGAL_NAME',
   'NEXT_PUBLIC_ORG_TAX_ID',
   'NEXT_PUBLIC_ORG_DPO_EMAIL',
+  'KHROMA_CRM_URL',
+  'KHROMA_LEAD_INGESTION_SECRET',
 ];
 
 for (const envName of requiredVars) {

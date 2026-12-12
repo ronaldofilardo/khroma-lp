@@ -1,32 +1,44 @@
 ---
-dateModified: 2026-12-11
-version: "1.1"
+version: "2.0"
+description: "Conheça os controles LGPD do CRM KHROMA: criptografia AES-256-GCM, proteção Argon2id, auditoria append-only e isolamento entre gestão e mídia."
 ---
 
 # 5. Segurança, LGPD e Arquitetura de Dados do CRM
 
-> **Em resumo:** O CRM Khroma protege dados pessoais com criptografia avançada (AES-256-GCM), trilha imutável de alterações e consentimento registrado LGPD, isolando a administração de licenças da operação de áudio, vídeo e analíticos executada pelos parceiros.
+> **Em resumo:** O CRM KHROMA protege dados cadastrais com criptografia AES-256-GCM, proteção de credenciais Argon2id, trilha de auditoria append-only e registro de consentimento LGPD, isolando a camada administrativa da operação de áudio, vídeo e analíticos executada pelos parceiros.
 
-## Controles de Segurança e Privacidade (LGPD)
+## Controles Técnicos de Proteção de Dados (LGPD)
 
-| Controle de Proteção | Como Protege Parceiros e Clientes |
+A arquitetura do CRM KHROMA foi estruturada para separar dados administrativos de fluxos operacionais de mídia, aplicando controles verificáveis em todas as camadas:
+
+| Controle Implementado | Finalidade e Proteção Prática |
 | :--- | :--- |
-| **Criptografia AES-256-GCM** | Proteção em repouso de dados cadastrais sensíveis (CPF, CNPJ e documentos) com mascaramento em tela. |
-| **Proteção de Credenciais (Argon2id)** | Acesso protegido para parceiros e separação rígida de dados entre carteiras e clientes. |
-| **Registro Imutável de Alterações** | Histórico preservado de mudanças críticas em carteira, contratos e cobranças (auditoria append-only). |
-| **Consentimento Registrado** | Comprovação da finalidade autorizada pelo titular conforme exige a LGPD. |
+| **Criptografia AES-256-GCM** | Proteção em repouso de CPF, CNPJ e dados sensíveis com busca determinística por hash e mascaramento em interface |
+| **Proteção de Credenciais (Argon2id)** | Armazenamento seguro de senhas de parceiros Master e Integradores com isolamento rígido por carteira |
+| **Auditoria Append-Only (`before`/`after`)** | Registro imutável de estado anterior e posterior em alterações críticas de carteira, contratos, licenças e apurações |
+| **Consentimento Versionado** | Registro formal da finalidade autorizada pelo titular na coleta de leads e cadastros, em conformidade com a LGPD |
 
-## Separação Entre Gestão Administrativa e Serviços com Vídeo
+## Isolamento Entre CRM Administrativo e Camada de Mídia
 
-- **No painel administrativo do CRM (arquitetura de isolamento de mídia):** o CRM trafega apenas estados operacionais (equipamento ativo, indisponível ou liberação de acesso), sem centralizar gravações nem fotos pessoais no banco administrativo.
-- **Nos serviços contratados pelo cliente:** soluções como [Portaria Inteligente, Vigilância Colaborativa, LPR e Biometria Facial](/conhecimento/7-catalogo-de-servicos-e-analiticos-ia) operam com áudio, imagem e vídeo na infraestrutura do parceiro regional credenciado, garantindo o funcionamento completo do serviço dentro das normas da LGPD.
+- **No CRM administrativo (sinais lógicos):** o sistema trafega e armazena apenas eventos de estado operacional (`ONLINE`, `OFFLINE`, `ERROR`, `ACCESS_GRANTED`) necessários para controlar licenças, estoque por S/N e adimplência. Nenhuma fotografia de morador, placa ou gravação de câmera fica armazenada no banco administrativo do CRM.
+- **Na camada operacional dos parceiros:** os serviços contratados pelo cliente — como [Portaria Inteligente, Vigilância Colaborativa, LPR e Biometria Facial](/conhecimento/7-catalogo-de-servicos-e-analiticos-ia) — processam áudio, imagem e vídeo diretamente na infraestrutura operacional do parceiro regional credenciado, respeitando os prazos de retenção (como 7 dias ou 30 dias) e as obrigações da LGPD.
+
+## Governança Multi-Tenant na Rede ORBITAL
+
+Cada parceiro Master acessa exclusivamente os Integradores e indicadores da sua carteira regional, enquanto cada Integrador visualiza apenas os clientes finais vinculados à sua operação. A Landing Page pública não mantém banco de dados próprio: as solicitações enviadas pelos formulários são validadas no servidor e encaminhadas via canal autenticado ao CRM para triagem.
 
 ## Perguntas Frequentes
 
 ### Onde ficam armazenadas as imagens de câmeras e biometria facial?
-As imagens e transmissões de vídeo são processadas exclusivamente na camada operacional do parceiro credenciado contratado pelo cliente, nunca no banco administrativo do CRM.
+As imagens, vídeos e leituras biométricas são processadas exclusivamente na camada operacional do parceiro regional contratado pelo cliente, nunca no banco administrativo do CRM KHROMA.
 
-### Como o cliente final ou titular exerce seus direitos previstos na LGPD?
-Os pedidos de acesso, correção ou eliminação de dados seguem a Política de Privacidade oficial da Khroma e do integrador responsável pelo atendimento local.
+### Um parceiro Master ou Integrador consegue ver dados da carteira de outro parceiro?
+Não. A arquitetura garante isolamento estrito entre carteiras e organizações atendidas, registrando qualquer mudança administrativa em trilha de auditoria append-only.
 
-Consulte também o [Glossário Técnico](/glossario) para definições claras.
+### Como o titular exerce seus direitos de acesso, correção ou eliminação (LGPD)?
+As solicitações seguem as diretrizes da Política de Privacidade oficial da KHROMA & Co. e do parceiro regional responsável pelo atendimento local, com registro auditável do atendimento.
+
+## Referências Relacionadas
+
+- Leia a política completa de coleta de dados em [Política de Privacidade](/privacidade).
+- Consulte as definições técnicas de isolamento no [Glossário Técnico](/glossario).

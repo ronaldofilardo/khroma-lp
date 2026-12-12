@@ -24,7 +24,7 @@ export function buildOrganizationNode() {
     '@id': ORGANIZATION_ID,
     name: SITE_CONFIG.brandName,
     description:
-      'Plataforma B2B de licenciamento 1:1, comodato em 24, 36 ou 48 meses e serviços de portaria inteligente, LPR, biometria facial e IA.',
+      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA One, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
     url: SITE_CONFIG.canonicalUrl,
     logo: {
       '@type': 'ImageObject',
@@ -33,10 +33,14 @@ export function buildOrganizationNode() {
     areaServed: 'BR',
     ...buildOptionalOrganizationFields(),
     knowsAbout: [
-      'Comodato de Hardware',
+      'Comodato e Comercialização de Hardware',
       'Controle de Acesso',
       'Portaria Inteligente',
       'Visão Computacional (LPR e Biometria Facial)',
+      'Indústria 5.0',
+      'Comércio Inteligente',
+      'Monitoramento Agropecuário',
+      'Vigilância Colaborativa',
       'Licenciamento B2B',
       'LGPD',
     ],
@@ -49,7 +53,7 @@ export function buildWebSiteNode() {
     '@id': WEBSITE_ID,
     name: SITE_CONFIG.brandName,
     description:
-      'Plataforma B2B de licenciamento 1:1, comodato em 24, 36 ou 48 meses e serviços de portaria inteligente, LPR, biometria facial e IA.',
+      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA One, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
     url: SITE_CONFIG.canonicalUrl,
     inLanguage: SITE_CONFIG.locale,
     publisher: { '@id': ORGANIZATION_ID },

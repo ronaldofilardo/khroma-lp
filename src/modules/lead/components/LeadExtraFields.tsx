@@ -1,14 +1,16 @@
 'use client';
 
-import Link from 'next/link';
-import type { LeadAudienceProfile } from '../domain/lead-schema-rules';
+import type { LeadAudienceProfile, LeadFormVariant } from '../domain/lead-schema-rules';
 import type { LeadFormValues } from '../hooks/use-lead-form';
+import { LeadContextFields } from './LeadContextFields';
+import { LeadLgpdCheckbox } from './LeadLgpdCheckbox';
 import { LeadProfileSelect } from './LeadProfileSelect';
 
 interface LeadExtraFieldsProps {
   audienceProfile: LeadAudienceProfile;
+  formVariant: LeadFormVariant;
   values: LeadFormValues;
-  lgpdError?: string;
+  fieldErrors: Record<string, string>;
   onChange: <Key extends keyof LeadFormValues>(field: Key, value: LeadFormValues[Key]) => void;
 }
 
@@ -19,14 +21,17 @@ const controlStyle = {
   borderRadius: 'var(--radius-sm)',
 };
 
-const errorBannerStyle = {
-  backgroundColor: 'var(--status-error-bg)',
-  borderColor: 'var(--status-error-border)',
-  color: 'var(--status-error-ink)',
-  borderRadius: 'var(--radius-sm)',
-};
+export function LeadExtraFields({
+  audienceProfile,
+  formVariant,
+  values,
+  fieldErrors,
+  onChange,
+}: LeadExtraFieldsProps) {
+  const notesLabel =
+    formVariant === 'consumer' ? 'Breve descrição da necessidade (opcional)' : 'Observações (opcional)';
+  const notesError = fieldErrors.notes;
 
-export function LeadExtraFields({ audienceProfile, values, lgpdError, onChange }: LeadExtraFieldsProps) {
   return (
     <>
       <LeadProfileSelect
@@ -35,59 +40,40 @@ export function LeadExtraFields({ audienceProfile, values, lgpdError, onChange }
         consumerUnitType={values.consumerUnitType}
         onChange={onChange}
       />
-
+      <LeadContextFields
+        formVariant={formVariant}
+        values={values}
+        fieldErrors={fieldErrors}
+        onChange={onChange}
+      />
       <div>
         <label htmlFor="lead-notes" className="block text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
-          Cidade/UF ou observações (opcional)
+          {notesLabel}
         </label>
         <textarea
           id="lead-notes"
           name="notes"
           rows={3}
+          maxLength={450}
           value={values.notes}
           onChange={(event) => onChange('notes', event.target.value)}
+          aria-invalid={Boolean(notesError)}
+          aria-describedby={notesError ? 'lead-notes-error' : undefined}
           className="mt-1 w-full border px-3 py-2 text-base"
           style={controlStyle}
         />
+        {notesError ? (
+          <p id="lead-notes-error" role="alert" className="mt-1 text-xs font-medium" style={{ color: 'var(--status-error-ink)' }}>
+            {notesError}
+          </p>
+        ) : null}
       </div>
-
-      <div aria-hidden="true" className="sr-only">
-        <label htmlFor="lead-company-website">Site da empresa</label>
-        <input
-          id="lead-company-website"
-          name="companyWebsite"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={values.companyWebsite}
-          onChange={(event) => onChange('companyWebsite', event.target.value)}
-        />
-      </div>
-
-      <div className="flex items-start gap-2">
-        <input
-          id="lead-lgpd"
-          name="lgpdAccepted"
-          type="checkbox"
-          checked={values.lgpdAccepted}
-          onChange={(event) => onChange('lgpdAccepted', event.target.checked)}
-          aria-invalid={Boolean(lgpdError)}
-          aria-describedby={lgpdError ? 'lead-lgpd-error' : undefined}
-          className="mt-1"
-        />
-        <label htmlFor="lead-lgpd" className="text-sm" style={{ color: 'var(--ink-secondary)' }}>
-          Concordo com o tratamento dos dados para contato comercial conforme a{' '}
-          <Link href="/privacidade" className="underline" style={{ color: 'var(--surface-accent)' }}>
-            Política de Privacidade
-          </Link>
-          .
-        </label>
-      </div>
-      {lgpdError ? (
-        <p id="lead-lgpd-error" role="alert" className="border px-3 py-2 text-xs font-medium" style={errorBannerStyle}>
-          {lgpdError}
-        </p>
-      ) : null}
+      <LeadLgpdCheckbox
+        companyWebsite={values.companyWebsite}
+        lgpdAccepted={values.lgpdAccepted}
+        lgpdError={fieldErrors.lgpdAccepted}
+        onChange={onChange}
+      />
     </>
   );
 }

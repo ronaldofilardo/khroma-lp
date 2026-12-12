@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { GoogleAnalytics } from '@/modules/analytics/GoogleAnalytics';
+import { ContextualContactBar } from '@/modules/landing/components/ContextualContactBar';
 import { SiteFooter } from '@/modules/landing/components/SiteFooter';
 import { SiteHeader } from '@/modules/landing/components/SiteHeader';
 import './globals.css';
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description:
-    'Plataforma B2B de licenciamento 1:1, comodato em 24, 36 ou 48 meses e serviços de portaria inteligente, LPR, biometria facial e IA.',
+    'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA One, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
   icons: {
     icon: [{ url: '/icon', sizes: '192x192', type: 'image/png' }],
     apple: '/icon',
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
-        <GoogleAnalytics />
+        <ContextualContactBar />
       </body>
     </html>
   );

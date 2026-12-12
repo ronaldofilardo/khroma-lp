@@ -1,11 +1,12 @@
 import {
-  COMODATO_TERMS_LABEL,
   HARDWARE_CATALOG_ENTRIES,
+  formatCommercialModelsLabel,
 } from '@/content/hardware-catalog-content';
 import { Container, Section } from '@/design-system';
-import { CatalogDualCta } from '@/modules/catalog/components/CatalogDualCta';
 import { CatalogGridSection } from '@/modules/catalog/components/CatalogGridSection';
 import { CatalogSummaryTable } from '@/modules/catalog/components/CatalogSummaryTable';
+import { HardwareModelsSection } from '@/modules/catalog/components/HardwareModelsSection';
+import { HardwareShowcaseSection } from '@/modules/catalog/components/HardwareShowcaseSection';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
 import { buildHardwareGraph } from '@/modules/seo/graph-catalog-builder';
 import { buildPageMetadata } from '@/modules/seo/metadata-builder';
@@ -13,55 +14,59 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Equipamentos em Comodato | Totens, Câmera e 4G Khroma',
+  title: 'Equipamentos | KHROMA Indústria',
   description:
-    'Totens, câmera IP 2MP e 4G em comodato (24, 36 ou 48 meses) para integradores ofertarem a clientes por licença de uso mensal, com rastreio por S/N.',
+    'KHROMA Indústria: desenvolvimento, fabricação e fornecimento de totens, estruturas de monitoramento, câmeras e conectividade.',
   routePath: '/equipamentos',
   indexable: true,
+  ogImagePath: '/equipamentos/opengraph-image',
 });
 
 export default function HardwareCatalogPage() {
   return (
     <>
       <JsonLdScript graph={buildHardwareGraph()} />
-      <Section ariaLabel="Equipamentos em comodato Khroma">
+      <Section ariaLabel="KHROMA Indústria — Equipamentos">
         <Container>
           <div className="max-w-3xl space-y-5">
             <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>
-              Hardware Homologado · Comodato de {COMODATO_TERMS_LABEL}
+              KHROMA Indústria · Desenvolvimento, Fabricação e Fornecimento
             </p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
-              Equipamentos em comodato para implantar sem comprar hardware
+              Equipamentos físicos desenvolvidos e fabricados pela KHROMA Indústria
             </h1>
             <p className="text-base leading-relaxed sm:text-lg" style={{ color: 'var(--ink-secondary)' }}>
-              Totens, câmera IP 2MP e conectividade 4G operam em comodato B2B de <strong>{COMODATO_TERMS_LABEL}</strong>{' '}
-              com o integrador regional — que disponibiliza a solução ao cliente final por licença de uso mensal sem
-              compra de hardware, com aproveitamento de dispositivos compatíveis e valores definidos pelo integrador.
+              Esta página apresenta os equipamentos físicos produzidos e fornecidos pela KHROMA Indústria — totens,
+              estruturas de monitoramento, câmeras e conectividade. As funcionalidades de inteligência e software ficam
+              dedicadas à página KHROMA One.
             </p>
           </div>
         </Container>
       </Section>
 
       <CatalogGridSection
-        id="equipamentos-comodato"
-        title="Linha completa de hardware e conectividade"
-        subtitle="Equipamentos fornecidos em comodato com manutenção, substituição ágil e logística reversa."
+        id="equipamentos-industria"
+        title="Equipamentos comercializados e fornecidos pela KHROMA"
+        subtitle="Modelos comerciais (comercialização, locação e comodato) aplicados conforme cada equipamento."
         tone="muted"
         entries={HARDWARE_CATALOG_ENTRIES.map((entry) => ({
           code: entry.code,
           name: entry.name,
-          badge: `${entry.category} · ${entry.comodatoMonths}`,
+          badge: `${entry.pdfGroup}`,
           summary: entry.summary,
-          detailLabel: 'Serviço vinculado',
-          detailValue: entry.mandatoryServices,
+          detailLabel: 'Modelos aplicáveis',
+          detailValue: formatCommercialModelsLabel(entry.commercialModels),
         }))}
       />
 
+      <HardwareShowcaseSection />
+      <HardwareModelsSection />
+
       <CatalogSummaryTable
         id="matriz-equipamentos"
-        title="Compatibilidade de equipamentos e serviços"
-        subtitle="Relação entre equipamentos em comodato, prazos disponíveis e serviços compatíveis."
-        headers={['Código', 'Equipamento', 'Vínculo obrigatório', 'Serviços compatíveis']}
+        title="Compatibilidade de equipamentos e especificações"
+        subtitle="Relação entre grupo KHROMA Indústria, modelos comerciais e integração com serviços."
+        headers={['Código', 'Equipamento', 'Vínculo operacional', 'Compatibilidade']}
         rows={HARDWARE_CATALOG_ENTRIES.map((entry) => ({
           code: entry.code,
           name: entry.name,
@@ -69,8 +74,6 @@ export default function HardwareCatalogPage() {
           secondaryColumn: entry.optionalCompatibility,
         }))}
       />
-
-      <CatalogDualCta />
     </>
   );
 }
