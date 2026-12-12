@@ -13,7 +13,7 @@ export const dynamic = 'force-static';
 export const metadata = buildPageMetadata({
   title: 'KHROMA & Co. | Ecossistema de Tecnologia e Automação',
   description:
-    'A KHROMA & Co. desenvolve soluções inteligentes (KHROMA One), equipamentos (KHROMA Indústria), rede de parceiros (ORBITAL) e atendimento a clientes.',
+    'Ecossistema de tecnologia com três frentes integradas: KHROMA One (soluções inteligentes), KHROMA Indústria (equipamentos) e ORBITAL (rede de parceiros).',
   routePath: '/',
   indexable: true,
 });
@@ -23,7 +23,7 @@ export default function HomePage() {
     <>
       <JsonLdScript graph={buildHomeHubGraph(HOME_FAQ_ENTRIES)} />
       <HeroSection content={HOME_HERO_CONTENT} />
-      <KeyTakeawaysSection title="Principais pontos da KHROMA & Co." takeaways={HOME_KEY_TAKEAWAYS} />
+      <KeyTakeawaysSection title="Principais pontos" takeaways={HOME_KEY_TAKEAWAYS} />
       <EcosystemOverviewSection />
       <FaqSection id="faq-home" title="Perguntas frequentes" entries={HOME_FAQ_ENTRIES} />
     </>

@@ -18,15 +18,15 @@ export default function GlossaryPage() {
   return (
     <>
       <JsonLdScript graph={buildGlossaryGraph()} />
-      <Section ariaLabel="Glossário Técnico KHROMA & Co.">
+      <Section ariaLabel="Glossário Técnico">
         <Container>
           <div className="mx-auto max-w-3xl space-y-8">
             <header className="space-y-4">
               <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>
-                Glossário da operação KHROMA
+                Glossário da operação
               </p>
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
-                Glossário Técnico KHROMA &amp; Co.
+                Glossário Técnico
               </h1>
               <p className="text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                 Conceitos fundamentais sobre comodato, licenciamento 1:1, operação dos parceiros e conformidade LGPD.

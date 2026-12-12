@@ -33,7 +33,7 @@ export default function ServicesCatalogPage() {
   return (
     <>
       <JsonLdScript graph={buildServicesGraph()} />
-      <Section ariaLabel="Catálogo de serviços KHROMA & Co.">
+      <Section ariaLabel="Catálogo de serviços">
         <Container>
           <div className="max-w-3xl space-y-5">
             <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>

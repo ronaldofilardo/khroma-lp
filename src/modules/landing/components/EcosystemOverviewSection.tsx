@@ -61,7 +61,7 @@ export function EcosystemOverviewSection() {
                 A Lógica Central
               </p>
               <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
-                As frentes do ecossistema KHROMA &amp; Co.
+                As três frentes do ecossistema
               </h2>
             </div>
             <div className="grid gap-6 md:grid-cols-3">

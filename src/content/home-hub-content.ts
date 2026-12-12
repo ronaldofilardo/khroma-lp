@@ -18,13 +18,13 @@ export interface EcosystemFrontCard {
 }
 
 export const HOME_HERO_CONTENT: HeroContent = {
-  eyebrow: 'KHROMA & Co. · Ecossistema de tecnologia e automação',
-  headline: 'KHROMA & Co.: soluções inteligentes de automação, equipamentos e rede de parceiros em todo o Brasil',
+  eyebrow: 'Ecossistema de tecnologia e automação',
+  headline: 'Soluções inteligentes de automação, equipamentos e rede de parceiros em todo o Brasil',
   subtitle:
-    'A KHROMA & Co. é um ecossistema de tecnologia que desenvolve soluções inteligentes, equipamentos e oportunidades de negócios para diferentes segmentos do mercado.',
+    'Desenvolvemos soluções inteligentes, equipamentos e oportunidades de negócios para diferentes segmentos do mercado.',
   primaryCta: { label: 'Conhecer soluções (KHROMA One)', href: '/solucoes' },
   secondaryCta: { label: 'Falar com a KHROMA', href: '/para-clientes#formulario' },
-  trustNote: 'KHROMA & Co.: identidade institucional conectando Clientes, Parceiros, Soluções e Equipamentos',
+  trustNote: 'Identidade institucional conectando Clientes, Parceiros, Soluções e Equipamentos',
 };
 
 export const HOME_BUSINESS_AREAS: readonly BusinessAreaCard[] = [

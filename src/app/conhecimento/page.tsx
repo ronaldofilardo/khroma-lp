@@ -21,15 +21,15 @@ export default function KnowledgeHubPage() {
   return (
     <>
       <JsonLdScript graph={buildKnowledgeHubGraph()} />
-      <Section ariaLabel="Base de Conhecimento Técnica KHROMA & Co.">
+      <Section ariaLabel="Base de Conhecimento Técnica">
         <Container>
           <div className="mx-auto max-w-4xl space-y-8">
             <header className="space-y-4">
               <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>
-                Guias técnicos · KHROMA &amp; Co.
+                Guias técnicos
               </p>
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
-                Base de Conhecimento Técnica KHROMA &amp; Co.
+                Base de Conhecimento Técnica
               </h1>
               <p className="text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                 Especificações públicas sobre cadeia hierárquica, comodato por S/N, segurança LGPD e arquitetura do CRM,

@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 export const metadata = buildPageMetadata({
   title: 'Termos de Uso | KHROMA & Co.',
   description:
-    'Condições gerais de navegação, escopo institucional e solicitação de atendimento na página oficial KHROMA & Co.',
+    'Condições gerais de navegação, escopo institucional e solicitação de atendimento na página oficial.',
   routePath: '/termos',
   indexable: false,
 });

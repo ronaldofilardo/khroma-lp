@@ -9,12 +9,12 @@ export const HOME_KEY_TAKEAWAYS: readonly string[] = [
 
 export const HOME_FAQ_ENTRIES: readonly FaqEntry[] = [
   {
-    question: 'O que é a KHROMA & Co.?',
+    question: 'O que é o ecossistema KHROMA?',
     answer:
-      'A KHROMA & Co. é um ecossistema de tecnologia com três frentes integradas: a KHROMA One desenvolve soluções inteligentes de portaria, segurança e automação; a KHROMA Indústria fabrica e fornece os equipamentos físicos; e a rede ORBITAL conecta parceiros Master e Integradores ao mercado regional.',
+      'É um ecossistema de tecnologia com três frentes integradas: a KHROMA One desenvolve soluções inteligentes de portaria, segurança e automação; a KHROMA Indústria fabrica e fornece os equipamentos físicos; e a rede ORBITAL conecta parceiros Master e Integradores ao mercado regional.',
   },
   {
-    question: 'Quem pode ser parceiro da KHROMA & Co.?',
+    question: 'Quem pode ser parceiro do ecossistema?',
     answer:
       'Empresas interessadas em desenvolver mercados regionais como parceiro Master ou em implantar e atender clientes finais como Integrador credenciado. Toda solicitação enviada pela página ORBITAL passa por triagem direta da equipe KHROMA antes da habilitação operacional, do acesso ao CRM integrado e da ativação da carteira.',
   },

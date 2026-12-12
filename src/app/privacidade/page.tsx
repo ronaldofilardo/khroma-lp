@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 export const metadata = buildPageMetadata({
   title: 'Política de Privacidade | KHROMA & Co.',
   description:
-    'Diretrizes de tratamento de dados pessoais, finalidade comercial e conformidade LGPD da plataforma KHROMA & Co.',
+    'Diretrizes de tratamento de dados pessoais, finalidade comercial e conformidade LGPD da plataforma.',
   routePath: '/privacidade',
   indexable: false,
 });
