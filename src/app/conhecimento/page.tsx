@@ -8,9 +8,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Base de Conhecimento Técnica | KHROMA & Co.',
+  title: 'Guias Técnicos de Automação e Controle de Acesso | KHROMA',
   description:
-    'Módulos técnicos sobre comodato em 24, 36 ou 48 meses, licenciamento 1:1, segurança LGPD, soluções e equipamentos KHROMA Indústria.',
+    'Guias técnicos sobre portaria inteligente, LPR, biometria, comodato de equipamentos, licenciamento e segurança LGPD na rede KHROMA.',
   routePath: '/conhecimento',
   indexable: true,
 });

@@ -12,7 +12,7 @@
 - **Domínio de Atuação:** Totens de atendimento e monitoramento, controle de acesso e automação predial/corporativa.
 - **Alcance Geográfico:** Nacional (Brasil, idioma `pt-BR`), com distribuição e atendimento regional roteado automaticamente por DDD.
 - **Razão Social / CNPJ / Endereço Institucional:** `[PENDENTE_DADOS_REAIS]` *(preencher antes do deploy em produção para assinatura E-E-A-T e rodapé legal LGPD).*
-- **URL Canônica (Placeholder Pendente):** `https://khroma.com.br`
+- **URL Canônica (Placeholder Pendente):** `https://www.khroma.com.br`
 - **Plataforma Autenticada (CRM Isolado):** `https://app.khroma.com.br` *(área restrita com `Disallow: /` e `noindex, nofollow`).*
 
 ---

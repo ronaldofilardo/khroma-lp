@@ -1,5 +1,5 @@
-const SITE_ORIGIN = 'https://khroma.com.br';
-const INDEXNOW_HOST = 'khroma.com.br';
+const SITE_ORIGIN = 'https://www.khroma.com.br';
+const INDEXNOW_HOST = 'www.khroma.com.br';
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/IndexNow';
 const DEFAULT_SITEMAP_URL = `${SITE_ORIGIN}/sitemap.xml`;
 
@@ -55,7 +55,7 @@ async function main() {
     }
   });
   if (urlList.length === 0) {
-    throw new Error('Nenhuma URL válida do domínio khroma.com.br encontrada.');
+    throw new Error('Nenhuma URL válida do domínio www.khroma.com.br encontrada.');
   }
   const payload = { host: INDEXNOW_HOST, key: indexNowKey, keyLocation, urlList };
   if (dryRun) {

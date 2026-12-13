@@ -9,7 +9,7 @@ description: "Entenda como a Custódia de Carteira protege Integradores e Client
 
 ## O Risco de Ruptura em Redes Tradicionais
 
-Em estruturas comerciais convencionais baseadas em planilhas ou contratos isolados, a saída de um distribuidor ou parceiro regional intermediário costuma gerar paralisação de suporte, perda de histórico de instalações, necessidade de assinar novos termos e risco de interrupção no controle de acesso de condomínios e empresas.
+Em estruturas comerciais convencionais baseadas em planilhas ou contratos isolados, a saída de um distribuidor ou parceiro regional intermediário costuma gerar paralisação de suporte, perda de histórico de instalações, necessidade de assinar novos termos e risco de interrupção no [controle de acesso de condomínios e empresas](/para-clientes).
 
 ## Como a Custódia Nativa Opera no CRM KHROMA
 
@@ -42,3 +42,4 @@ Não. O canal fixo do Integrador (Canal Próprio ou Gateway Asaas integrado) e o
 
 - Entenda a cadeia de papéis em [Visão Geral e Cadeia Hierárquica](/conhecimento/1-visao-geral-e-cadeia-hierarquica).
 - Veja como os dados ficam protegidos em [Segurança, LGPD e Arquitetura do CRM](/conhecimento/5-seguranca-lgpd-e-arquitetura-crm).
+- Conheça o programa para parceiros Master e Distribuidores em [KHROMA para Master](/para-gestores).

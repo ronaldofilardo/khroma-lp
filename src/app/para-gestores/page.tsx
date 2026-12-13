@@ -7,12 +7,14 @@ import {
   PILLARS_GESTOR,
   TRUST_GESTOR_ITEMS,
 } from '@/content/gestor-content';
+import { KNOWLEDGE_TEASERS } from '@/content/knowledge-teasers-content';
 import { Container, Section } from '@/design-system';
 import { ComparisonTableSection } from '@/modules/landing/components/ComparisonTableSection';
 import { FaqSection } from '@/modules/landing/components/FaqSection';
 import { HeroSection } from '@/modules/landing/components/HeroSection';
 import { HowItWorksSection } from '@/modules/landing/components/HowItWorksSection';
 import { KeyTakeawaysSection } from '@/modules/landing/components/KeyTakeawaysSection';
+import { KnowledgeTeaserSection } from '@/modules/landing/components/KnowledgeTeaserSection';
 import { TrustAuthoritySection } from '@/modules/landing/components/TrustAuthoritySection';
 import { ValuePillarsSection } from '@/modules/landing/components/ValuePillarsSection';
 import { LeadForm } from '@/modules/lead/components/LeadForm';
@@ -44,6 +46,7 @@ export default function GestoresPage() {
       />
       <HowItWorksSection id="como-funciona-gestor" content={HOW_IT_WORKS_GESTOR} />
       <TrustAuthoritySection title="Governança de Carteira e Auditoria" pillars={TRUST_GESTOR_ITEMS} />
+      <KnowledgeTeaserSection content={KNOWLEDGE_TEASERS.gestores} />
       <FaqSection id="faq-gestores" title="Perguntas frequentes de Master e Distribuidores" entries={FAQ_GESTOR_ENTRIES} />
       <Section id="cadastro-gestor" tone="muted" ariaLabel="Solicitar credenciamento de Master">
         <Container>

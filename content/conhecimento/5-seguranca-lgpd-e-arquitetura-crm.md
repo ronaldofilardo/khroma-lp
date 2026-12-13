@@ -25,7 +25,7 @@ A arquitetura do CRM KHROMA foi estruturada para separar dados administrativos d
 
 ## Governança Multi-Tenant na Rede ORBITAL
 
-Cada parceiro Master acessa exclusivamente os Integradores e indicadores da sua carteira regional, enquanto cada Integrador visualiza apenas os clientes finais vinculados à sua operação. A Landing Page pública não mantém banco de dados próprio: as solicitações enviadas pelos formulários são validadas no servidor e encaminhadas via canal autenticado ao CRM para triagem.
+Cada parceiro Master acessa exclusivamente os Integradores e indicadores da sua carteira regional, enquanto cada Integrador visualiza apenas os clientes finais vinculados à sua operação. A Landing Page pública não mantém banco de dados próprio: as solicitações enviadas pelos [formulários de atendimento](/para-clientes) são validadas no servidor e encaminhadas via canal autenticado ao CRM para triagem.
 
 ## Perguntas Frequentes
 
@@ -42,3 +42,4 @@ As solicitações seguem as diretrizes da Política de Privacidade oficial da KH
 
 - Leia a política completa de coleta de dados em [Política de Privacidade](/privacidade).
 - Consulte as definições técnicas de isolamento no [Glossário Técnico](/glossario).
+- Veja como condomínios e empresas são atendidos com conformidade LGPD em [Controle de Acesso para Condomínios e Empresas](/para-clientes).

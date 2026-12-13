@@ -9,7 +9,7 @@ description: "Saiba como funciona a cobrança por cliente via Canal Próprio ou 
 
 ## Escolha Fixa do Canal de Recebimento do Integrador
 
-Para preservar consistência fiscal e conciliação na carteira, o Integrador define no momento do credenciamento um canal fixo para receber de seus clientes finais:
+Para preservar consistência fiscal e conciliação na carteira, o Integrador define no momento do [credenciamento ORBITAL](/parceiros) um canal fixo para receber de seus clientes finais:
 
 | Modalidade | Operação de Cobrança ao Cliente Final | Custo Operacional de Boleto |
 | :--- | :--- | :--- |
@@ -47,3 +47,4 @@ A apuração pós-fechamento garante conferência exata sobre licenças efetivam
 
 - Entenda como o ciclo de cobrança interage com a ativação em [Licenciamento 1:1 e Direitos de Uso](/conhecimento/3-licenciamento-direitos-de-uso-e-acesso-efetivo).
 - Veja como a formação de preço regional funciona em [Formação de Valor Sem Tabela Pública](/conhecimento/9-como-funciona-formacao-de-valor-sem-tabela-publica).
+- Conheça a operação completa do Integrador na plataforma em [KHROMA para Integradores](/para-integradores).

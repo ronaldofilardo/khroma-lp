@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Glossário Técnico | KHROMA & Co.',
+  title: 'Glossário de Controle de Acesso e Automação | KHROMA',
   description:
     'Definições de ORBITAL, Master, KHROMA One, KHROMA Indústria, comodato, Direito de Uso, Custódia de Carteira, Portaria, LPR e Biometria.',
   routePath: '/glossario',

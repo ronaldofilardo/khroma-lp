@@ -5,6 +5,7 @@ import {
   KEY_TAKEAWAYS_CONSUMER,
   TRUST_CONSUMER_ITEMS,
 } from '@/content/consumer-hero-content';
+import { KNOWLEDGE_TEASERS } from '@/content/knowledge-teasers-content';
 import { Container, Section } from '@/design-system';
 import { CatalogTeaserSection } from '@/modules/catalog/components/CatalogTeaserSection';
 import { ClientAudiencesSection } from '@/modules/landing/components/ClientAudiencesSection';
@@ -13,6 +14,7 @@ import { FaqSection } from '@/modules/landing/components/FaqSection';
 import { HeroSection } from '@/modules/landing/components/HeroSection';
 import { HowItWorksSection } from '@/modules/landing/components/HowItWorksSection';
 import { KeyTakeawaysSection } from '@/modules/landing/components/KeyTakeawaysSection';
+import { KnowledgeTeaserSection } from '@/modules/landing/components/KnowledgeTeaserSection';
 import { TrustAuthoritySection } from '@/modules/landing/components/TrustAuthoritySection';
 import { LeadForm } from '@/modules/lead/components/LeadForm';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
@@ -22,9 +24,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Clientes | KHROMA & Co. — Relacionamento e Atendimento',
+  title: 'Controle de Acesso para Condomínios e Empresas | KHROMA',
   description:
-    'Atendimento comercial KHROMA para condomínios, residências, empresas, indústrias, comércios e propriedades rurais com triagem centralizada.',
+    'Portaria inteligente, biometria facial, LPR e vigilância colaborativa para condomínios, empresas, indústrias e propriedades rurais via integrador credenciado.',
   routePath: '/para-clientes',
   indexable: true,
   ogImagePath: '/para-clientes/opengraph-image',
@@ -48,6 +50,7 @@ export default function ConsumersPage() {
       />
       <HowItWorksSection id="implantacao" content={HOW_IT_WORKS_CONSUMER} />
       <TrustAuthoritySection title="Segurança de Dados e Proteção LGPD" pillars={TRUST_CONSUMER_ITEMS} />
+      <KnowledgeTeaserSection content={KNOWLEDGE_TEASERS.clientes} />
       <FaqSection id="faq-clientes" title="Perguntas frequentes" entries={FAQ_CONSUMER_ENTRIES} />
       <Section id="formulario" tone="muted" ariaLabel="Solicitar atendimento comercial">
         <Container>

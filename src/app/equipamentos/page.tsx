@@ -2,11 +2,13 @@ import {
   HARDWARE_CATALOG_ENTRIES,
   formatCommercialModelsLabel,
 } from '@/content/hardware-catalog-content';
+import { KNOWLEDGE_TEASERS } from '@/content/knowledge-teasers-content';
 import { Container, Section } from '@/design-system';
 import { CatalogGridSection } from '@/modules/catalog/components/CatalogGridSection';
 import { CatalogSummaryTable } from '@/modules/catalog/components/CatalogSummaryTable';
 import { HardwareModelsSection } from '@/modules/catalog/components/HardwareModelsSection';
 import { HardwareShowcaseSection } from '@/modules/catalog/components/HardwareShowcaseSection';
+import { KnowledgeTeaserSection } from '@/modules/landing/components/KnowledgeTeaserSection';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
 import { buildHardwareGraph } from '@/modules/seo/graph-catalog-builder';
 import { buildPageMetadata } from '@/modules/seo/metadata-builder';
@@ -14,9 +16,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Equipamentos | KHROMA Indústria',
+  title: 'Equipamentos em Comodato, Locação e Venda | KHROMA Indústria',
   description:
-    'KHROMA Indústria: desenvolvimento, fabricação e fornecimento de totens, estruturas de monitoramento, câmeras e conectividade.',
+    'Totens, estruturas de monitoramento, câmeras IP e conectividade 4G da KHROMA Indústria em comercialização, locação ou comodato B2B.',
   routePath: '/equipamentos',
   indexable: true,
   ogImagePath: '/equipamentos/opengraph-image',
@@ -74,6 +76,8 @@ export default function HardwareCatalogPage() {
           secondaryColumn: entry.optionalCompatibility,
         }))}
       />
+
+      <KnowledgeTeaserSection content={KNOWLEDGE_TEASERS.equipamentos} />
     </>
   );
 }

@@ -18,7 +18,7 @@ const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
   { key: 'Content-Security-Policy', value: contentSecurityPolicy },
-  { key: 'Link', value: '<https://khroma.com.br/llms.txt>; rel="describedby"' },
+  { key: 'Link', value: '<https://www.khroma.com.br/llms.txt>; rel="describedby"' },
 ];
 
 const nextConfig: NextConfig = {

@@ -19,7 +19,7 @@ Em modelos tradicionais, o integrador precisa comprar pacotes antecipados de cr�
 
 ## Exemplo Prático de Ativação e Pró-Rata
 
-Considere um Integrador que ativa a Portaria Inteligente (`KMS-0102`) em um condomínio no **dia 10**, mas o síndico escolheu o **dia 25** como data padrão de vencimento mensal:
+Considere um Integrador que ativa a [Portaria Inteligente](/servicos) (`KMS-0102`) em um condomínio no **dia 10**, mas o síndico escolheu o **dia 25** como data padrão de vencimento mensal:
 
 1. **Dia 10 (Ativação):** é gerada a 1ª licença cheia, liberando imediatamente os acessos e sinais operacionais do condomínio.
 2. **Ciclo seguinte (Acerto):** a 2ª cobrança ajusta exatamente a diferença proporcional de dias entre o dia 10 e o dia 25, alinhando a conta ao calendário do cliente.
@@ -48,3 +48,4 @@ A validação de Acesso Efetivo reflete o status de regularidade do ciclo, suspe
 
 - Veja o exemplo completo com Gateway Asaas e Canal Próprio em [Cobrança, Asaas e Apuração](/conhecimento/4-cobranca-asaas-fechamento-e-apuracao).
 - Consulte a lista completa de serviços vinculáveis em [Catálogo de Serviços e IA](/conhecimento/7-catalogo-de-servicos-e-analiticos-ia).
+- Compare as soluções licenciáveis por segmento em [Soluções KHROMA One](/solucoes) e o catálogo técnico em [Serviços KHROMA](/servicos).

@@ -8,9 +8,9 @@ project:
   language: "pt-BR"
 
 domain:
-  canonical_url: "https://khroma.com.br"
+  canonical_url: "https://www.khroma.com.br"
   canonical_status: "PLACEHOLDER_PENDENTE" # Atualizar antes do deploy de produção
-  www_policy: "non-www" # Redirecionamento 301/308: http -> https e www -> non-www
+  www_policy: "www" # Redirecionamento 301/308: http -> https e non-www -> www
   strict_alignment:
     - "Edge redirect 301/308"
     - "<link rel='canonical'>"
@@ -119,7 +119,7 @@ robots_txt:
     - "DotBot"
     - "Scrapy"
     - "img2dataset"
-  sitemap_url: "https://khroma.com.br/sitemap.xml"
+  sitemap_url: "https://www.khroma.com.br/sitemap.xml"
 
 llms_txt:
   path: "/llms.txt"

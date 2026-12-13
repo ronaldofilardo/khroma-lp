@@ -68,18 +68,18 @@ describe('seo-compliance', () => {
     expect(wildcardRule?.allow).not.toContain('/css/');
     expect(wildcardRule?.allow).not.toContain('/assets/');
     expect(bytespiderRule?.disallow).toBe('/');
-    expect(robotsConfig.sitemap).toBe('https://khroma.com.br/sitemap.xml');
+    expect(robotsConfig.sitemap).toBe('https://www.khroma.com.br/sitemap.xml');
   });
 
   it('sitemap.ts lista as paginas principais, subpaginas e 11 modulos de conhecimento', () => {
     const urls = sitemap().map((entry) => entry.url);
     const expectedStatic = [
-      'https://khroma.com.br', 'https://khroma.com.br/para-clientes', 'https://khroma.com.br/parceiros',
-      'https://khroma.com.br/solucoes', 'https://khroma.com.br/equipamentos', 'https://khroma.com.br/para-gestores',
-      'https://khroma.com.br/para-integradores', 'https://khroma.com.br/servicos',
-      'https://khroma.com.br/conhecimento', 'https://khroma.com.br/glossario',
+      'https://www.khroma.com.br', 'https://www.khroma.com.br/para-clientes', 'https://www.khroma.com.br/parceiros',
+      'https://www.khroma.com.br/solucoes', 'https://www.khroma.com.br/equipamentos', 'https://www.khroma.com.br/para-gestores',
+      'https://www.khroma.com.br/para-integradores', 'https://www.khroma.com.br/servicos',
+      'https://www.khroma.com.br/conhecimento', 'https://www.khroma.com.br/glossario',
     ];
-    const expectedKnowledge = KNOWLEDGE_MODULES.map((entry) => `https://khroma.com.br/conhecimento/${entry.slug}`);
+    const expectedKnowledge = KNOWLEDGE_MODULES.map((entry) => `https://www.khroma.com.br/conhecimento/${entry.slug}`);
     expect(urls).toEqual([...expectedStatic, ...expectedKnowledge]);
   });
 

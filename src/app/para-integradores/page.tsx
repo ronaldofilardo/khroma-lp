@@ -1,6 +1,7 @@
 import { FAQ_B2B_ENTRIES } from '@/content/faq-b2b-content';
 import { HERO_B2B_CONTENT, KEY_TAKEAWAYS_B2B } from '@/content/hero-b2b-content';
 import { HOW_IT_WORKS_B2B, TRUST_AUTHORITY_ITEMS } from '@/content/how-it-works-b2b-content';
+import { KNOWLEDGE_TEASERS } from '@/content/knowledge-teasers-content';
 import { COMPARISON_B2B, PILLARS_B2B } from '@/content/pillars-b2b-content';
 import { Container, Section } from '@/design-system';
 import { CatalogTeaserSection } from '@/modules/catalog/components/CatalogTeaserSection';
@@ -9,6 +10,7 @@ import { FaqSection } from '@/modules/landing/components/FaqSection';
 import { HeroSection } from '@/modules/landing/components/HeroSection';
 import { HowItWorksSection } from '@/modules/landing/components/HowItWorksSection';
 import { KeyTakeawaysSection } from '@/modules/landing/components/KeyTakeawaysSection';
+import { KnowledgeTeaserSection } from '@/modules/landing/components/KnowledgeTeaserSection';
 import { TrustAuthoritySection } from '@/modules/landing/components/TrustAuthoritySection';
 import { ValuePillarsSection } from '@/modules/landing/components/ValuePillarsSection';
 import { LeadForm } from '@/modules/lead/components/LeadForm';
@@ -41,6 +43,7 @@ export default function IntegradoresPage() {
       />
       <HowItWorksSection id="como-funciona" content={HOW_IT_WORKS_B2B} />
       <TrustAuthoritySection title="Segurança, Arquitetura de Dados e LGPD" pillars={TRUST_AUTHORITY_ITEMS} />
+      <KnowledgeTeaserSection content={KNOWLEDGE_TEASERS.integradores} />
       <FaqSection id="faq" title="Perguntas frequentes de Integradores" entries={FAQ_B2B_ENTRIES} />
       <Section id="cadastro-integrador" tone="muted" ariaLabel="Cadastro de Integradores">
         <Container>

@@ -1,9 +1,9 @@
 export const SITE_CONFIG = {
   brandName: 'KHROMA & Co.',
   tagline: 'Ecossistema de Tecnologia e Automação',
-  canonicalUrl: 'https://khroma.com.br',
+  canonicalUrl: 'https://www.khroma.com.br',
   crmUrl: 'https://app.khroma.com.br',
-  llmsUrl: 'https://khroma.com.br/llms.txt',
+  llmsUrl: 'https://www.khroma.com.br/llms.txt',
   locale: 'pt-BR',
 } as const;
 

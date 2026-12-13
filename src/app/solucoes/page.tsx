@@ -2,7 +2,9 @@ import {
   KHROMA_ONE_PILLARS,
   KHROMA_ONE_SEGMENTS,
 } from '@/content/khroma-one-solutions-content';
+import { KNOWLEDGE_TEASERS } from '@/content/knowledge-teasers-content';
 import { ActionLink, Container, Section } from '@/design-system';
+import { KnowledgeTeaserSection } from '@/modules/landing/components/KnowledgeTeaserSection';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
 import { buildSolucoesGraph } from '@/modules/seo/graph-orbital-solutions-builders';
 import { buildPageMetadata } from '@/modules/seo/metadata-builder';
@@ -10,9 +12,9 @@ import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 export const dynamic = 'force-static';
 
 export const metadata = buildPageMetadata({
-  title: 'Soluções KHROMA One | Tecnologia e Inteligência',
+  title: 'Soluções KHROMA One | Automação e Segurança por Segmento',
   description:
-    'KHROMA One: inteligência por trás das soluções residenciais, corporativas, agropecuárias e de vigilância colaborativa.',
+    'Soluções KHROMA One de automação e controle de acesso para segmentos residencial, corporativo, agropecuário e vigilância colaborativa.',
   routePath: '/solucoes',
   indexable: true,
   ogImagePath: '/solucoes/opengraph-image',
@@ -90,6 +92,8 @@ export default function SolucoesPage() {
           </div>
         </Container>
       </Section>
+
+      <KnowledgeTeaserSection content={KNOWLEDGE_TEASERS.solucoes} />
     </>
   );
 }

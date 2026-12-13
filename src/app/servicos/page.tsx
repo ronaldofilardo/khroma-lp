@@ -1,3 +1,4 @@
+import { KNOWLEDGE_TEASERS } from '@/content/knowledge-teasers-content';
 import {
   CRM_BASE_PRODUCT,
   SERVICE_CATEGORIES,
@@ -6,6 +7,7 @@ import { ActionLink, Container, Section } from '@/design-system';
 import { CatalogDualCta } from '@/modules/catalog/components/CatalogDualCta';
 import { CatalogGridSection } from '@/modules/catalog/components/CatalogGridSection';
 import { CatalogSummaryTable } from '@/modules/catalog/components/CatalogSummaryTable';
+import { KnowledgeTeaserSection } from '@/modules/landing/components/KnowledgeTeaserSection';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
 import { buildServicesGraph } from '@/modules/seo/graph-catalog-builder';
 import { buildPageMetadata } from '@/modules/seo/metadata-builder';
@@ -83,6 +85,8 @@ export default function ServicesCatalogPage() {
       />
 
       <CatalogDualCta />
+
+      <KnowledgeTeaserSection tone="muted" content={KNOWLEDGE_TEASERS.servicos} />
     </>
   );
 }
