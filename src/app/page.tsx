@@ -25,8 +25,8 @@ export default function HomePage() {
     <>
       <JsonLdScript graph={buildHomeHubGraph(HOME_FAQ_ENTRIES)} />
       <HeroSection content={HOME_HERO_CONTENT} />
-      <KeyTakeawaysSection title="Principais pontos" takeaways={HOME_KEY_TAKEAWAYS} />
       <EcosystemOverviewSection />
+      <KeyTakeawaysSection title="Principais pontos" takeaways={HOME_KEY_TAKEAWAYS} />
       <KnowledgeTeaserSection tone="muted" content={KNOWLEDGE_TEASERS.home} />
       <FaqSection id="faq-home" title="Perguntas frequentes" entries={HOME_FAQ_ENTRIES} />
     </>

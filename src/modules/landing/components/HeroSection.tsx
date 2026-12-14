@@ -25,14 +25,20 @@ export function HeroSection({ content }: HeroSectionProps) {
           <p className="text-lg leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
             {content.subtitle}
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <ActionLink href={content.primaryCta.href} variant="primary">
-              {content.primaryCta.label}
-            </ActionLink>
-            <ActionLink href={content.secondaryCta.href} variant="secondary">
-              {content.secondaryCta.label}
-            </ActionLink>
-          </div>
+          {(content.primaryCta || content.secondaryCta) && (
+            <div className="flex flex-wrap gap-4 pt-2">
+              {content.primaryCta && (
+                <ActionLink href={content.primaryCta.href} variant="primary">
+                  {content.primaryCta.label}
+                </ActionLink>
+              )}
+              {content.secondaryCta && (
+                <ActionLink href={content.secondaryCta.href} variant="secondary">
+                  {content.secondaryCta.label}
+                </ActionLink>
+              )}
+            </div>
+          )}
           <p className="text-sm" style={{ color: 'var(--ink-secondary)' }}>
             {content.trustNote}
           </p>

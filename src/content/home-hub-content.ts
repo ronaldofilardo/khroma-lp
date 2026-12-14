@@ -19,11 +19,10 @@ export interface EcosystemFrontCard {
 
 export const HOME_HERO_CONTENT: HeroContent = {
   eyebrow: 'Ecossistema de tecnologia e automação',
-  headline: 'Soluções inteligentes de automação, equipamentos e rede de parceiros em todo o Brasil',
+  headline:
+    'Somos um ecossistema de soluções inteligentes que reúne softwares analíticos para automação, segurança, gestão e eficiência operacional.',
   subtitle:
-    'Desenvolvemos soluções inteligentes, equipamentos e oportunidades de negócios para diferentes segmentos do mercado.',
-  primaryCta: { label: 'Conhecer soluções (KHROMA One)', href: '/solucoes' },
-  secondaryCta: { label: 'Falar com a KHROMA', href: '/para-clientes#formulario' },
+    'Nascemos no entendimento de que a automação, em geral, deixou de ser um luxo futurista, se tornando uma necessidade prática no cotidiano, gerando conforto, segurança, economia e valor ao seu patrimônio.',
   trustNote: 'Identidade institucional conectando Clientes, Parceiros, Soluções e Equipamentos',
 };
 
@@ -32,7 +31,7 @@ export const HOME_BUSINESS_AREAS: readonly BusinessAreaCard[] = [
     id: 'residenciais',
     title: 'Soluções residenciais',
     summary: 'Portaria inteligente, automação e segurança.',
-    href: '/para-clientes',
+    href: '/solucoes',
   },
   {
     id: 'corporativas',

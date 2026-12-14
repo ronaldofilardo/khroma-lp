@@ -2,8 +2,8 @@ export interface HeroContent {
   eyebrow: string;
   headline: string;
   subtitle: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
   trustNote: string;
 }
 

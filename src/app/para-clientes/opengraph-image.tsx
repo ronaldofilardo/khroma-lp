@@ -41,7 +41,7 @@ export default function ConsumersOpenGraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div style={{ fontSize: 50, fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', maxWidth: 1000 }}>
-            Soluções inteligentes, equipamentos e atendimento regional para a sua operação
+            Soluções inteligentes, equipamentos e atendimento regional para seu dia-a-dia
           </div>
           <div style={{ fontSize: 24, color: '#e2e8f0', lineHeight: 1.35 }}>
             Condomínios · Residências · Empresas · Indústrias · Comércios · Propriedades rurais

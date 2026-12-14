@@ -3,11 +3,11 @@ import type { HowItWorksContent, TrustPillar } from './how-it-works-b2b-content'
 
 export const HERO_CONSUMER_CONTENT: HeroContent = {
   eyebrow: 'Condomínios, Residências, Empresas, Indústrias, Comércios e Propriedades rurais',
-  headline: 'Soluções inteligentes, equipamentos e atendimento regional para a sua operação',
+  headline: 'Soluções inteligentes, equipamentos e atendimento regional para seu dia-a-dia',
   subtitle:
     'Contrate portaria inteligente, vigilância, identificação e análise de fluxo com equipamentos disponibilizados por comercialização, locação ou licença de uso via parceiro regional credenciado. Ideal para residências, condomínios, empresas, indústrias, comércios e propriedades rurais.',
-  primaryCta: { label: 'Quero conhecer as soluções', href: '#formulario' },
-  secondaryCta: { label: 'Sou Master ou Integrador', href: '/parceiros' },
+  primaryCta: { label: 'Atendimento', href: '#formulario' },
+  secondaryCta: { label: 'Me tornar Parceiro', href: '/parceiros' },
   trustNote: 'Atendimento via CPF ou CNPJ · Triagem e encaminhamento centralizados na KHROMA',
 };
 
