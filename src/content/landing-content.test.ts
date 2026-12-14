@@ -66,4 +66,14 @@ describe('landing-content regressions', () => {
     );
     expect(ogSource).not.toContain('atendimento regional para a sua operação');
   });
+
+  it('atualiza o titulo principal de /equipamentos para KHROMA Industria', () => {
+    const equipamentosSource = readProjectFile('src/app/equipamentos/page.tsx');
+    expect(equipamentosSource).toContain(
+      'KHROMA Indústria: Equipamentos desenvolvidos e fabricados',
+    );
+    expect(equipamentosSource).not.toContain(
+      'Equipamentos físicos desenvolvidos e fabricados pela KHROMA Indústria',
+    );
+  });
 });

@@ -35,7 +35,7 @@ export default function HardwareCatalogPage() {
               KHROMA Indústria · Desenvolvimento, Fabricação e Fornecimento
             </p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
-              Equipamentos físicos desenvolvidos e fabricados pela KHROMA Indústria
+              KHROMA Indústria: Equipamentos desenvolvidos e fabricados
             </h1>
             <p className="text-base leading-relaxed sm:text-lg" style={{ color: 'var(--ink-secondary)' }}>
               Esta página apresenta os equipamentos físicos produzidos e fornecidos pela KHROMA Indústria — totens,
