@@ -50,7 +50,7 @@ export default async function KnowledgeDetailPage({
   const allDocs = getAllKnowledgeDocs();
 
   return (
-    <>
+    <div className="khroma-editorial-light" style={{ colorScheme: 'light' }}>
       <JsonLdScript
         graph={buildKnowledgeDocGraph({
           slug: doc.slug,
@@ -68,10 +68,10 @@ export default async function KnowledgeDetailPage({
               <span style={{ color: 'var(--ink-primary)' }}>{doc.title}</span>
             </nav>
             <header className="space-y-3 border-b pb-6" style={{ borderColor: 'var(--border-subtle)' }}>
-              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--surface-accent)' }}>
+              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
                 Guia Técnico · Equipe KHROMA &amp; Co.
               </p>
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+              <h1 className="text-3xl font-medium tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
                 {doc.title}
               </h1>
             </header>
@@ -80,6 +80,6 @@ export default async function KnowledgeDetailPage({
           </article>
         </Container>
       </Section>
-    </>
+    </div>
   );
 }

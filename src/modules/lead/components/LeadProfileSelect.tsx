@@ -17,7 +17,7 @@ interface LeadProfileSelectProps {
 const selectStyle = {
   backgroundColor: 'var(--surface-canvas)',
   color: 'var(--ink-primary)',
-  borderColor: 'var(--border-subtle)',
+  border: 'var(--border-frame) solid var(--border-subtle)',
   borderRadius: 'var(--radius-sm)',
 };
 
@@ -38,7 +38,7 @@ export function LeadProfileSelect({
           name="partnerProfile"
           value={partnerProfile}
           onChange={(event) => onChange('partnerProfile', event.target.value as PartnerInterestProfile)}
-          className="mt-1 w-full border px-3 py-2 text-base"
+          className="mt-1.5 min-h-[44px] w-full cursor-pointer px-3.5 py-2.5 text-base"
           style={selectStyle}
         >
           <option value="INTEGRADOR">Integrador (implantação e carteira de clientes)</option>

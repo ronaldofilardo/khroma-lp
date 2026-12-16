@@ -27,7 +27,7 @@ export function CatalogSummaryTable({
       <Container>
         <div className="space-y-6">
           <div className="max-w-3xl space-y-2">
-            <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
+            <h2 className="text-2xl font-medium tracking-tight sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
               {title}
             </h2>
             <p className="text-base" style={{ color: 'var(--ink-secondary)' }}>
@@ -36,7 +36,14 @@ export function CatalogSummaryTable({
           </div>
           <div className="overflow-x-auto border" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--radius-md)' }}>
             <table className="w-full border-collapse text-left text-sm" style={{ backgroundColor: 'var(--surface-card)' }}>
-              <thead style={{ backgroundColor: 'var(--surface-accent)', color: 'var(--ink-inverse)' }}>
+              <thead
+                className="border-b"
+                style={{
+                  backgroundColor: 'var(--surface-obsidian-elevated)',
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--brand-gold)',
+                }}
+              >
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">{headers[0]}</th>
                   <th scope="col" className="px-4 py-3 font-semibold">{headers[1]}</th>
@@ -47,7 +54,11 @@ export function CatalogSummaryTable({
               <tbody>
                 {rows.map((row) => (
                   <tr key={row.code} className="border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <th scope="row" className="px-4 py-3 font-mono text-xs font-semibold" style={{ color: 'var(--surface-accent)' }}>
+                    <th
+                      scope="row"
+                      className="whitespace-nowrap px-4 py-3 font-mono text-xs font-semibold"
+                      style={{ color: 'var(--ink-accent)' }}
+                    >
                       {row.code}
                     </th>
                     <td className="px-4 py-3 font-medium" style={{ color: 'var(--ink-primary)' }}>{row.name}</td>

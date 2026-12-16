@@ -19,7 +19,7 @@ export function KnowledgeRelatedLinks({ allDocs, currentSlug }: KnowledgeRelated
       <h2 className="text-base font-semibold" style={{ color: 'var(--ink-primary)' }}>
         Veja também
       </h2>
-      <ul className="flex flex-wrap gap-4 text-sm underline" style={{ color: 'var(--surface-accent)' }}>
+      <ul className="flex flex-wrap gap-4 text-sm underline" style={{ color: 'var(--ink-accent)' }}>
         <li><Link href="/solucoes">Soluções KHROMA ONE</Link></li>
         <li><Link href="/equipamentos">Equipamentos | KHROMA Indústria</Link></li>
         <li><Link href="/parceiros">Parceiros ORBITAL</Link></li>

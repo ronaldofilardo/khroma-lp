@@ -1,44 +1,56 @@
 import { ORBITAL_ROLES } from '@/content/orbital-partner-content';
-import { Container, Section } from '@/design-system';
+import { BrandWatermark, Container, Section } from '@/design-system';
 import { OrbitalDiagramSvg } from './OrbitalDiagramSvg';
 
 export function OrbitalHeroSection() {
   return (
-    <Section ariaLabel="ORBITAL: arquitetura do ecossistema">
+    <Section tone="dark" ariaLabel="ORBITAL: arquitetura do ecossistema">
+      <BrandWatermark tone="light" />
       <Container>
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="space-y-5">
-            <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>
-              Parceiros · Ecossistema ORBITAL
+        <div className="relative z-10 space-y-8">
+          <div className="max-w-3xl space-y-4">
+            <p
+              className="text-xs font-normal uppercase tracking-[0.18em]"
+              style={{ color: 'var(--brand-gold)' }}
+            >
+              Parceiros · Ecossistema ORBITAL &gt;&gt;
             </p>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+            <h1
+              className="text-3xl font-medium tracking-tight sm:text-4xl"
+              style={{ color: 'var(--ink-inverse)' }}
+            >
               ORBITAL: arquitetura do ecossistema
             </h1>
-            <p className="text-base italic" style={{ color: 'var(--ink-secondary)' }}>
+            <p className="text-base font-normal italic" style={{ color: 'var(--ink-inverse-muted)' }}>
               &ldquo;Ecossistemas fortes não crescem por imposição. Crescem por atração.&rdquo;
             </p>
-            <div className="space-y-3 pt-2">
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 md:items-stretch">
+            <div className="flex flex-col justify-between space-y-3">
               {ORBITAL_ROLES.map((roleCard) => (
                 <div
                   key={roleCard.id}
-                  className="border p-4"
+                  className="p-4"
                   style={{
-                    backgroundColor: 'var(--surface-card)',
-                    borderColor: 'var(--border-subtle)',
-                    borderRadius: 'var(--radius-sm)',
+                    backgroundColor: 'var(--surface-obsidian-elevated)',
+                    border: 'var(--border-frame) solid var(--border-obsidian)',
+                    borderRadius: 'var(--radius-md)',
                   }}
                 >
-                  <p className="text-sm font-bold" style={{ color: 'var(--ink-primary)' }}>
-                    {roleCard.roleLabel} · {roleCard.orbitLabel}
+                  <p className="text-sm font-semibold" style={{ color: 'var(--ink-inverse)' }}>
+                    {roleCard.roleLabel} <span style={{ color: 'var(--brand-lilac)' }}>&gt;&gt;</span>{' '}
+                    {roleCard.orbitLabel}
                   </p>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--ink-secondary)' }}>
+                  <p className="mt-1 text-sm font-normal" style={{ color: 'var(--ink-inverse-muted)' }}>
                     {roleCard.description}
                   </p>
                 </div>
               ))}
             </div>
+            <div className="flex h-full">
+              <OrbitalDiagramSvg />
+            </div>
           </div>
-          <OrbitalDiagramSvg />
         </div>
       </Container>
     </Section>

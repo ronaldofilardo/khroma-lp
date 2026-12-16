@@ -27,7 +27,7 @@ export default function NotFoundPage() {
             style={{
               backgroundColor: 'var(--surface-muted)',
               borderColor: 'var(--border-subtle)',
-              color: 'var(--surface-accent)',
+              color: 'var(--ink-accent)',
               borderRadius: 'var(--radius-sm)',
             }}
           >

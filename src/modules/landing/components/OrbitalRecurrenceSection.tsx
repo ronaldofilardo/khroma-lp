@@ -39,7 +39,7 @@ export function OrbitalRecurrenceSection() {
               borderRadius: 'var(--radius-md)',
             }}
           >
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--surface-accent)' }}>
+            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
               CRM · Parte da estrutura operacional
             </p>
             <h3 className="mt-1 text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>

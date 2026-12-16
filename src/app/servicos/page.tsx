@@ -3,7 +3,7 @@ import {
   CRM_BASE_PRODUCT,
   SERVICE_CATEGORIES,
 } from '@/content/services-catalog-content';
-import { ActionLink, Container, Section } from '@/design-system';
+import { ActionLink, BrandWatermark, Container, Section } from '@/design-system';
 import { CatalogDualCta } from '@/modules/catalog/components/CatalogDualCta';
 import { CatalogGridSection } from '@/modules/catalog/components/CatalogGridSection';
 import { CatalogSummaryTable } from '@/modules/catalog/components/CatalogSummaryTable';
@@ -35,22 +35,23 @@ export default function ServicesCatalogPage() {
   return (
     <>
       <JsonLdScript graph={buildServicesGraph()} />
-      <Section ariaLabel="Catálogo de serviços">
+      <Section tone="dark" ariaLabel="Catálogo de serviços">
+        <BrandWatermark tone="light" />
         <Container>
-          <div className="max-w-3xl space-y-5">
-            <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--surface-accent)' }}>
-              Portfólio de Serviços · Para Clientes e Parceiros
+          <div className="relative z-10 max-w-3xl space-y-5">
+            <p className="text-xs font-normal uppercase tracking-[0.16em]" style={{ color: 'var(--brand-gold)' }}>
+              Portfólio de Serviços · Para Clientes e Parceiros &gt;&gt;
             </p>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+            <h1 className="text-3xl font-medium tracking-tight sm:text-4xl" style={{ color: 'var(--ink-inverse)' }}>
               Serviços de portaria, visão computacional e vigilância para condomínios, empresas, indústrias e residências
             </h1>
-            <p className="text-base leading-relaxed sm:text-lg" style={{ color: 'var(--ink-secondary)' }}>
+            <p className="text-base leading-relaxed sm:text-lg" style={{ color: 'var(--ink-inverse-muted)' }}>
               O <strong>{CRM_BASE_PRODUCT.name}</strong> ({CRM_BASE_PRODUCT.code}) habilita os parceiros regionais a
               implantarem serviços com áudio, vídeo e analíticos de IA, com preços definidos por cada integrador
               conforme o projeto da unidade.
             </p>
             <div>
-              <ActionLink href="/solucoes" variant="secondary">
+              <ActionLink href="/solucoes" variant="secondary" surface="dark">
                 Ver visão por segmento na KHROMA ONE
               </ActionLink>
             </div>
@@ -85,7 +86,6 @@ export default function ServicesCatalogPage() {
       />
 
       <CatalogDualCta />
-
       <KnowledgeTeaserSection tone="muted" content={KNOWLEDGE_TEASERS.servicos} />
     </>
   );

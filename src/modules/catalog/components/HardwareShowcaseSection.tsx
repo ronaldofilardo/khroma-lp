@@ -31,7 +31,7 @@ export function HardwareShowcaseSection() {
                     {groupEntry.description}
                   </p>
                   {groupEntry.hasPendingSpecs ? (
-                    <p className="mt-2 text-xs font-medium" style={{ color: 'var(--surface-accent)' }} data-nosnippet>
+                    <p className="mt-2 text-xs font-medium" style={{ color: 'var(--ink-accent)' }} data-nosnippet>
                       Novas estruturas: [ a preencher ]
                     </p>
                   ) : null}
@@ -64,7 +64,7 @@ export function HardwareShowcaseSection() {
                     borderRadius: 'var(--radius-md)',
                   }}
                 >
-                  <p className="text-xs font-semibold" style={{ color: 'var(--surface-accent)' }}>
+                  <p className="text-xs font-semibold" style={{ color: 'var(--ink-accent)' }}>
                     {elementEntry.statusLabel}
                   </p>
                   <p className="mt-1 text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>

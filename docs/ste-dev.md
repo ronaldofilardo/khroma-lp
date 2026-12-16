@@ -35,7 +35,7 @@ Landing Page oficial da **KHROMA & Co.**, desenvolvida em repositório separado 
 | Testes | Vitest (testes lineares unitários e de integração, complexidade $\le 5$) | R-15, `testes.md` |
 | Lint e Gates | ESLint Flat Config canônico da `ste-dev` (`assets/eslint.config.mjs`) + `scripts/verificar.ps1` | R-02, R-03, R-06, R-29 |
 | Idioma | Identificadores/código em inglês; UI, copy e mensagens ao usuário em `pt-BR` | R-01 |
-| Direção Visual | Tokens semânticos provisórios (sem hex solto em JSX); revisão visual definitiva pendente | R-12 + decisão Fase 0 |
+| Direção Visual | Identidade oficial KHROMA aplicada via tokens (`#000000`, `#ffffff`, `#7564cf`, `#ea84f2`, `#e8c8a2`, `#89553a`), `Plus Jakarta Sans` Variable Font (`next/font/google`, sem faux-bold e com ClearType nativo em telas Windows), vetores do símbolo extraídos do manual e molduras uniformes sem sombras | R-12, R-52 + `Manual_de_Identidade_Visual_KHROMA.pdf` |
 | Telemetria & Cookies | **Sem GA4 / sem pixels na v1** (Opção 1) — dispensa banner de cookies | Decisão Fase 0 + LGPD |
 | Governança de Bots (`robots.txt`) | **Preset 1 (Máxima Visibilidade GEO/AEO)** | `Modern-SEO-Web-Architect` |
 
@@ -82,7 +82,7 @@ Landing Page oficial da **KHROMA & Co.**, desenvolvida em repositório separado 
 ## 5. Pendências Abertas (Bloqueadores de Produção, Não de Estruturação)
 
 1. **Domínio Final:** substituir placeholder `https://khroma.com.br` e `https://app.khroma.com.br` quando o domínio oficial for registrado/apontado.
-2. **Direção Visual Definitiva:** aplicar identidade visual (cores, fontes da marca e logo oficial) sobre os tokens CSS semânticos antes do lançamento.
+2. **Ativos Licenciados Finais (Opcional Pós-Go-Live):** avaliar substituição da Variable Font `Plus Jakarta Sans` pela `Axiforma` licenciada em `next/font/local` quando os arquivos `.woff2` estiverem disponíveis (garantindo hinting equivalente em Windows).
 3. **Validação Jurídica:** aprovar o texto final de `/privacidade` e `/termos`.
 4. **Dados Institucionais E-E-A-T:** inserir Razão Social, CNPJ, endereço e canal DPO reais no rodapé e nos metadados da organização.
 5. **Tokens Webmaster:** inserir `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (ou `google<hash>.html`) e `public/BingSiteAuth.xml` antes do go-live.
@@ -91,7 +91,9 @@ Landing Page oficial da **KHROMA & Co.**, desenvolvida em repositório separado 
 
 ## 6. Débitos Técnicos e Decisões R-25 Registradas
 
-- **`DT-01` — Direção Visual Definitiva (Pendente):** Paleta final da marca, tipografia licenciada/local, logotipo oficial e assets visuais definitivos permanecem como débito aberto. A Fatia 1 utiliza tokens CSS semânticos provisórios em `src/styles/tokens.css` com contraste WCAG AA e antialiasing para permitir aplicação futura da identidade visual sem refatoração estrutural (R-12).
+- **`DT-01` — Direção Visual Definitiva (Concluído em 2026-12-16):** Identidade visual oficial do `docs/Manual_de_Identidade_Visual_KHROMA.pdf` aplicada em `src/styles/tokens.css`, `Plus Jakarta Sans` Variable Font via `next/font/google` (pesos `500` em títulos e `400` em corpo com ClearType nativo e `font-synthesis-weight: none`), vetores extraídos do PDF em `BrandMark`/`BrandWatermark`/`icon.tsx`, paleta Satori centralizada em `src/lib/brand-og-palette.ts`, zero sombras/efeitos 3D (P23), moldura uniforme `1px` e contraste WCAG AA validado (`#000000` sobre gradiente roxo; `#7564cf` e `#89553a` sobre branco; `#ea84f2` e `#e8c8a2` apenas sobre `#000000` ou decoração). Resta apenas troca futura opcional para `Axiforma` licenciada (`next/font/local`).
+- **`DEC-R25-04` — Kit de Marca ("Conexões Inteligentes" & "Estética Premium"):** Por decisão do Dev Solo, o Hero da Home (`/`) adota layout assimétrico com `IntelligentNetworkCanvas` (Canvas 2D nativo com pausa via `IntersectionObserver` e modo estático para `prefers-reduced-motion`, exceção registrada à regra de loop de `direcao-visual.md` §4), e a abertura de `/equipamentos` integra o asset otimizado `public/images/khroma-premium-fins.webp` (1152×864, 38,9 KB) em moldura Double-Bezel `1px`.
+- **`DEC-R25-05` — Arquitetura Cromática Obsidian-First 60/30/10:** Por decisão do Dev Solo (Opção 1), as páginas comerciais adotam sistema Obsidian-First (`60%` preto `#000000`/`#08080d`, `30%` superfícies `#111018` + texto branco/prata e molduras `1px`, `10%` acento em gradiente roxo com texto preto e detalhes em `--brand-lilac` `#ea84f2` / `--brand-gold` `#e8c8a2` para contraste AA/AAA), mantendo modo claro editorial escopado (`.khroma-editorial-light`) apenas em `/conhecimento/[slug]`, `/privacidade` e `/termos`.
 - **`DT-02` — Campo Estruturado `taxId` no Contrato CRM (Em Avaliação):** O formulário ORBITAL (`/parceiros`) envia `taxId` (CPF/CNPJ) concatenado como `[Doc: ...]` dentro do campo livre `message` em `POST /api/leads/ingest`. Avaliar evolução do contrato no CRM (`c:\apps\khroma`) para receber `taxId` como campo estruturado opcional com criptografia dedicada, evitando tráfego em texto livre no histórico de mensagens.
 - **`DT-03` — Refatoração Preventiva R-03 (Concluída em 2026-12-16):** As 9 fatias planejadas em `docs/REFATORACAO-R03.md` foram executadas com zero quebra de comportamento, reduzindo todos os módulos alterados e criados para a faixa de **18 a 79 linhas efetivas** (`graph-audience-builders.ts` removido após divisão em `graph-home-builder.ts` e `graph-gestor-builder.ts`).
 - **`DEC-R25-01` — Grafia Canônica `KHROMA ONE`:** Adotada a grafia `KHROMA ONE` (ALL CAPS, conforme PDF institucional) em todo o site, SEO e base de conhecimento.

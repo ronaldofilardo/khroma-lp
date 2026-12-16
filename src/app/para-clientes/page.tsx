@@ -56,7 +56,7 @@ export default function ConsumersPage() {
         <Container>
           <div className="mx-auto max-w-2xl space-y-6">
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--surface-accent)' }}>
+              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
                 Solicitar atendimento comercial
               </p>
               <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>

@@ -13,13 +13,6 @@ interface LeadTextFieldProps {
   onChange: (nextValue: string) => void;
 }
 
-const fieldStyle = {
-  backgroundColor: 'var(--surface-canvas)',
-  color: 'var(--ink-primary)',
-  borderColor: 'var(--border-subtle)',
-  borderRadius: 'var(--radius-sm)',
-};
-
 export function LeadTextField({
   id,
   name,
@@ -50,11 +43,17 @@ export function LeadTextField({
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(errorMessage)}
         aria-describedby={errorMessage ? errorId : undefined}
-        className="mt-1 w-full border px-3 py-2 text-base"
-        style={fieldStyle}
+        className="mt-1.5 min-h-[44px] w-full px-3.5 py-2.5 text-base transition-colors"
+        style={{
+          backgroundColor: 'var(--surface-canvas)',
+          color: 'var(--ink-primary)',
+          border: `var(--border-frame) solid ${errorMessage ? 'var(--status-error-border)' : 'var(--border-subtle)'}`,
+          borderRadius: 'var(--radius-sm)',
+          transitionDuration: 'var(--motion-duration-fast)',
+        }}
       />
       {errorMessage ? (
-        <p id={errorId} role="alert" className="mt-1 text-xs font-medium" style={{ color: 'var(--status-error-ink)' }}>
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium" style={{ color: 'var(--status-error-ink)' }}>
           {errorMessage}
         </p>
       ) : null}

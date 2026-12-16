@@ -20,15 +20,16 @@ export default function TermsPage() {
       : 'Controlador: KHROMA & Co. — informações societárias completas disponibilizadas nos instrumentos contratuais específicos de cada adesão.';
 
   return (
-    <Section ariaLabel="Termos de Uso">
-      <Container>
-        <article className="max-w-3xl space-y-6 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-          <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--surface-accent)' }}>
-            Condições Institucionais · {SITE_CONFIG.brandName}
-          </p>
-          <h1 className="text-3xl font-bold" style={{ color: 'var(--ink-primary)' }}>
-            Termos de Uso — {SITE_CONFIG.brandName}
-          </h1>
+    <div className="khroma-editorial-light" style={{ colorScheme: 'light' }}>
+      <Section ariaLabel="Termos de Uso">
+        <Container>
+          <article className="max-w-3xl space-y-6 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
+              Condições Institucionais · {SITE_CONFIG.brandName}
+            </p>
+            <h1 className="text-3xl font-medium" style={{ color: 'var(--ink-primary)' }}>
+              Termos de Uso — {SITE_CONFIG.brandName}
+            </h1>
           <section className="space-y-2">
             <h2 className="text-xl font-semibold" style={{ color: 'var(--ink-primary)' }}>
               1. Escopo informativo
@@ -54,8 +55,9 @@ export default function TermsPage() {
             </h2>
             <p>{controllerNotice}</p>
           </section>
-        </article>
-      </Container>
-    </Section>
+          </article>
+        </Container>
+      </Section>
+    </div>
   );
 }

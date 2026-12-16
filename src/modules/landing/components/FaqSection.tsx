@@ -9,10 +9,10 @@ interface FaqSectionProps {
 
 export function FaqSection({ id, title, entries }: FaqSectionProps) {
   return (
-    <Section id={id} ariaLabel={title}>
+    <Section id={id} reveal ariaLabel={title}>
       <Container>
         <div className="mx-auto max-w-3xl space-y-6">
-          <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
+          <h2 className="text-2xl font-medium tracking-tight sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
             {title}
           </h2>
           <div className="space-y-4">
@@ -20,24 +20,36 @@ export function FaqSection({ id, title, entries }: FaqSectionProps) {
               <details
                 key={entry.question}
                 open
-                className="group border p-5"
+                className="group p-5"
                 style={{
                   backgroundColor: 'var(--surface-card)',
-                  borderColor: 'var(--border-subtle)',
+                  border: 'var(--border-frame) solid var(--border-subtle)',
                   borderRadius: 'var(--radius-md)',
                 }}
               >
                 <summary
-                  className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold"
+                  className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold"
                   style={{ color: 'var(--ink-primary)' }}
                 >
                   <span>{entry.question}</span>
                   <span
                     aria-hidden="true"
-                    className="shrink-0 text-sm transition-transform group-open:rotate-180"
-                    style={{ color: 'var(--surface-accent)' }}
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform group-open:rotate-180"
+                    style={{
+                      border: 'var(--border-frame) solid var(--border-subtle)',
+                      color: 'var(--ink-accent)',
+                      transitionDuration: 'var(--motion-duration-fast)',
+                    }}
                   >
-                    ▾
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M6 9l6 6 6-6"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </span>
                 </summary>
                 <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>

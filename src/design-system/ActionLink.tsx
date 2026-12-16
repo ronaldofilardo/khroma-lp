@@ -1,31 +1,58 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { MagneticAction } from './MagneticAction';
 
 type ActionVariant = 'primary' | 'secondary';
+type ActionSurface = 'light' | 'dark';
 
 interface ActionLinkProps {
   href: string;
   variant?: ActionVariant;
+  surface?: ActionSurface;
+  magnetic?: boolean;
   children: ReactNode;
 }
 
-export function ActionLink({ href, variant = 'primary', children }: ActionLinkProps) {
-  const isPrimary = variant === 'primary';
+function resolveActionColors(variant: ActionVariant, surface: ActionSurface) {
+  if (variant === 'primary') {
+    return {
+      background: 'var(--gradient-brand-purple)',
+      color: 'var(--ink-on-gradient)',
+      borderColor: 'transparent',
+    };
+  }
+  const borderToken = surface === 'dark' ? 'var(--border-obsidian)' : 'var(--border-subtle)';
+  return {
+    background: 'transparent',
+    color: surface === 'dark' ? 'var(--ink-inverse)' : 'var(--ink-primary)',
+    borderColor: borderToken,
+  };
+}
 
-  return (
+export function ActionLink({
+  href,
+  variant = 'primary',
+  surface = 'light',
+  magnetic = false,
+  children,
+}: ActionLinkProps) {
+  const palette = resolveActionColors(variant, surface);
+  const linkElement = (
     <Link
       href={href}
-      className="inline-flex items-center justify-center border px-5 py-3 font-semibold transition-opacity hover:opacity-90"
+      className="group inline-flex min-h-[44px] cursor-pointer items-center justify-center px-6 py-2.5 text-center text-sm font-semibold transition-transform hover:opacity-95 active:scale-[0.98]"
       style={{
-        backgroundColor: isPrimary ? 'var(--surface-accent)' : 'var(--surface-canvas)',
-        color: isPrimary ? 'var(--ink-inverse)' : 'var(--surface-accent)',
-        borderColor: 'var(--border-strong)',
-        borderRadius: 'var(--radius-sm)',
+        background: palette.background,
+        color: palette.color,
+        border: `var(--border-frame) solid ${palette.borderColor}`,
+        borderRadius: 'var(--radius-pill)',
         transitionDuration: 'var(--motion-duration-fast)',
         transitionTimingFunction: 'var(--motion-ease-out)',
       }}
     >
-      {children}
+      <span>{children}</span>
     </Link>
   );
+
+  return magnetic ? <MagneticAction>{linkElement}</MagneticAction> : linkElement;
 }

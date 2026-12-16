@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Container } from '@/design-system';
+import { BrandMark, Container } from '@/design-system';
 import { SITE_CONFIG, getSiteEntityProfile } from '@/lib/site-config';
 
 const FOOTER_NAV_LINKS = [
@@ -26,24 +26,31 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="border-t py-10 pb-24 text-sm sm:pb-12"
+      className="border-t py-12 pb-24 text-sm sm:pb-14"
       style={{
-        backgroundColor: 'var(--surface-muted)',
-        borderColor: 'var(--border-subtle)',
-        color: 'var(--ink-secondary)',
+        backgroundColor: 'var(--surface-obsidian)',
+        borderColor: 'var(--border-obsidian)',
+        borderTopWidth: 'var(--border-frame)',
+        color: 'var(--ink-inverse-muted)',
       }}
     >
       <Container>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+          <div className="space-y-3">
+            <BrandMark variant="negative" showWordmark symbolSize={28} />
+            <p className="text-xs font-normal" style={{ color: 'var(--ink-inverse)' }}>
               {SITE_CONFIG.brandName} — {SITE_CONFIG.tagline}
             </p>
-            <p className="mt-1">{institutionalSummary}</p>
+            <p className="text-xs">{institutionalSummary}</p>
           </div>
-          <nav aria-label="Links institucionais e legais" className="flex flex-wrap gap-5">
+          <nav aria-label="Links institucionais e legais" className="flex max-w-md flex-wrap gap-x-5 gap-y-2.5">
             {FOOTER_NAV_LINKS.map((footerLink) => (
-              <Link key={footerLink.href} href={footerLink.href}>
+              <Link
+                key={footerLink.href}
+                href={footerLink.href}
+                className="transition-colors hover:text-white"
+                style={{ transitionDuration: 'var(--motion-duration-fast)' }}
+              >
                 {footerLink.label}
               </Link>
             ))}

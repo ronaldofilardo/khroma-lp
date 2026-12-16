@@ -1,27 +1,38 @@
 import type { ReactNode } from 'react';
+import { RevealOnScroll } from './RevealOnScroll';
 
-type SectionTone = 'default' | 'muted';
+export type SectionTone = 'default' | 'muted' | 'dark' | 'gradient';
 
 interface SectionProps {
   id?: string;
   tone?: SectionTone;
   ariaLabel?: string;
+  reveal?: boolean;
   children: ReactNode;
 }
 
-export function Section({ id, tone = 'default', ariaLabel, children }: SectionProps) {
-  const backgroundToken = tone === 'muted' ? 'var(--surface-muted)' : 'var(--surface-canvas)';
+const SECTION_STYLE_BY_TONE: Record<SectionTone, { background: string; color: string }> = {
+  default: { background: 'var(--surface-canvas)', color: 'var(--ink-primary)' },
+  muted: { background: 'var(--surface-muted)', color: 'var(--ink-primary)' },
+  dark: { background: 'var(--surface-obsidian)', color: 'var(--ink-inverse)' },
+  gradient: { background: 'var(--gradient-brand-purple)', color: 'var(--ink-primary)' },
+};
+
+export function Section({ id, tone = 'default', ariaLabel, reveal = false, children }: SectionProps) {
+  const toneStyle = SECTION_STYLE_BY_TONE[tone];
 
   return (
     <section
       id={id}
       aria-label={ariaLabel}
+      className="relative overflow-hidden"
       style={{
-        backgroundColor: backgroundToken,
+        background: toneStyle.background,
+        color: toneStyle.color,
         paddingBlock: 'var(--space-section-y)',
       }}
     >
-      {children}
+      {reveal ? <RevealOnScroll>{children}</RevealOnScroll> : children}
     </section>
   );
 }

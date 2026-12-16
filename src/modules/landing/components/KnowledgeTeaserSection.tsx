@@ -13,7 +13,7 @@ export function KnowledgeTeaserSection({ content, tone = 'default' }: KnowledgeT
       <Container>
         <div className="mx-auto max-w-3xl space-y-6">
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
+            <h2 className="text-2xl font-medium tracking-tight sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
               {content.title}
             </h2>
             <p className="text-base" style={{ color: 'var(--ink-secondary)' }}>
@@ -34,7 +34,7 @@ export function KnowledgeTeaserSection({ content, tone = 'default' }: KnowledgeT
                 <Link
                   href={entry.href}
                   className="text-base font-semibold underline"
-                  style={{ color: 'var(--surface-accent)' }}
+                  style={{ color: 'var(--ink-accent)' }}
                 >
                   {entry.label}
                 </Link>
@@ -45,7 +45,7 @@ export function KnowledgeTeaserSection({ content, tone = 'default' }: KnowledgeT
             ))}
           </ul>
           <p className="text-sm font-semibold">
-            <Link href="/conhecimento" className="underline" style={{ color: 'var(--surface-accent)' }}>
+            <Link href="/conhecimento" className="underline" style={{ color: 'var(--ink-accent)' }}>
               Ver todos os guias da Base de Conhecimento
             </Link>
           </p>

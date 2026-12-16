@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { BackToTopButton } from './BackToTopButton';
 
 interface ContactTarget {
   label: string;
@@ -35,23 +36,21 @@ export function ContextualContactBar() {
   const contactTarget = resolveContactTarget(pathname);
 
   return (
-    <div
-      aria-label="Atalho permanente de contato"
-      className="fixed bottom-4 right-4 z-30"
-    >
+    <div aria-label="Atalho permanente de contato" className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2">
+      <BackToTopButton />
       <Link
         href={contactTarget.href}
-        className="inline-flex items-center justify-center border px-5 py-3 text-sm font-semibold shadow-md transition-opacity hover:opacity-90"
+        className="group inline-flex min-h-[44px] cursor-pointer items-center justify-center px-6 py-2.5 text-center text-sm font-semibold transition-transform hover:opacity-95 active:scale-[0.98]"
         style={{
-          backgroundColor: 'var(--surface-accent)',
+          backgroundColor: 'var(--surface-obsidian)',
           color: 'var(--ink-inverse)',
-          borderColor: 'var(--border-strong)',
-          borderRadius: 'var(--radius-sm)',
+          border: 'var(--border-frame) solid var(--brand-violet)',
+          borderRadius: 'var(--radius-pill)',
           transitionDuration: 'var(--motion-duration-fast)',
           transitionTimingFunction: 'var(--motion-ease-out)',
         }}
       >
-        {contactTarget.label}
+        <span>{contactTarget.label}</span>
       </Link>
     </div>
   );

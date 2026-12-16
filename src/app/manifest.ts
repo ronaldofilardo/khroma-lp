@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA ONE, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#0f3d5e',
+    background_color: '#000000',
+    theme_color: '#000000',
     lang: SITE_CONFIG.locale,
     categories: ['business', 'security'],
     icons: [

@@ -1,50 +1,29 @@
 import Link from 'next/link';
-import { ActionLink, Container } from '@/design-system';
-import { SITE_CONFIG } from '@/lib/site-config';
-
-const HEADER_NAV_LINKS = [
-  { href: '/', label: 'Início' },
-  { href: '/para-clientes', label: 'Clientes' },
-  { href: '/parceiros', label: 'Parceiros' },
-  { href: '/solucoes', label: 'Soluções' },
-  { href: '/equipamentos', label: 'Equipamentos' },
-] as const;
+import { ActionLink, BrandMark, Container } from '@/design-system';
+import { HeaderNavLinks } from './HeaderNavLinks';
 
 export function SiteHeader() {
   return (
     <header
-      className="sticky top-0 z-40 border-b shadow-xs backdrop-blur-sm"
+      className="sticky top-0 z-40 border-b backdrop-blur-sm"
       style={{
-        backgroundColor: 'color-mix(in srgb, var(--surface-canvas) 94%, transparent)',
-        borderColor: 'var(--border-subtle)',
+        backgroundColor: 'color-mix(in srgb, var(--surface-obsidian) 94%, transparent)',
+        borderColor: 'var(--border-obsidian)',
+        borderBottomWidth: 'var(--border-frame)',
       }}
     >
       <Container>
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 lg:flex-nowrap lg:py-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 lg:flex-nowrap lg:py-3">
           <Link
             href="/"
-            className="order-1 text-xl font-bold tracking-tight"
-            style={{ color: 'var(--ink-primary)' }}
+            className="order-1 inline-flex min-h-[44px] shrink-0 cursor-pointer items-center"
+            aria-label="KHROMA & Co. — Página inicial"
           >
-            {SITE_CONFIG.brandName}
+            <BrandMark variant="negative" showWordmark symbolSize={30} />
           </Link>
-          <nav
-            aria-label="Navegação principal"
-            className="order-3 flex w-full flex-nowrap items-center gap-4 overflow-x-auto pb-1 text-sm font-medium sm:gap-5 lg:order-2 lg:w-auto lg:overflow-visible lg:pb-0"
-          >
-            {HEADER_NAV_LINKS.map((navLink) => (
-              <Link
-                key={navLink.href}
-                href={navLink.href}
-                className="whitespace-nowrap"
-                style={{ color: 'var(--ink-secondary)' }}
-              >
-                {navLink.label}
-              </Link>
-            ))}
-          </nav>
+          <HeaderNavLinks />
           <span className="order-2 shrink-0 whitespace-nowrap lg:order-3">
-            <ActionLink href="/para-clientes#formulario" variant="primary">
+            <ActionLink href="/para-clientes#formulario" variant="primary" surface="dark" magnetic>
               Falar com a KHROMA
             </ActionLink>
           </span>

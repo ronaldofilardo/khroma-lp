@@ -38,7 +38,7 @@ export function LeadLgpdCheckbox({
         />
       </div>
 
-      <div className="flex items-start gap-2">
+      <div className="flex items-start gap-3">
         <input
           id="lead-lgpd"
           name="lgpdAccepted"
@@ -47,11 +47,12 @@ export function LeadLgpdCheckbox({
           onChange={(event) => onChange('lgpdAccepted', event.target.checked)}
           aria-invalid={Boolean(lgpdError)}
           aria-describedby={lgpdError ? 'lead-lgpd-error' : undefined}
-          className="mt-1"
+          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer"
+          style={{ accentColor: 'var(--surface-accent)' }}
         />
-        <label htmlFor="lead-lgpd" className="text-sm" style={{ color: 'var(--ink-secondary)' }}>
+        <label htmlFor="lead-lgpd" className="cursor-pointer text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
           Concordo com o tratamento dos dados para contato comercial conforme a{' '}
-          <Link href="/privacidade" className="underline" style={{ color: 'var(--surface-accent)' }}>
+          <Link href="/privacidade" className="underline" style={{ color: 'var(--ink-accent)' }}>
             Política de Privacidade
           </Link>
           .

@@ -15,7 +15,7 @@ export function CatalogDualCta() {
             }}
           >
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--surface-accent)' }}>
+              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
                 Para Clientes Finais (CPF ou CNPJ)
               </p>
               <h2 className="text-xl font-bold" style={{ color: 'var(--ink-primary)' }}>
@@ -41,7 +41,7 @@ export function CatalogDualCta() {
             }}
           >
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--surface-accent)' }}>
+              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
                 Para Parceiros B2B
               </p>
               <h2 className="text-xl font-bold" style={{ color: 'var(--ink-primary)' }}>
@@ -59,7 +59,7 @@ export function CatalogDualCta() {
               <Link
                 href="/para-gestores"
                 className="text-sm font-semibold underline"
-                style={{ color: 'var(--surface-accent)' }}
+                style={{ color: 'var(--ink-accent)' }}
               >
                 Sou Master / Distribuidor
               </Link>

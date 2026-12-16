@@ -8,10 +8,10 @@ interface ValuePillarsSectionProps {
 
 export function ValuePillarsSection({ title, pillars }: ValuePillarsSectionProps) {
   return (
-    <Section ariaLabel={title}>
+    <Section reveal ariaLabel={title}>
       <Container>
         <div className="space-y-8">
-          <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
+          <h2 className="text-2xl font-medium tracking-tight sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
             {title}
           </h2>
           <div className="grid gap-6 md:grid-cols-2">

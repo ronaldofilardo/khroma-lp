@@ -1,10 +1,19 @@
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { ContextualContactBar } from '@/modules/landing/components/ContextualContactBar';
 import { SiteFooter } from '@/modules/landing/components/SiteFooter';
 import { SiteHeader } from '@/modules/landing/components/SiteHeader';
+import { SmoothScrollProvider } from '@/modules/landing/components/SmoothScrollProvider';
+import 'lenis/dist/lenis.css';
 import './globals.css';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-brand-sans',
+  display: 'swap',
+});
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
@@ -12,8 +21,8 @@ const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'light',
-  themeColor: '#0f3d5e',
+  colorScheme: 'dark',
+  themeColor: '#000000',
 };
 
 export const metadata: Metadata = {
@@ -39,11 +48,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={SITE_CONFIG.locale}>
+    <html lang={SITE_CONFIG.locale} className={plusJakartaSans.variable}>
       <head>
         <link rel="describedby" href="/llms.txt" />
       </head>
       <body className="flex min-h-screen flex-col">
+        <SmoothScrollProvider />
         <a
           href="#conteudo-principal"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:px-4 focus:py-2"
@@ -56,7 +66,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Pular para o conteúdo principal
         </a>
         <SiteHeader />
-        <main id="conteudo-principal" className="flex-1">
+        <main id="conteudo-principal" className="relative flex-1">
+          <div
+            id="top-scroll-sentinel"
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-0 h-[360px] w-px"
+          />
           {children}
         </main>
         <SiteFooter />

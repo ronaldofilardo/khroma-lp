@@ -42,10 +42,10 @@ export function LeadForm({
     <form
       onSubmit={onSubmit}
       noValidate
-      className="space-y-5 border p-6"
+      className="space-y-5 p-6"
       style={{
         backgroundColor: 'var(--surface-card)',
-        borderColor: 'var(--border-subtle)',
+        border: 'var(--border-frame) solid var(--border-subtle)',
         borderRadius: 'var(--radius-md)',
       }}
     >
@@ -62,15 +62,16 @@ export function LeadForm({
           type="submit"
           disabled={isLoading}
           aria-busy={isLoading}
-          className="w-full cursor-pointer px-5 py-3 text-base font-semibold transition-opacity hover:opacity-90 disabled:opacity-60"
+          className="group inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center px-6 py-3 text-center text-base font-semibold transition-transform hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           style={{
-            backgroundColor: 'var(--surface-accent)',
-            color: 'var(--ink-inverse)',
-            borderRadius: 'var(--radius-sm)',
+            background: 'var(--gradient-brand-purple)',
+            color: 'var(--ink-on-gradient)',
+            borderRadius: 'var(--radius-pill)',
             transitionDuration: 'var(--motion-duration-fast)',
+            transitionTimingFunction: 'var(--motion-ease-out)',
           }}
         >
-          {isLoading ? 'Enviando solicitação...' : submitLabel}
+          <span>{isLoading ? 'Enviando solicitação...' : submitLabel}</span>
         </button>
         <p className="text-center text-xs" style={{ color: 'var(--ink-secondary)' }}>
           {trustNote}

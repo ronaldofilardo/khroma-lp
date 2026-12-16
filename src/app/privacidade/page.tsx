@@ -19,15 +19,16 @@ export default function PrivacyPage() {
     : 'Solicitações de acesso, correção ou eliminação de dados pessoais (LGPD) podem ser protocoladas diretamente pelos canais oficiais da KHROMA & Co.';
 
   return (
-    <Section ariaLabel="Política de Privacidade">
-      <Container>
-        <article className="max-w-3xl space-y-6 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-          <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--surface-accent)' }}>
-            Governança de Dados · LGPD
-          </p>
-          <h1 className="text-3xl font-bold" style={{ color: 'var(--ink-primary)' }}>
-            Política de Privacidade — {SITE_CONFIG.brandName}
-          </h1>
+    <div className="khroma-editorial-light" style={{ colorScheme: 'light' }}>
+      <Section ariaLabel="Política de Privacidade">
+        <Container>
+          <article className="max-w-3xl space-y-6 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
+              Governança de Dados · LGPD
+            </p>
+            <h1 className="text-3xl font-medium" style={{ color: 'var(--ink-primary)' }}>
+              Política de Privacidade — {SITE_CONFIG.brandName}
+            </h1>
           <section className="space-y-2">
             <h2 className="text-xl font-semibold" style={{ color: 'var(--ink-primary)' }}>
               1. Dados coletados e finalidade
@@ -63,8 +64,9 @@ export default function PrivacyPage() {
             </h2>
             <p>{dpoNotice}</p>
           </section>
-        </article>
-      </Container>
-    </Section>
+          </article>
+        </Container>
+      </Section>
+    </div>
   );
 }

@@ -26,8 +26,8 @@ html {
 body {
   background-color: var(--surface-canvas);
   color: var(--ink-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
 }
 
 a:focus-visible,
@@ -44,4 +44,148 @@ summary:focus-visible {
   html {
     scroll-behavior: auto;
   }
+
+  .khroma-fins-bg,
+  .khroma-fins-sheen,
+  .khroma-svg-float,
+  .khroma-svg-pulse,
+  .khroma-svg-dash,
+  .khroma-orbit-cw,
+  .khroma-orbit-ccw {
+    animation: none;
+  }
+
+  .khroma-marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@keyframes khroma-fins-drift {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-2.5%, -1.5%, 0);
+  }
+}
+
+@keyframes khroma-light-sweep {
+  0% {
+    transform: translate3d(-35%, 0, 0);
+  }
+  100% {
+    transform: translate3d(35%, 0, 0);
+  }
+}
+
+.khroma-fins-bg {
+  animation: khroma-fins-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.khroma-fins-sheen {
+  animation: khroma-light-sweep 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes khroma-svg-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes khroma-svg-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes khroma-dash-flow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes khroma-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.khroma-svg-float {
+  animation: khroma-svg-float 4.5s ease-in-out infinite;
+}
+
+.khroma-svg-pulse {
+  animation: khroma-svg-pulse 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.khroma-svg-dash {
+  stroke-dasharray: 6 6;
+  animation: khroma-dash-flow 3.2s linear infinite;
+}
+
+.khroma-orbit-cw {
+  animation: khroma-orbit-spin 36s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+.khroma-orbit-ccw {
+  animation: khroma-orbit-spin 52s linear infinite reverse;
+  transform-origin: 50% 50%;
+}
+
+@keyframes khroma-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.khroma-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: khroma-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.khroma-marquee-viewport:hover .khroma-marquee-track,
+.khroma-marquee-viewport:focus-within .khroma-marquee-track {
+  animation-play-state: paused;
+}
+
+.khroma-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.khroma-card-interactive {
+  border: var(--border-frame) solid var(--border-subtle);
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+.khroma-card-interactive:hover {
+  border-color: var(--brand-violet);
 }

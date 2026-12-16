@@ -1,3 +1,10 @@
 export { ActionLink } from './ActionLink';
+export { BrandMark } from './BrandMark';
+export { BrandWatermark } from './BrandWatermark';
+export { CircleIcon } from './CircleIcon';
+export type { CircleIconName } from './CircleIcon';
 export { Container } from './Container';
+export { IntelligentNetworkCanvas } from './IntelligentNetworkCanvas';
+export { MagneticAction } from './MagneticAction';
+export { RevealOnScroll } from './RevealOnScroll';
 export { Section } from './Section';

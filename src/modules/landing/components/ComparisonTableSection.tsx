@@ -9,11 +9,11 @@ interface ComparisonTableSectionProps {
 
 export function ComparisonTableSection({ id, tableContent, cta }: ComparisonTableSectionProps) {
   return (
-    <Section id={id} tone="muted" ariaLabel={tableContent.title}>
+    <Section id={id} tone="muted" reveal ariaLabel={tableContent.title}>
       <Container>
         <div className="space-y-6">
           <div className="max-w-3xl space-y-2">
-            <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
+            <h2 className="text-2xl font-medium tracking-tight sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
               {tableContent.title}
             </h2>
             <p className="text-base" style={{ color: 'var(--ink-secondary)' }}>
@@ -21,18 +21,25 @@ export function ComparisonTableSection({ id, tableContent, cta }: ComparisonTabl
             </p>
           </div>
           <div
-            className="overflow-x-auto border"
+            className="overflow-x-auto"
             style={{
               backgroundColor: 'var(--surface-card)',
-              borderColor: 'var(--border-subtle)',
+              border: 'var(--border-frame) solid var(--border-subtle)',
               borderRadius: 'var(--radius-md)',
             }}
           >
             <table className="w-full border-collapse text-left text-sm sm:text-base">
               <thead>
                 <tr className="border-b" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-muted)' }}>
-                  {tableContent.headers.map((headerLabel) => (
-                    <th key={headerLabel} scope="col" className="px-4 py-3 font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                  {tableContent.headers.map((headerLabel, index) => (
+                    <th
+                      key={headerLabel}
+                      scope="col"
+                      className="px-4 py-3.5 font-semibold"
+                      style={{
+                        color: index === 2 ? 'var(--ink-accent)' : 'var(--ink-primary)',
+                      }}
+                    >
                       {headerLabel}
                     </th>
                   ))}
@@ -41,13 +48,19 @@ export function ComparisonTableSection({ id, tableContent, cta }: ComparisonTabl
               <tbody>
                 {tableContent.rows.map((row) => (
                   <tr key={row.criterion} className="border-b last:border-b-0" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <th scope="row" className="px-4 py-3 font-medium" style={{ color: 'var(--ink-primary)' }}>
+                    <th scope="row" className="px-4 py-3.5 font-medium" style={{ color: 'var(--ink-primary)' }}>
                       {row.criterion}
                     </th>
-                    <td className="px-4 py-3" style={{ color: 'var(--ink-secondary)' }}>
+                    <td className="px-4 py-3.5" style={{ color: 'var(--ink-secondary)' }}>
                       {row.traditional}
                     </td>
-                    <td className="px-4 py-3 font-medium" style={{ color: 'var(--ink-primary)' }}>
+                    <td
+                      className="px-4 py-3.5 font-medium"
+                      style={{
+                        backgroundColor: 'var(--surface-muted)',
+                        color: 'var(--ink-primary)',
+                      }}
+                    >
                       {row.khroma}
                     </td>
                   </tr>

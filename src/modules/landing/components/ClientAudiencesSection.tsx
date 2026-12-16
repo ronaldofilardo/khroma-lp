@@ -22,7 +22,7 @@ export function ClientAudiencesSection() {
       <Container>
         <div className="space-y-10">
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+            <h2 className="text-2xl font-medium tracking-tight sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
               Públicos atendidos pela rede KHROMA
             </h2>
             <div className="flex flex-wrap gap-3">
@@ -45,7 +45,7 @@ export function ClientAudiencesSection() {
 
           <div className="space-y-4">
             <div>
-              <h2 className="text-xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+              <h2 className="text-xl font-medium tracking-tight sm:text-2xl" style={{ color: 'var(--ink-primary)' }}>
                 Indicadores oficiais da operação
               </h2>
               <p className="mt-1 text-sm" style={{ color: 'var(--ink-secondary)' }}>
@@ -63,7 +63,7 @@ export function ClientAudiencesSection() {
                     borderRadius: 'var(--radius-md)',
                   }}
                 >
-                  <p className="text-sm font-semibold" style={{ color: 'var(--surface-accent)' }}>
+                  <p className="text-sm font-semibold" style={{ color: 'var(--ink-accent)' }}>
                     {metricSlot.value}
                   </p>
                   <p className="mt-1 text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>

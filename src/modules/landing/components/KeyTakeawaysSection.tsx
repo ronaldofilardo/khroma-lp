@@ -17,7 +17,7 @@ export function KeyTakeawaysSection({ title, takeaways }: KeyTakeawaysSectionPro
             borderRadius: 'var(--radius-md)',
           }}
         >
-          <h2 className="text-xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+          <h2 className="text-xl font-medium tracking-tight sm:text-2xl" style={{ color: 'var(--ink-primary)' }}>
             {title}
           </h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>

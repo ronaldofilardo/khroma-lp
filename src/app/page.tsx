@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLdScript graph={buildHomeHubGraph(HOME_FAQ_ENTRIES)} />
-      <HeroSection content={HOME_HERO_CONTENT} />
+      <HeroSection content={HOME_HERO_CONTENT} backgroundVideoSrc="/videos/khroma-one-segments.mp4" />
       <EcosystemOverviewSection />
       <KeyTakeawaysSection title="Principais pontos" takeaways={HOME_KEY_TAKEAWAYS} />
       <KnowledgeTeaserSection tone="muted" content={KNOWLEDGE_TEASERS.home} />
