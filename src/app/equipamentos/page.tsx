@@ -40,7 +40,7 @@ export default function HardwareCatalogPage() {
             <p className="text-base leading-relaxed sm:text-lg" style={{ color: 'var(--ink-secondary)' }}>
               Esta página apresenta os equipamentos físicos produzidos e fornecidos pela KHROMA Indústria — totens,
               estruturas de monitoramento, câmeras e conectividade. As funcionalidades de inteligência e software ficam
-              dedicadas à página KHROMA One.
+              dedicadas à página KHROMA ONE.
             </p>
           </div>
         </Container>

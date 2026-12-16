@@ -1,11 +1,11 @@
 ---
 version: "2.0"
-description: "Compare modelos tradicionais de compra avulsa e software puro com o ecossistema integrado KHROMA One, KHROMA Indústria e ORBITAL."
+description: "Compare modelos tradicionais de compra avulsa e software puro com o ecossistema integrado KHROMA ONE, KHROMA Indústria e ORBITAL."
 ---
 
 # 10. Comparativo: Compra Tradicional, Software Puro e Ecossistema KHROMA
 
-> **Em resumo:** Enquanto a aquisição isolada imobiliza capital sem integração e o software puro exige que o integrador monte toda a infraestrutura por conta própria, o ecossistema KHROMA integra soluções (KHROMA One), hardware em modelos flexíveis (KHROMA Indústria) e CRM operacional (ORBITAL).
+> **Em resumo:** Enquanto a aquisição isolada imobiliza capital sem integração e o software puro exige que o integrador monte toda a infraestrutura por conta própria, o ecossistema KHROMA integra soluções (KHROMA ONE), hardware em modelos flexíveis (KHROMA Indústria) e CRM operacional (ORBITAL).
 
 ## Matriz Comparativa Entre Modelos de Mercado
 

@@ -1,11 +1,11 @@
 ---
 version: "2.0"
-description: "Explore os serviços KHROMA One e códigos KMS: Portaria Inteligente, Vigilância Colaborativa, LPR, Biometria Facial, Mapa de Calor e Perímetro."
+description: "Explore os serviços KHROMA ONE e códigos KMS: Portaria Inteligente, Vigilância Colaborativa, LPR, Biometria Facial, Mapa de Calor e Perímetro."
 ---
 
 # 7. Catálogo de Serviços e Analíticos de IA
 
-> **Em resumo:** As soluções da KHROMA One reúnem serviços especializados em portaria inteligente, visão computacional por IA e vigilância perimetral para segmentos residenciais, corporativos, agropecuários e de vigilância colaborativa, gerenciados comercialmente pelo CRM KHROMA e executados pelos parceiros regionais.
+> **Em resumo:** As soluções da KHROMA ONE reúnem serviços especializados em portaria inteligente, visão computacional por IA e vigilância perimetral para segmentos residenciais, corporativos, agropecuários e de vigilância colaborativa, gerenciados comercialmente pelo CRM KHROMA e executados pelos parceiros regionais.
 
 ## Camada Base no Pacote ORBITAL
 
@@ -41,7 +41,7 @@ description: "Explore os serviços KHROMA One e códigos KMS: Portaria Inteligen
 
 ## Disponibilidade Comercial por Projeto
 
-Cada funcionalidade listada na frente KHROMA One indica o direcionamento do portfólio tecnológico e tem sua disponibilidade comercial e técnica validada conforme o escopo do projeto e a região atendida pelo parceiro credenciado.
+Cada funcionalidade listada na frente KHROMA ONE indica o direcionamento do portfólio tecnológico e tem sua disponibilidade comercial e técnica validada conforme o escopo do projeto e a região atendida pelo parceiro credenciado.
 
 ## Perguntas Frequentes
 
@@ -56,5 +56,5 @@ Os módulos podem ser combinados conforme os equipamentos implantados e a necess
 
 ## Referências Relacionadas
 
-- Veja a apresentação comercial por segmento em [Soluções KHROMA One](/solucoes) e o catálogo completo em [Serviços](/servicos).
+- Veja a apresentação comercial por segmento em [Soluções KHROMA ONE](/solucoes) e o catálogo completo em [Serviços](/servicos).
 - Consulte os dispositivos compatíveis em [Equipamentos KHROMA Indústria](/equipamentos).

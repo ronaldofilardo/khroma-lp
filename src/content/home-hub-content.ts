@@ -1,21 +1,11 @@
 import type { HeroContent } from './hero-b2b-content';
 import type { CatalogTableRow } from '@/modules/catalog/components/CatalogSummaryTable';
-
-export interface BusinessAreaCard {
-  id: string;
-  title: string;
-  summary: string;
-  href: string;
-}
-
-export interface EcosystemFrontCard {
-  id: string;
-  brand: string;
-  pageLabel: string;
-  summary: string;
-  href: string;
-  ctaLabel: string;
-}
+export {
+  HOME_BUSINESS_AREAS,
+  HOME_ECOSYSTEM_FRONTS,
+  type BusinessAreaCard,
+  type EcosystemFrontCard,
+} from './home-ecosystem-content';
 
 export const HOME_HERO_CONTENT: HeroContent = {
   eyebrow: 'Ecossistema de tecnologia e automação',
@@ -25,60 +15,6 @@ export const HOME_HERO_CONTENT: HeroContent = {
     'Nascemos no entendimento de que a automação, em geral, deixou de ser um luxo futurista, se tornando uma necessidade prática no cotidiano, gerando conforto, segurança, economia e valor ao seu patrimônio.',
   trustNote: 'Identidade institucional conectando Clientes, Parceiros, Soluções e Equipamentos',
 };
-
-export const HOME_BUSINESS_AREAS: readonly BusinessAreaCard[] = [
-  {
-    id: 'residenciais',
-    title: 'Soluções residenciais',
-    summary: 'Portaria inteligente, automação e segurança.',
-    href: '/solucoes',
-  },
-  {
-    id: 'corporativas',
-    title: 'Soluções corporativas',
-    summary: 'Indústria 5.0 e Comércio Inteligente.',
-    href: '/solucoes#corporativo',
-  },
-  {
-    id: 'agropecuarias',
-    title: 'Soluções agropecuárias',
-    summary: 'Monitoramento, segurança, automação e inteligência para propriedades e operações rurais.',
-    href: '/solucoes#agropecuario',
-  },
-  {
-    id: 'vigilancia-colaborativa',
-    title: 'Vigilância colaborativa',
-    summary: 'Os totens de monitoramento como parte da proposta.',
-    href: '/solucoes#vigilancia-colaborativa',
-  },
-];
-
-export const HOME_ECOSYSTEM_FRONTS: readonly EcosystemFrontCard[] = [
-  {
-    id: 'khroma-one',
-    brand: 'KHROMA One',
-    pageLabel: 'Página Soluções',
-    summary: 'Desenvolve e apresenta as soluções e a tecnologia.',
-    href: '/solucoes',
-    ctaLabel: 'Explorar soluções',
-  },
-  {
-    id: 'khroma-industria',
-    brand: 'KHROMA Indústria',
-    pageLabel: 'Página Equipamentos',
-    summary: 'Desenvolve, fabrica e fornece os equipamentos.',
-    href: '/equipamentos',
-    ctaLabel: 'Ver equipamentos',
-  },
-  {
-    id: 'orbital',
-    brand: 'ORBITAL',
-    pageLabel: 'Página Parceiros',
-    summary: 'Estrutura o relacionamento comercial e a rede de parceiros.',
-    href: '/parceiros',
-    ctaLabel: 'Conhecer ORBITAL',
-  },
-];
 
 export const ROLE_COMPARISON_ROWS: readonly CatalogTableRow[] = [
   {

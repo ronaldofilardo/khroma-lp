@@ -19,7 +19,7 @@ import { TrustAuthoritySection } from '@/modules/landing/components/TrustAuthori
 import { ValuePillarsSection } from '@/modules/landing/components/ValuePillarsSection';
 import { LeadForm } from '@/modules/lead/components/LeadForm';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
-import { buildGestorJsonLdGraph } from '@/modules/seo/graph-audience-builders';
+import { buildGestorJsonLdGraph } from '@/modules/seo/graph-gestor-builder';
 import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 
 export const dynamic = 'force-static';

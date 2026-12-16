@@ -48,4 +48,4 @@ A validação de Acesso Efetivo reflete o status de regularidade do ciclo, suspe
 
 - Veja o exemplo completo com Gateway Asaas e Canal Próprio em [Cobrança, Asaas e Apuração](/conhecimento/4-cobranca-asaas-fechamento-e-apuracao).
 - Consulte a lista completa de serviços vinculáveis em [Catálogo de Serviços e IA](/conhecimento/7-catalogo-de-servicos-e-analiticos-ia).
-- Compare as soluções licenciáveis por segmento em [Soluções KHROMA One](/solucoes) e o catálogo técnico em [Serviços KHROMA](/servicos).
+- Compare as soluções licenciáveis por segmento em [Soluções KHROMA ONE](/solucoes) e o catálogo técnico em [Serviços KHROMA](/servicos).

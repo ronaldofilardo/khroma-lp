@@ -7,10 +7,10 @@ import { buildCanonicalUrl } from '@/lib/site-config';
 import { ORGANIZATION_ID } from './graph-base-entities';
 import {
   buildGlossaryGraph,
-  buildGraphWithPage,
   buildKnowledgeDocGraph,
   buildKnowledgeHubGraph,
 } from './graph-knowledge-builder';
+import { buildGraphWithPage } from './graph-page-factory';
 
 export { buildGlossaryGraph, buildKnowledgeDocGraph, buildKnowledgeHubGraph };
 

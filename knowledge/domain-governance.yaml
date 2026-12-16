@@ -33,7 +33,7 @@ routes:
     rendering: "SSG"
     indexable: true
   - path: "/solucoes"
-    purpose: "KHROMA One: inteligência, pilares e aplicações por segmento"
+    purpose: "KHROMA ONE: inteligência, pilares e aplicações por segmento"
     rendering: "SSG"
     indexable: true
   - path: "/para-gestores"
@@ -160,7 +160,8 @@ lead_integration:
     email: "string (trim, email, max 254)"
     phone: "string (trim, mínimo 10 dígitos numéricos após remover máscara com DDD brasileiro válido, max 20 chars — alinhado a lead-phone-rules.ts do CRM para evitar UNROUTED silencioso)"
     origin: "LANDING_EXTERNAL"
-    message: "string (trim, max 1000, prefixada com [Perfil: Parceiro B2B] ou [Perfil: Cliente Final])"
+    message: "string (trim, max 1000, prefixada com [Perfil: Parceiro B2B] ou [Perfil: Cliente Final]; na variante ORBITAL inclui [Doc: <CPF/CNPJ>] — ver DT-02 para campo estruturado taxId no CRM)"
+    taxId_form_input: "string (CPF/CNPJ obrigatório apenas na variante ORBITAL em /parceiros; zero persistência na LP)"
   security_and_resilience:
     validation: "Zod no servidor (Server Action) e no cliente apenas para UX"
     honeypot_field: "companyWebsite" # campo oculto; se preenchido retorna sucesso silencioso sem enviar ao CRM

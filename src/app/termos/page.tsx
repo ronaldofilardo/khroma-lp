@@ -34,7 +34,7 @@ export default function TermsPage() {
               1. Escopo informativo
             </h2>
             <p>
-              Este site apresenta informações institucionais e comerciais sobre as soluções tecnológicas KHROMA One,
+              Este site apresenta informações institucionais e comerciais sobre as soluções tecnológicas KHROMA ONE,
               os equipamentos físicos KHROMA Indústria (em comercialização, locação ou comodato conforme aplicável) e
               a rede de parceiros ORBITAL.
             </p>

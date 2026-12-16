@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 export const metadata = buildPageMetadata({
   title: 'Glossário de Controle de Acesso e Automação | KHROMA',
   description:
-    'Definições de ORBITAL, Master, KHROMA One, KHROMA Indústria, comodato, Direito de Uso, Custódia de Carteira, Portaria, LPR e Biometria.',
+    'Definições de ORBITAL, Master, KHROMA ONE, KHROMA Indústria, comodato, Direito de Uso, Custódia de Carteira, Portaria, LPR e Biometria.',
   routePath: '/glossario',
   indexable: true,
 });
@@ -57,7 +57,7 @@ export default function GlossaryPage() {
 
             <div className="flex flex-wrap gap-3">
               <ActionLink href="/solucoes" variant="secondary">
-                Soluções KHROMA One
+                Soluções KHROMA ONE
               </ActionLink>
               <ActionLink href="/equipamentos" variant="secondary">
                 KHROMA Indústria

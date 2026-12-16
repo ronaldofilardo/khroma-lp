@@ -9,6 +9,7 @@ import {
   buildWebSiteNode,
 } from './graph-base-entities';
 import type { FaqEntry } from './graph-b2b-builder';
+import { buildGraphWithPage } from './graph-page-factory';
 
 interface KnowledgeDocGraphInput {
   slug: string;
@@ -16,28 +17,6 @@ interface KnowledgeDocGraphInput {
   description: string;
   dateModified?: string;
   faqs?: readonly FaqEntry[];
-}
-
-export function buildGraphWithPage(
-  routePath: string,
-  name: string,
-  description: string,
-  extraNodes: Record<string, unknown>[],
-  crumbLabel: string,
-  pageType = 'WebPage',
-) {
-  const pageUrl = buildCanonicalUrl(routePath);
-  const webpageId = `${pageUrl}/#webpage`;
-  const pageNode = {
-    '@type': pageType, '@id': webpageId, url: pageUrl, name, description,
-    inLanguage: SITE_CONFIG.locale, mainEntityOfPage: { '@id': webpageId },
-    isPartOf: { '@id': WEBSITE_ID }, about: { '@id': ORGANIZATION_ID },
-  };
-  const crumbNode = buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
-    { name: 'KHROMA & Co.', routePath: '/' },
-    { name: crumbLabel, routePath },
-  ]);
-  return { '@context': 'https://schema.org', '@graph': [buildOrganizationNode(), buildWebSiteNode(), pageNode, ...extraNodes, crumbNode] };
 }
 
 export function buildKnowledgeHubGraph() {
@@ -91,7 +70,7 @@ export function buildKnowledgeDocGraph(docMeta: KnowledgeDocGraphInput) {
 export function buildGlossaryGraph() {
   return buildGraphWithPage(
     '/glossario', 'Glossário Técnico | KHROMA & Co.',
-    'Definições oficiais de ORBITAL, Master, KHROMA One, KHROMA Indústria, comodato, Direito de Uso e Custódia de Carteira.',
+    'Definições oficiais de ORBITAL, Master, KHROMA ONE, KHROMA Indústria, comodato, Direito de Uso e Custódia de Carteira.',
     [buildDefinedTermSetNode()], 'Glossário Técnico',
   );
 }

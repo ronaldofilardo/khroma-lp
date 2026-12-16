@@ -1,7 +1,7 @@
 # KHROMA LP — Registro de Decisões e Escopo (STE-DEV)
 
-**Versão:** 1.0  
-**Data:** 2026-12-10  
+**Versão:** 2.0  
+**Data:** 2026-12-16  
 **Fluxo:** A — Criar do Zero  
 **Trilha:** L — Site/Landing Page (sem login, sem banco próprio, sem RBAC/RLS)  
 **Perfil de Stack:** E — Next.js App Router SSG + TypeScript `strict` + Server Action para ingestão de leads  
@@ -11,11 +11,15 @@
 
 ## 1. Brief Consolidado (Fase 0)
 
-Landing Page oficial da **Khroma**, desenvolvida em repositório separado (`c:\apps\khroma-LP`) do CRM autenticado (`c:\apps\khroma`, Trilha S).
+Landing Page oficial da **KHROMA & Co.**, desenvolvida em repositório separado (`c:\apps\khroma-LP`) do CRM autenticado (`c:\apps\khroma`, Trilha S), organizada sob a arquitetura institucional de **4 frentes** (`KHROMA & Co.`, `KHROMA ONE`, `KHROMA Indústria` e `ORBITAL`) e o mapa de **5 páginas principais + subpáginas diretas**:
 
-- **Modelo de Público (Híbrido):**
-  - Rota principal `/`: captação e credenciamento de **Parceiros B2B** (Integradores, Gestores e Distribuidores Autorizados) interessados em operar totens e controle de acesso em comodato com licenciamento 1:1 e cobrança automatizada.
-  - Rota dedicada `/para-clientes`: captação de **Clientes Finais** (Condomínios e Empresas) com roteamento regional automático por DDD ao Integrador credenciado.
+- **Páginas principais:**
+  - `/`: Página institucional **KHROMA & Co.** (áreas de atuação e apresentação das frentes do ecossistema).
+  - `/para-clientes`: Captação de **Clientes Finais** (Condomínios, Residências, Empresas, Indústrias, Comércios e Propriedades rurais) com triagem e encaminhamento regional pela KHROMA.
+  - `/parceiros`: Ecossistema **ORBITAL** para captação e credenciamento de parceiros **Master** e **Integradores** (`#formulario`), com CRM integrado à estrutura operacional.
+  - `/solucoes`: **KHROMA ONE** — soluções inteligentes e aplicações por segmento.
+  - `/equipamentos`: **KHROMA Indústria** — equipamentos físicos em comercialização, locação ou comodato.
+- **Subpáginas diretas e conteúdo complementar:** `/para-gestores` (detalhamento Master / `GESTOR`), `/para-integradores`, `/servicos`, `/conhecimento`, `/conhecimento/[slug]`, `/glossario`, `/privacidade` e `/termos`.
 - **Destino único dos leads:** envio server-to-server para `POST ${KHROMA_CRM_URL}/api/leads/ingest` do Khroma CRM com header `x-khroma-lead-secret` e `origin: "LANDING_EXTERNAL"`. A LP **não persiste leads em banco próprio**.
 - **Otimização:** aderência estrita ao **Modern SEO Cluster** (`SEO`, `AEO`, `GEO`, `AIO`, `SXO + CRO`).
 
@@ -38,10 +42,11 @@ Landing Page oficial da **Khroma**, desenvolvida em repositório separado (`c:\a
 ### Estratégia por Rota (R-51)
 | Rota | Estratégia | Cache / Observação |
 | :--- | :--- | :--- |
-| `/` | SSG (`force-static`) | HTML pré-renderizado no build; submissão do formulário via Server Action |
-| `/para-clientes` | SSG (`force-static`) | HTML pré-renderizado no build; submissão do formulário via Server Action |
+| `/`, `/para-clientes`, `/parceiros`, `/solucoes`, `/equipamentos` | SSG (`force-static`) | 5 páginas principais pré-renderizadas no build; formulários via Server Action |
+| `/para-gestores`, `/para-integradores`, `/servicos`, `/glossario` | SSG (`force-static`) | Subpáginas diretas indexáveis pré-renderizadas no build |
+| `/conhecimento`, `/conhecimento/[slug]` | SSG (`force-static`) | Hub + 11 guias técnicos gerados via `generateStaticParams` |
 | `/privacidade`, `/termos` | SSG (`force-static`) | Páginas legais com `<meta name="robots" content="noindex, follow">` |
-| `/sitemap.xml`, `/robots.txt` | Gerados no build (`sitemap.ts`, `robots.ts`) | Alinhados 100% ao domínio canônico |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/.well-known/llms.txt`, `/llms-full.txt` | Gerados no build / rotas estáticas | Alinhados 100% ao domínio canônico (`www.khroma.com.br`) |
 
 > **Restrição de build (`next.config.ts`):** `output: 'export'` é **proibido**, pois a Server Action de submissão de leads exige runtime Node/Vercel ativo.
 
@@ -60,7 +65,7 @@ Landing Page oficial da **Khroma**, desenvolvida em repositório separado (`c:\a
 ### 4.1 Conformidade LGPD
 - **CF-01 (Transparência e Base Legal):** Página `/privacidade` acessível no rodapé e no formulário, descrevendo finalidade dos dados enviados ao CRM Khroma (triagem e retorno comercial por parceiro regional).
 - **CF-02 (Consentimento Ativo):** Checkbox de aceite **não pré-marcado** obrigatório no formulário, vinculando o envio à ciência da Política de Privacidade.
-- **CF-05 (Minimização de Dados):** Coletar apenas `name`, `email`, `phone` (com DDD), perfil de interesse e observação opcional. Proibido solicitar CPF/CNPJ ou documentos sensíveis na LP v1.
+- **CF-05 (Minimização de Dados):** Coletar `name`, `email`, `phone` (com DDD), perfil de interesse e contexto operacional. Na variante **ORBITAL** (`/parceiros`), a coleta de `taxId` (CPF ou CNPJ obrigatório) é mantida por decisão R-25 do Dev Solo para qualificação cadastral B2B, com **zero persistência na LP** e ciência explícita em `/privacidade`; atualmente serializado em `message` como `[Doc: ...]`, com avaliação técnica registrada (`DT-02`) para migração a campo estruturado criptografado no CRM. Proibido solicitar documentos sensíveis além do estritamente necessário.
 - **Cookies:** Sem cookies não essenciais na v1 (sem GA4/pixel), dispensando banner de consentimento de cookies.
 - **Status Jurídico:** Textos de `/privacidade` e `/termos` nascem marcados como `PENDENTE_VALIDACAO_JURIDICA` até revisão jurídica formal.
 
@@ -84,6 +89,11 @@ Landing Page oficial da **Khroma**, desenvolvida em repositório separado (`c:\a
 
 ---
 
-## 6. Débitos Técnicos Registrados
+## 6. Débitos Técnicos e Decisões R-25 Registradas
 
 - **`DT-01` — Direção Visual Definitiva (Pendente):** Paleta final da marca, tipografia licenciada/local, logotipo oficial e assets visuais definitivos permanecem como débito aberto. A Fatia 1 utiliza tokens CSS semânticos provisórios em `src/styles/tokens.css` com contraste WCAG AA e antialiasing para permitir aplicação futura da identidade visual sem refatoração estrutural (R-12).
+- **`DT-02` — Campo Estruturado `taxId` no Contrato CRM (Em Avaliação):** O formulário ORBITAL (`/parceiros`) envia `taxId` (CPF/CNPJ) concatenado como `[Doc: ...]` dentro do campo livre `message` em `POST /api/leads/ingest`. Avaliar evolução do contrato no CRM (`c:\apps\khroma`) para receber `taxId` como campo estruturado opcional com criptografia dedicada, evitando tráfego em texto livre no histórico de mensagens.
+- **`DT-03` — Refatoração Preventiva R-03 (Concluída em 2026-12-16):** As 9 fatias planejadas em `docs/REFATORACAO-R03.md` foram executadas com zero quebra de comportamento, reduzindo todos os módulos alterados e criados para a faixa de **18 a 79 linhas efetivas** (`graph-audience-builders.ts` removido após divisão em `graph-home-builder.ts` e `graph-gestor-builder.ts`).
+- **`DEC-R25-01` — Grafia Canônica `KHROMA ONE`:** Adotada a grafia `KHROMA ONE` (ALL CAPS, conforme PDF institucional) em todo o site, SEO e base de conhecimento.
+- **`DEC-R25-02` — Manutenção dos Placeholders `[ a preencher ]`:** Mantidos intencionalmente os blocos reservados `[ a preencher ]` em `/para-clientes` e `/equipamentos` (com `data-nosnippet`) até entrega dos números e fotografias oficiais.
+- **`DEC-R25-03` — Modelos Comerciais Oficiais:** Confirmados **Comercialização, Locação e Comodato** por equipamento e removida do glossário a proibição de venda de equipamento/hardware.

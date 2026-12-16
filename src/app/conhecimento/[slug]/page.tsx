@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Container, Section } from '@/design-system';
+import { KnowledgeRelatedLinks } from '@/modules/knowledge/components/KnowledgeRelatedLinks';
 import { getAllKnowledgeDocs, getKnowledgeDocBySlug } from '@/modules/knowledge/knowledge-loader';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
 import { buildKnowledgeDocGraph } from '@/modules/seo/graph-catalog-builder';
@@ -47,12 +48,6 @@ export default async function KnowledgeDetailPage({
   }
 
   const allDocs = getAllKnowledgeDocs();
-  const currentIndex = allDocs.findIndex((candidate) => candidate.slug === doc.slug);
-  const rotatedDocs =
-    currentIndex >= 0
-      ? [...allDocs.slice(currentIndex + 1), ...allDocs.slice(0, currentIndex)]
-      : allDocs;
-  const relatedDocs = rotatedDocs.slice(0, 3);
 
   return (
     <>
@@ -81,21 +76,7 @@ export default async function KnowledgeDetailPage({
               </h1>
             </header>
             <div className="space-y-5 text-base" style={{ color: 'var(--ink-secondary)' }} dangerouslySetInnerHTML={{ __html: doc.html }} />
-            <aside className="space-y-3 border-t pt-6" style={{ borderColor: 'var(--border-subtle)' }}>
-              <h2 className="text-base font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                Veja também
-              </h2>
-              <ul className="flex flex-wrap gap-4 text-sm underline" style={{ color: 'var(--surface-accent)' }}>
-                <li><Link href="/solucoes">Soluções KHROMA One</Link></li>
-                <li><Link href="/equipamentos">Equipamentos | KHROMA Indústria</Link></li>
-                <li><Link href="/parceiros">Parceiros ORBITAL</Link></li>
-                <li><Link href="/servicos">Catálogo Técnico de Serviços</Link></li>
-                <li><Link href="/glossario">Glossário Técnico</Link></li>
-                {relatedDocs.map((entry) => (
-                  <li key={entry.slug}><Link href={`/conhecimento/${entry.slug}`}>{entry.title}</Link></li>
-                ))}
-              </ul>
-            </aside>
+            <KnowledgeRelatedLinks allDocs={allDocs} currentSlug={doc.slug} />
           </article>
         </Container>
       </Section>

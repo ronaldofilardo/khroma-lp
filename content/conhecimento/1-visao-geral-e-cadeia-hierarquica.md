@@ -5,7 +5,7 @@ description: "Conheça o ecossistema KHROMA & Co., os papéis de Operadora, Mast
 
 # 1. Visão Geral e Cadeia Hierárquica KHROMA & Co.
 
-> **Em resumo:** A KHROMA & Co. é um ecossistema brasileiro de tecnologia que integra soluções inteligentes (KHROMA One), equipamentos físicos (KHROMA Indústria) e a rede comercial ORBITAL, conectando Operadora, parceiros Master, Integradores e Clientes Finais em todo o país.
+> **Em resumo:** A KHROMA & Co. é um ecossistema brasileiro de tecnologia que integra soluções inteligentes (KHROMA ONE), equipamentos físicos (KHROMA Indústria) e a rede comercial ORBITAL, conectando Operadora, parceiros Master, Integradores e Clientes Finais em todo o país.
 
 ## Como o Ecossistema Se Organiza
 
@@ -15,7 +15,7 @@ A lógica central do ecossistema separa desenvolvimento de software, fabricaçã
 | :--- | :--- | :--- |
 | **KHROMA & Co. (Operadora)** | Desenvolve tecnologia, marca e infraestrutura, homologa equipamentos, controla o estoque central e conduz a triagem de leads. | Administração central do ecossistema |
 | **Master (ORBITAL)** | Desenvolve territórios, mercados e redes de Integradores no CRM KHROMA (perfil Gestor no sistema) e pode manter Estoque de Distribuição regional. | Carteira regional no CRM (não atende diretamente o cliente final) |
-| **Integrador (ORBITAL)** | Implanta soluções KHROMA One e equipamentos KHROMA Indústria, gerencia estoque por S/N, licenças 1:1 e cobrança ao cliente final. | Carteira própria completa no CRM |
+| **Integrador (ORBITAL)** | Implanta soluções KHROMA ONE e equipamentos KHROMA Indústria, gerencia estoque por S/N, licenças 1:1 e cobrança ao cliente final. | Carteira própria completa no CRM |
 | **Cliente Final** | Condomínios, residências, empresas, indústrias, comércios e propriedades rurais atendidos na ponta (CPF ou CNPJ). | Sem login no CRM; relacionamento com o Integrador |
 
 ## Separação Entre Relação B2B e Atendimento na Ponta
@@ -44,13 +44,13 @@ Não. Todos os contatos recebidos pela página Clientes chegam à KHROMA para tr
 ### O parceiro Master concorre com o Integrador na carteira de clientes?
 Não. O Master desenvolve mercados e coordena uma rede de Integradores na sua região dentro do CRM KHROMA, recebendo participação por apuração sobre as licenças efetivamente quitadas da carteira.
 
-### Qual a diferença entre KHROMA One e KHROMA Indústria?
-A KHROMA One reúne as soluções tecnológicas, inteligência aplicada e funcionalidades por segmento; já a KHROMA Indústria concentra o desenvolvimento, a fabricação e o fornecimento dos equipamentos físicos.
+### Qual a diferença entre KHROMA ONE e KHROMA Indústria?
+A KHROMA ONE reúne as soluções tecnológicas, inteligência aplicada e funcionalidades por segmento; já a KHROMA Indústria concentra o desenvolvimento, a fabricação e o fornecimento dos equipamentos físicos.
 
 ### Como o CRM participa da operação dos parceiros?
 O CRM KHROMA integra a estrutura operacional do pacote de parceria ORBITAL para gestão de clientes, estoque por S/N, licenças 1:1 e cobranças, sem comercialização como produto isolado.
 
 ## Referências do Ecossistema
 
-- Explore as aplicações por segmento em [Soluções KHROMA One](/solucoes) e o catálogo técnico em [Serviços](/servicos).
+- Explore as aplicações por segmento em [Soluções KHROMA ONE](/solucoes) e o catálogo técnico em [Serviços](/servicos).
 - Consulte os equipamentos físicos em [KHROMA Indústria](/equipamentos) e o modelo de parceria em [ORBITAL](/parceiros).

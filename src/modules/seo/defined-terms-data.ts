@@ -57,7 +57,7 @@ export const DEFINED_TERMS = [
   },
   {
     id: 'khroma-one',
-    name: 'KHROMA One',
+    name: 'KHROMA ONE',
     description:
       'Frente de soluções e inteligência da KHROMA & Co. voltada a aplicações residenciais, corporativas (Indústria 5.0 e Comércio Inteligente), agropecuárias e de vigilância colaborativa.',
   },

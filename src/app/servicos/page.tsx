@@ -51,7 +51,7 @@ export default function ServicesCatalogPage() {
             </p>
             <div>
               <ActionLink href="/solucoes" variant="secondary">
-                Ver visão por segmento na KHROMA One
+                Ver visão por segmento na KHROMA ONE
               </ActionLink>
             </div>
           </div>

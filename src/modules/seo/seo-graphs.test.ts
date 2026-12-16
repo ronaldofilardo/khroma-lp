@@ -5,7 +5,8 @@ import { FAQ_B2B_ENTRIES } from '@/content/faq-b2b-content';
 import { FAQ_GESTOR_ENTRIES, HOW_IT_WORKS_GESTOR } from '@/content/gestor-content';
 import { HOME_FAQ_ENTRIES } from '@/content/home-faq-content';
 import { HOW_IT_WORKS_B2B } from '@/content/how-it-works-b2b-content';
-import { buildGestorJsonLdGraph, buildHomeHubGraph } from './graph-audience-builders';
+import { buildGestorJsonLdGraph } from './graph-gestor-builder';
+import { buildHomeHubGraph } from './graph-home-builder';
 import { buildB2bJsonLdGraph } from './graph-b2b-builder';
 import {
   buildHardwareGraph,
@@ -44,7 +45,7 @@ describe('seo-graphs', () => {
     expect(serialized).not.toContain('"Review"');
   });
 
-  it('constroi @graph de /parceiros (ORBITAL) com CRM e offers e /solucoes (KHROMA One)', () => {
+  it('constroi @graph de /parceiros (ORBITAL) com CRM e offers e /solucoes (KHROMA ONE)', () => {
     const parceirosGraph = buildParceirosGraph();
     const solucoesGraph = buildSolucoesGraph();
     const softwareNode = parceirosGraph['@graph'].find((node) => node['@type'] === 'SoftwareApplication') as Record<string, unknown>;

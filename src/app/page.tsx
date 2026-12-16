@@ -7,7 +7,7 @@ import { HeroSection } from '@/modules/landing/components/HeroSection';
 import { KeyTakeawaysSection } from '@/modules/landing/components/KeyTakeawaysSection';
 import { KnowledgeTeaserSection } from '@/modules/landing/components/KnowledgeTeaserSection';
 import { JsonLdScript } from '@/modules/seo/JsonLdScript';
-import { buildHomeHubGraph } from '@/modules/seo/graph-audience-builders';
+import { buildHomeHubGraph } from '@/modules/seo/graph-home-builder';
 import { buildPageMetadata } from '@/modules/seo/metadata-builder';
 
 export const dynamic = 'force-static';
@@ -15,7 +15,7 @@ export const dynamic = 'force-static';
 export const metadata = buildPageMetadata({
   title: 'KHROMA & Co. | Automação, Controle de Acesso e Segurança',
   description:
-    'Ecossistema brasileiro de automação e controle de acesso para condomínios, empresas e indústrias: KHROMA One, KHROMA Indústria e a rede ORBITAL.',
+    'Ecossistema brasileiro de automação e controle de acesso para condomínios, empresas e indústrias: KHROMA ONE, KHROMA Indústria e a rede ORBITAL.',
   routePath: '/',
   indexable: true,
 });

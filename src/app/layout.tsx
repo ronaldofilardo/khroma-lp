@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description:
-    'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA One, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
+    'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA ONE, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
   icons: {
     icon: [{ url: '/icon', sizes: '192x192', type: 'image/png' }],
     apple: '/icon',

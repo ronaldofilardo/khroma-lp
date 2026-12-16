@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const RECOVERY_LINKS = [
   { href: '/parceiros', label: 'Parceiros ORBITAL' },
   { href: '/para-clientes', label: 'Clientes' },
-  { href: '/solucoes', label: 'Soluções KHROMA One' },
+  { href: '/solucoes', label: 'Soluções KHROMA ONE' },
   { href: '/equipamentos', label: 'Equipamentos KHROMA Indústria' },
 ] as const;
 

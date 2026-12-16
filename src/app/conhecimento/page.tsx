@@ -37,7 +37,7 @@ export default function KnowledgeHubPage() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <ActionLink href="/solucoes" variant="secondary">
-                  KHROMA One
+                  KHROMA ONE
                 </ActionLink>
                 <ActionLink href="/equipamentos" variant="secondary">
                   KHROMA Indústria

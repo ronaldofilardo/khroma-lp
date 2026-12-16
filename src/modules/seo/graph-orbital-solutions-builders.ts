@@ -1,7 +1,7 @@
 import { KHROMA_ONE_SEGMENTS } from '@/content/khroma-one-solutions-content';
 import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/site-config';
 import { ORGANIZATION_ID } from './graph-base-entities';
-import { buildGraphWithPage } from './graph-knowledge-builder';
+import { buildGraphWithPage } from './graph-page-factory';
 
 const ORBITAL_CRM_FEATURES = [
   'Estrutura operacional integrada ao pacote de parceria ORBITAL (não ofertada como produto isolado)',
@@ -49,9 +49,9 @@ export function buildSolucoesGraph() {
 
   return buildGraphWithPage(
     '/solucoes',
-    'Soluções KHROMA One | Tecnologia e Inteligência',
-    'Aplicações KHROMA One para os segmentos residencial, corporativo, agropecuário e vigilância colaborativa.',
-    [{ '@type': 'OfferCatalog', '@id': `${pageUrl}/#khroma-one`, name: 'Portfólio KHROMA One', itemListElement: offerItems }],
-    'Soluções KHROMA One',
+    'Soluções KHROMA ONE | Tecnologia e Inteligência',
+    'Aplicações KHROMA ONE para os segmentos residencial, corporativo, agropecuário e vigilância colaborativa.',
+    [{ '@type': 'OfferCatalog', '@id': `${pageUrl}/#khroma-one`, name: 'Portfólio KHROMA ONE', itemListElement: offerItems }],
+    'Soluções KHROMA ONE',
   );
 }

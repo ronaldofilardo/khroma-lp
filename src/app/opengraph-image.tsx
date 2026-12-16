@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const dynamic = 'force-static';
-export const alt = 'KHROMA & Co. — Ecossistema ORBITAL, KHROMA One e KHROMA Indústria';
+export const alt = 'KHROMA & Co. — Ecossistema ORBITAL, KHROMA ONE e KHROMA Indústria';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
               borderRadius: 8,
             }}
           >
-            KHROMA One · KHROMA Indústria · ORBITAL
+            KHROMA ONE · KHROMA Indústria · ORBITAL
           </span>
         </div>
 

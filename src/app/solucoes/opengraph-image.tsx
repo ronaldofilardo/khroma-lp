@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const dynamic = 'force-static';
-export const alt = 'KHROMA One — Soluções inteligentes para residencial, corporativo, agropecuário e vigilância colaborativa';
+export const alt = 'KHROMA ONE — Soluções inteligentes para residencial, corporativo, agropecuário e vigilância colaborativa';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -35,13 +35,13 @@ export default function SolucoesOpenGraphImage() {
               borderRadius: 8,
             }}
           >
-            Soluções · KHROMA One
+            Soluções · KHROMA ONE
           </span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', maxWidth: 1000 }}>
-            KHROMA One: a inteligência por trás das soluções
+            KHROMA ONE: a inteligência por trás das soluções
           </div>
           <div style={{ fontSize: 26, color: '#e2e8f0', lineHeight: 1.35 }}>
             Residencial · Corporativo · Agropecuário · Vigilância colaborativa

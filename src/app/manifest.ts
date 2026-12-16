@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`,
     short_name: SITE_CONFIG.brandName,
     description:
-      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA One, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
+      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA ONE, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

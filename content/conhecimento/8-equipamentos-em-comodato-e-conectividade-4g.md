@@ -9,7 +9,7 @@ description: "Conheça os equipamentos da KHROMA Indústria (totens, estruturas 
 
 ## Portfólio Físico KHROMA Indústria
 
-Os equipamentos físicos ficam separados das funcionalidades de software (apresentadas na página KHROMA One) e são organizados por linha de aplicação:
+Os equipamentos físicos ficam separados das funcionalidades de software (apresentadas na página KHROMA ONE) e são organizados por linha de aplicação:
 
 | Código | Equipamento | Grupo KHROMA Indústria | Modelos Comerciais Aplicáveis |
 | :--- | :--- | :--- | :--- |

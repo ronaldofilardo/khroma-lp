@@ -24,7 +24,7 @@ export function buildOrganizationNode() {
     '@id': ORGANIZATION_ID,
     name: SITE_CONFIG.brandName,
     description:
-      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA One, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
+      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA ONE, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
     url: SITE_CONFIG.canonicalUrl,
     logo: {
       '@type': 'ImageObject',
@@ -53,7 +53,7 @@ export function buildWebSiteNode() {
     '@id': WEBSITE_ID,
     name: SITE_CONFIG.brandName,
     description:
-      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA One, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
+      'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA ONE, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
     url: SITE_CONFIG.canonicalUrl,
     inLanguage: SITE_CONFIG.locale,
     publisher: { '@id': ORGANIZATION_ID },

@@ -32,7 +32,7 @@ Quando o equipamento opera em comodato B2B entre a KHROMA e o Integrador, o praz
 
 ## Aproveitamento de Infraestrutura Preexistente
 
-Clientes que já possuem câmeras IP ou dispositivos compatíveis instalados podem ter o parque avaliado pelo Integrador regional. Após validação técnica, os dispositivos compatíveis recebem o acoplamento das soluções KHROMA One e das licenças gerenciadas no CRM.
+Clientes que já possuem câmeras IP ou dispositivos compatíveis instalados podem ter o parque avaliado pelo Integrador regional. Após validação técnica, os dispositivos compatíveis recebem o acoplamento das soluções KHROMA ONE e das licenças gerenciadas no CRM.
 
 ## Perguntas Frequentes
 

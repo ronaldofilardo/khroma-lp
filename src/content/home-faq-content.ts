@@ -1,7 +1,7 @@
 import type { FaqEntry } from '@/modules/seo/graph-b2b-builder';
 
 export const HOME_KEY_TAKEAWAYS: readonly string[] = [
-  'Três frentes integradas: KHROMA One (soluções e inteligência), KHROMA Indústria (desenvolvimento, fabricação e fornecimento de equipamentos) e ORBITAL (rede comercial de parceiros).',
+  'Três frentes integradas: KHROMA ONE (soluções e inteligência), KHROMA Indústria (desenvolvimento, fabricação e fornecimento de equipamentos) e ORBITAL (rede comercial de parceiros).',
   'Separação clara de atuação: a relação B2B ocorre entre a KHROMA e parceiros Master e Integradores; cada Integrador atende clientes finais B2B ou B2C na ponta.',
   'Modelos comerciais flexíveis por equipamento (comercialização, locação ou comodato B2B) e licenciamento 1:1 sem saldo pré-pago no CRM integrado ao pacote ORBITAL.',
   'Triagem centralizada na KHROMA e governança LGPD com isolamento entre dados cadastrais no CRM e mídia operacional nos parceiros regionais.',
@@ -11,7 +11,7 @@ export const HOME_FAQ_ENTRIES: readonly FaqEntry[] = [
   {
     question: 'O que é o ecossistema KHROMA?',
     answer:
-      'É um ecossistema de tecnologia com três frentes integradas: a KHROMA One desenvolve soluções inteligentes de portaria, segurança e automação; a KHROMA Indústria fabrica e fornece os equipamentos físicos; e a rede ORBITAL conecta parceiros Master e Integradores ao mercado regional.',
+      'É um ecossistema de tecnologia com três frentes integradas: a KHROMA ONE desenvolve soluções inteligentes de portaria, segurança e automação; a KHROMA Indústria fabrica e fornece os equipamentos físicos; e a rede ORBITAL conecta parceiros Master e Integradores ao mercado regional.',
   },
   {
     question: 'Quem pode ser parceiro do ecossistema?',
