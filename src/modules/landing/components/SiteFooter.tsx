@@ -56,6 +56,15 @@ export function SiteFooter() {
             ))}
           </nav>
         </div>
+        <p
+          className="mt-8 border-t pt-6 text-center text-sm font-bold"
+          style={{
+            borderColor: 'var(--border-obsidian)',
+            color: 'var(--ink-inverse)',
+          }}
+        >
+          &quot;Que todos vejam, saibam, reflitam e entendam que foi a mão do Senhor quem fez isso&quot; Isaías 41:20
+        </p>
       </Container>
     </footer>
   );

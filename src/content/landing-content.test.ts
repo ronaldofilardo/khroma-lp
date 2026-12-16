@@ -9,13 +9,12 @@ function readProjectFile(relativePath: string): string {
 }
 
 describe('landing-content regressions', () => {
-  it('define headline, subtitle e ausencia de CTAs no hero da raiz', () => {
+  it('define headline e ausencia de subtitulo, trustNote e CTAs no hero da raiz', () => {
     expect(HOME_HERO_CONTENT.headline).toBe(
       'Somos um ecossistema de soluções inteligentes que reúne softwares analíticos para automação, segurança, gestão e eficiência operacional.',
     );
-    expect(HOME_HERO_CONTENT.subtitle).toBe(
-      'Nascemos no entendimento de que a automação, em geral, deixou de ser um luxo futurista, se tornando uma necessidade prática no cotidiano, gerando conforto, segurança, economia e valor ao seu patrimônio.',
-    );
+    expect(HOME_HERO_CONTENT.subtitle).toBeUndefined();
+    expect(HOME_HERO_CONTENT.trustNote).toBeUndefined();
     expect(HOME_HERO_CONTENT.primaryCta).toBeUndefined();
     expect(HOME_HERO_CONTENT.secondaryCta).toBeUndefined();
   });

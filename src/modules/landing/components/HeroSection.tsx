@@ -32,9 +32,11 @@ export function HeroSection({ content, backgroundVideoSrc }: HeroSectionProps) {
           <h1 className="text-3xl font-medium leading-tight tracking-tight sm:text-5xl" style={{ color: 'var(--ink-inverse)' }}>
             {content.headline}
           </h1>
-          <p className="max-w-[65ch] text-lg font-normal leading-relaxed" style={{ color: 'var(--ink-inverse-muted)' }}>
-            {content.subtitle}
-          </p>
+          {content.subtitle ? (
+            <p className="max-w-[65ch] text-lg font-normal leading-relaxed" style={{ color: 'var(--ink-inverse-muted)' }}>
+              {content.subtitle}
+            </p>
+          ) : null}
           {(content.primaryCta || content.secondaryCta) && (
             <div className="flex flex-wrap gap-4 pt-2">
               {content.primaryCta && (
@@ -49,12 +51,14 @@ export function HeroSection({ content, backgroundVideoSrc }: HeroSectionProps) {
               )}
             </div>
           )}
-          <div className="flex items-center gap-3 pt-1">
-            <span aria-hidden="true" className="inline-block h-px w-8 shrink-0" style={{ background: 'var(--gradient-brand-gold)' }} />
-            <p className="text-sm font-normal" style={{ color: 'var(--ink-inverse-muted)' }}>
-              {content.trustNote}
-            </p>
-          </div>
+          {content.trustNote ? (
+            <div className="flex items-center gap-3 pt-1">
+              <span aria-hidden="true" className="inline-block h-px w-8 shrink-0" style={{ background: 'var(--gradient-brand-gold)' }} />
+              <p className="text-sm font-normal" style={{ color: 'var(--ink-inverse-muted)' }}>
+                {content.trustNote}
+              </p>
+            </div>
+          ) : null}
         </div>
       </Container>
     </Section>

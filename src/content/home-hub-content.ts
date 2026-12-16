@@ -11,9 +11,6 @@ export const HOME_HERO_CONTENT: HeroContent = {
   eyebrow: 'Ecossistema de tecnologia e automação',
   headline:
     'Somos um ecossistema de soluções inteligentes que reúne softwares analíticos para automação, segurança, gestão e eficiência operacional.',
-  subtitle:
-    'Nascemos no entendimento de que a automação, em geral, deixou de ser um luxo futurista, se tornando uma necessidade prática no cotidiano, gerando conforto, segurança, economia e valor ao seu patrimônio.',
-  trustNote: 'Identidade institucional conectando Clientes, Parceiros, Soluções e Equipamentos',
 };
 
 export const ROLE_COMPARISON_ROWS: readonly CatalogTableRow[] = [
