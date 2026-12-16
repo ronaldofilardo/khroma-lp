@@ -35,9 +35,10 @@ export function HardwareFilingDeckSection({ id, title, subtitle, entries }: Hard
           </div>
 
           <div className="mt-8 grid items-start gap-8 lg:min-h-[480px] lg:grid-cols-12">
-            <div className="flex items-end lg:col-span-7 lg:min-h-[440px]">
+            <div className="flex min-h-[160px] items-end sm:min-h-[220px] lg:col-span-7 lg:min-h-[440px]">
               <p className="inline-flex rounded-full border border-white/20 bg-black/65 px-3.5 py-1.5 text-xs backdrop-blur-sm" style={{ color: 'var(--ink-inverse-muted)' }}>
-                Passe o cursor sobre uma ficha para ver detalhes
+                <span className="lg:hidden">Toque em uma ficha para ver detalhes</span>
+                <span className="hidden lg:inline">Passe o cursor sobre uma ficha para ver detalhes</span>
               </p>
             </div>
 
@@ -45,7 +46,7 @@ export function HardwareFilingDeckSection({ id, title, subtitle, entries }: Hard
               {entries.map((entry, index) => {
                 const isActive = index === activeIndex;
                 const stateStyle = isActive
-                  ? '-translate-x-2 scale-[1.02] border-[var(--brand-violet)] bg-[rgba(10,9,18,0.62)] backdrop-blur-[3px]'
+                  ? 'scale-[1.01] border-[var(--brand-violet)] bg-[rgba(10,9,18,0.62)] backdrop-blur-[3px] lg:-translate-x-2 lg:scale-[1.02]'
                   : 'border-white/20 bg-[rgba(10,9,18,0.44)] backdrop-blur-[2px] hover:border-[var(--brand-lilac)]';
                 return (
                   <article

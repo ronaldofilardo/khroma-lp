@@ -21,6 +21,7 @@ const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   colorScheme: 'dark',
   themeColor: '#000000',
 };
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link rel="describedby" href="/llms.txt" />
       </head>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col overflow-x-clip">
         <SmoothScrollProvider />
         <a
           href="#conteudo-principal"

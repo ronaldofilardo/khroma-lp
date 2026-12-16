@@ -53,7 +53,7 @@ export function TrustAuthoritySection({ title, pillars }: TrustAuthoritySectionP
             </div>
           </div>
 
-          <div className="relative flex min-h-[360px] flex-col justify-between overflow-hidden p-8" style={PANEL_FRAME_STYLE}>
+          <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden p-5 sm:min-h-[360px] sm:p-8" style={PANEL_FRAME_STYLE}>
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <Image src="/images/khroma-security-3d.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="khroma-fins-bg object-cover opacity-80" />
               <div

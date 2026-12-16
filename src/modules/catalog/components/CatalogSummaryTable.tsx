@@ -34,7 +34,23 @@ export function CatalogSummaryTable({
               {subtitle}
             </p>
           </div>
-          <div className="overflow-x-auto border" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--radius-md)' }}>
+          <div className="space-y-3 md:hidden">
+            {rows.map((row) => (
+              <article
+                key={row.code}
+                className="space-y-2.5 border p-4"
+                style={{ backgroundColor: 'var(--surface-card)', borderColor: 'var(--border-subtle)', borderRadius: 'var(--radius-md)' }}
+              >
+                <span className="inline-block font-mono text-xs font-semibold" style={{ color: 'var(--ink-accent)' }}>{row.code}</span>
+                <h3 className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>{row.name}</h3>
+                <dl className="space-y-1.5 border-t pt-2 text-xs" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div><dt className="font-medium" style={{ color: 'var(--brand-gold)' }}>{headers[2]}</dt><dd className="mt-0.5 text-sm" style={{ color: 'var(--ink-secondary)' }}>{row.primaryColumn}</dd></div>
+                  <div><dt className="font-medium" style={{ color: 'var(--ink-accent)' }}>{headers[3]}</dt><dd className="mt-0.5 text-sm" style={{ color: 'var(--ink-secondary)' }}>{row.secondaryColumn}</dd></div>
+                </dl>
+              </article>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto border md:block" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--radius-md)' }}>
             <table className="w-full border-collapse text-left text-sm" style={{ backgroundColor: 'var(--surface-card)' }}>
               <thead
                 className="border-b"

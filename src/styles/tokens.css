@@ -37,8 +37,8 @@
 
   --font-sans: var(--font-brand-sans), 'Segoe UI', system-ui, -apple-system, sans-serif;
 
-  --space-section-y: clamp(4.25rem, 7vw, 6.5rem);
-  --space-container-x: 1.5rem;
+  --space-section-y: clamp(2.75rem, 6vw, 6rem);
+  --space-container-x: clamp(1rem, 4vw, 1.5rem);
   --container-max: 72rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.75rem;

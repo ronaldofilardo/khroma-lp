@@ -36,11 +36,14 @@ export function ContextualContactBar() {
   const contactTarget = resolveContactTarget(pathname);
 
   return (
-    <div aria-label="Atalho permanente de contato" className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2">
+    <div
+      aria-label="Atalho permanente de contato"
+      className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-[max(0.75rem,env(safe-area-inset-right))] z-30 flex flex-col items-end gap-2"
+    >
       <BackToTopButton />
       <Link
         href={contactTarget.href}
-        className="group inline-flex min-h-[44px] cursor-pointer items-center justify-center px-6 py-2.5 text-center text-sm font-semibold transition-transform hover:opacity-95 active:scale-[0.98]"
+        className="group inline-flex min-h-[44px] cursor-pointer items-center justify-center px-4 py-2.5 text-center text-xs font-semibold transition-transform hover:opacity-95 active:scale-[0.98] sm:px-6 sm:text-sm"
         style={{
           backgroundColor: 'var(--surface-obsidian)',
           color: 'var(--ink-inverse)',

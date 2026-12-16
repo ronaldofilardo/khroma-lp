@@ -13,7 +13,7 @@ export function SiteHeader() {
       }}
     >
       <Container>
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 lg:flex-nowrap lg:py-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 py-2 sm:gap-x-4 lg:flex-nowrap lg:py-3">
           <Link
             href="/"
             className="order-1 inline-flex min-h-[44px] shrink-0 cursor-pointer items-center"

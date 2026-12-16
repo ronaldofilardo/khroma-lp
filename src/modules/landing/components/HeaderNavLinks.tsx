@@ -21,7 +21,7 @@ export function HeaderNavLinks() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="order-3 flex w-full flex-nowrap items-center gap-4 overflow-x-auto pb-1 text-sm font-normal sm:gap-6 lg:order-2 lg:w-auto lg:overflow-visible lg:pb-0"
+      className="khroma-no-scrollbar order-3 -mx-1 flex w-full snap-x flex-nowrap items-center gap-4 overflow-x-auto px-1 pb-1 text-sm font-normal sm:gap-6 lg:order-2 lg:mx-0 lg:w-auto lg:overflow-visible lg:px-0 lg:pb-0"
     >
       {HEADER_NAV_LINKS.map((navLink) => {
         const isActive = isRouteActive(pathname, navLink.href);
@@ -30,7 +30,7 @@ export function HeaderNavLinks() {
             key={navLink.href}
             href={navLink.href}
             aria-current={isActive ? 'page' : undefined}
-            className="inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap border-b px-1 transition-colors hover:text-white"
+            className="inline-flex min-h-[44px] snap-start cursor-pointer items-center whitespace-nowrap border-b px-1 transition-colors hover:text-white"
             style={{
               color: isActive ? 'var(--ink-inverse)' : 'var(--ink-inverse-muted)',
               borderColor: isActive ? 'var(--brand-gold)' : 'transparent',

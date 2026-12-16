@@ -16,7 +16,7 @@ export function HowItWorksSection({ id, content }: HowItWorksSectionProps) {
       <Container>
         <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
           <div
-            className="relative flex min-h-[360px] flex-col justify-between overflow-hidden p-8"
+            className="relative flex min-h-[260px] flex-col justify-between overflow-hidden p-5 sm:min-h-[360px] sm:p-8"
             style={{
               backgroundColor: 'var(--surface-obsidian)',
               border: 'var(--border-frame) solid var(--border-obsidian)',
@@ -60,7 +60,7 @@ export function HowItWorksSection({ id, content }: HowItWorksSectionProps) {
               borderRadius: 'var(--radius-md)',
             }}
           >
-            <div className="flex items-center justify-between px-7 pb-5">
+            <div className="flex items-center justify-between px-5 pb-4 sm:px-7 sm:pb-5">
               <span className="text-xs font-normal uppercase tracking-[0.16em]" style={{ color: 'var(--brand-gold)' }}>
                 JORNADA OPERACIONAL &gt;&gt;
               </span>

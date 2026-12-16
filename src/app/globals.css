@@ -195,6 +195,36 @@ summary:focus-visible {
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
+.khroma-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.khroma-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .khroma-hover-marquee-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .khroma-hover-marquee-track {
+    animation: none;
+  }
+
+  .khroma-hover-marquee-viewport .khroma-marquee-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  [data-marquee-clone='true'] {
+    display: none;
+  }
+}
+
 .khroma-card-interactive {
   border: var(--border-frame) solid var(--border-subtle);
   transition: border-color var(--motion-duration-fast) var(--motion-ease-out);

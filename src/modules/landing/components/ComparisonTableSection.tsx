@@ -20,8 +20,27 @@ export function ComparisonTableSection({ id, tableContent, cta }: ComparisonTabl
               {tableContent.subtitle}
             </p>
           </div>
+          <div className="space-y-3 md:hidden">
+            {tableContent.rows.map((row) => (
+              <article
+                key={row.criterion}
+                className="space-y-2.5 border p-4"
+                style={{ backgroundColor: 'var(--surface-card)', borderColor: 'var(--border-subtle)', borderRadius: 'var(--radius-md)' }}
+              >
+                <h3 className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>{row.criterion}</h3>
+                <div className="space-y-0.5 text-xs">
+                  <p className="font-medium" style={{ color: 'var(--ink-secondary)' }}>{tableContent.headers[1]}</p>
+                  <p className="text-sm" style={{ color: 'var(--ink-secondary)' }}>{row.traditional}</p>
+                </div>
+                <div className="space-y-0.5 rounded-md p-2.5 text-xs" style={{ backgroundColor: 'var(--surface-muted)' }}>
+                  <p className="font-semibold" style={{ color: 'var(--ink-accent)' }}>{tableContent.headers[2]}</p>
+                  <p className="text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>{row.khroma}</p>
+                </div>
+              </article>
+            ))}
+          </div>
           <div
-            className="overflow-x-auto"
+            className="hidden overflow-x-auto md:block"
             style={{
               backgroundColor: 'var(--surface-card)',
               border: 'var(--border-frame) solid var(--border-subtle)',

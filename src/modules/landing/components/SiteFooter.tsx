@@ -26,7 +26,7 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="border-t py-12 pb-24 text-sm sm:pb-14"
+      className="border-t py-12 pb-[calc(6.5rem+env(safe-area-inset-bottom))] text-sm sm:pb-14"
       style={{
         backgroundColor: 'var(--surface-obsidian)',
         borderColor: 'var(--border-obsidian)',
@@ -48,7 +48,7 @@ export function SiteFooter() {
               <Link
                 key={footerLink.href}
                 href={footerLink.href}
-                className="transition-colors hover:text-white"
+                className="inline-flex min-h-[40px] items-center py-1 transition-colors hover:text-white"
                 style={{ transitionDuration: 'var(--motion-duration-fast)' }}
               >
                 {footerLink.label}

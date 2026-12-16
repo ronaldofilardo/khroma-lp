@@ -15,11 +15,12 @@ export function HardwareShowcaseSection() {
                 Linhas de produtos físicos KHROMA Indústria
               </h2>
               <span className="text-xs uppercase tracking-[0.16em]" style={{ color: 'var(--ink-accent)' }}>
-                Passe o cursor para rolar
+                <span className="sm:hidden">Deslize para explorar</span>
+                <span className="hidden sm:inline">Passe o cursor para rolar</span>
               </span>
             </div>
             <div
-              className="khroma-hover-marquee-viewport overflow-hidden border border-white/15 bg-[#09080f] py-5"
+              className="khroma-hover-marquee-viewport khroma-no-scrollbar overflow-hidden border border-white/15 bg-[#09080f] py-5"
               style={{ borderRadius: 'var(--radius-md)' }}
             >
               <div className="khroma-marquee-mask">
@@ -29,7 +30,8 @@ export function HardwareShowcaseSection() {
                       <article
                         key={`${copyIndex}-${groupEntry.title}`}
                         aria-hidden={copyIndex === 1 || undefined}
-                        className="w-[280px] shrink-0 border p-4 sm:w-[310px]"
+                        data-marquee-clone={copyIndex === 1 ? 'true' : undefined}
+                        className="w-[280px] shrink-0 snap-start border p-4 sm:w-[310px]"
                         style={{
                           backgroundColor: 'var(--surface-card)',
                           borderColor: 'var(--border-subtle)',
