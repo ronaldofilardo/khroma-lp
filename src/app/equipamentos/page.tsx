@@ -5,8 +5,8 @@ import {
 } from '@/content/hardware-catalog-content';
 import { KNOWLEDGE_TEASERS } from '@/content/knowledge-teasers-content';
 import { Container, Section } from '@/design-system';
-import { CatalogGridSection } from '@/modules/catalog/components/CatalogGridSection';
 import { HardwareCompatibilitySection } from '@/modules/catalog/components/HardwareCompatibilitySection';
+import { HardwareFilingDeckSection } from '@/modules/catalog/components/HardwareFilingDeckSection';
 import { HardwareModelsSection } from '@/modules/catalog/components/HardwareModelsSection';
 import { HardwareShowcaseSection } from '@/modules/catalog/components/HardwareShowcaseSection';
 import { KnowledgeTeaserSection } from '@/modules/landing/components/KnowledgeTeaserSection';
@@ -71,11 +71,10 @@ export default function HardwareCatalogPage() {
         </Container>
       </Section>
 
-      <CatalogGridSection
+      <HardwareFilingDeckSection
         id="equipamentos-industria"
         title="Equipamentos comercializados e fornecidos pela KHROMA"
         subtitle="Todos os equipamentos operam em comercialização, locação e comodato — com exceção do Chip 4G, exclusivo em locação e comodato."
-        tone="muted"
         entries={HARDWARE_CATALOG_ENTRIES.map((entry) => {
           const isRestrictedModel = entry.commercialModels.length < 3;
           return {

@@ -10,33 +10,48 @@ export function HardwareShowcaseSection() {
       <Section id="grupos-industria" ariaLabel="Grupos de equipamentos KHROMA Indústria">
         <Container>
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
-              Linhas de produtos físicos KHROMA Indústria
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {HARDWARE_PDF_GROUPS.map((groupEntry) => (
-                <article
-                  key={groupEntry.title}
-                  className="border p-4"
-                  style={{
-                    backgroundColor: 'var(--surface-card)',
-                    borderColor: 'var(--border-subtle)',
-                    borderRadius: 'var(--radius-md)',
-                  }}
-                >
-                  <h3 className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                    {groupEntry.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                    {groupEntry.description}
-                  </p>
-                  {groupEntry.hasPendingSpecs ? (
-                    <p className="mt-2 text-xs font-medium" style={{ color: 'var(--ink-accent)' }} data-nosnippet>
-                      Novas estruturas: [ a preencher ]
-                    </p>
-                  ) : null}
-                </article>
-              ))}
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+                Linhas de produtos físicos KHROMA Indústria
+              </h2>
+              <span className="text-xs uppercase tracking-[0.16em]" style={{ color: 'var(--ink-accent)' }}>
+                Passe o cursor para rolar
+              </span>
+            </div>
+            <div
+              className="khroma-hover-marquee-viewport overflow-hidden border border-white/15 bg-[#09080f] py-5"
+              style={{ borderRadius: 'var(--radius-md)' }}
+            >
+              <div className="khroma-marquee-mask">
+                <div className="khroma-hover-marquee-track flex gap-4 px-4">
+                  {[0, 1].map((copyIndex) =>
+                    HARDWARE_PDF_GROUPS.map((groupEntry) => (
+                      <article
+                        key={`${copyIndex}-${groupEntry.title}`}
+                        aria-hidden={copyIndex === 1 || undefined}
+                        className="w-[280px] shrink-0 border p-4 sm:w-[310px]"
+                        style={{
+                          backgroundColor: 'var(--surface-card)',
+                          borderColor: 'var(--border-subtle)',
+                          borderRadius: 'var(--radius-md)',
+                        }}
+                      >
+                        <h3 className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                          {groupEntry.title}
+                        </h3>
+                        <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                          {groupEntry.description}
+                        </p>
+                        {groupEntry.hasPendingSpecs ? (
+                          <p className="mt-2 text-xs font-medium" style={{ color: 'var(--ink-accent)' }} data-nosnippet>
+                            Novas estruturas: [ a preencher ]
+                          </p>
+                        ) : null}
+                      </article>
+                    )),
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </Container>
