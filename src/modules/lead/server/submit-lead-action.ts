@@ -9,7 +9,7 @@ import {
   leadSubmissionSchema,
   type LeadSubmissionRawInput,
 } from '../domain/lead-schema-rules';
-import { sendLeadToCrm } from './crm-ingest-client';
+import { deliverLead } from './lead-delivery-dispatcher';
 import { checkIpRateLimit } from './rate-limiter';
 
 export type SubmitLeadActionResult =
@@ -46,6 +46,7 @@ export async function submitLeadAction(
   rawSubmission: LeadSubmissionRawInput,
 ): Promise<SubmitLeadActionResult> {
   if (isHoneypotTriggered(rawSubmission.companyWebsite)) {
+    console.warn('[lead-action] honeypot_triggered');
     return {
       status: 'success',
       message: 'Solicitação recebida com sucesso. Nossa equipe entrará em contato.',
@@ -71,9 +72,9 @@ export async function submitLeadAction(
   }
 
   const crmPayload = buildCrmLeadPayload(parsed.data);
-  const crmOutcome = await sendLeadToCrm(crmPayload, clientIp);
-  if (!crmOutcome.ok) {
-    return { status: 'error', message: crmOutcome.message };
+  const deliveryOutcome = await deliverLead(parsed.data, crmPayload, clientIp);
+  if (!deliveryOutcome.ok) {
+    return { status: 'error', message: deliveryOutcome.message };
   }
 
   return {

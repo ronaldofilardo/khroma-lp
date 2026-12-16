@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const sendLeadToCrmMock = vi.fn();
+const deliverLeadMock = vi.fn();
 
 vi.mock('next/headers', () => ({
   headers: vi.fn().mockResolvedValue(new Headers({ 'x-forwarded-for': '198.51.100.7' })),
 }));
 
-vi.mock('./crm-ingest-client', () => ({
-  sendLeadToCrm: (...args: unknown[]) => sendLeadToCrmMock(...args),
+vi.mock('./lead-delivery-dispatcher', () => ({
+  deliverLead: (...args: unknown[]) => deliverLeadMock(...args),
 }));
 
 import { resetRateLimiter } from './rate-limiter';
@@ -27,8 +27,8 @@ const validSubmission = {
 describe('submit-lead-action', () => {
   beforeEach(() => {
     resetRateLimiter();
-    sendLeadToCrmMock.mockReset();
-    sendLeadToCrmMock.mockResolvedValue({ ok: true, correlationId: 'corr-1' });
+    deliverLeadMock.mockReset();
+    deliverLeadMock.mockResolvedValue({ ok: true, correlationId: 'corr-1' });
   });
 
   it('retorna erro de validacao sem chamar o CRM quando payload e invalido', async () => {
@@ -38,7 +38,7 @@ describe('submit-lead-action', () => {
     });
 
     expect(outcome.status).toBe('error');
-    expect(sendLeadToCrmMock).not.toHaveBeenCalled();
+    expect(deliverLeadMock).not.toHaveBeenCalled();
   });
 
   it('retorna sucesso silencioso sem enviar ao CRM quando honeypot e preenchido', async () => {
@@ -48,14 +48,17 @@ describe('submit-lead-action', () => {
     });
 
     expect(outcome.status).toBe('success');
-    expect(sendLeadToCrmMock).not.toHaveBeenCalled();
+    expect(deliverLeadMock).not.toHaveBeenCalled();
   });
 
   it('delega ao CRM com IP extraido quando validacao passa', async () => {
     const outcome = await submitLeadAction(validSubmission);
 
     expect(outcome.status).toBe('success');
-    expect(sendLeadToCrmMock).toHaveBeenCalledWith(
+    expect(deliverLeadMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: 'Roberto Almeida',
+      }),
       expect.objectContaining({
         origin: 'LANDING_EXTERNAL',
         name: 'Roberto Almeida',
@@ -74,6 +77,6 @@ describe('submit-lead-action', () => {
     const sixthAttempt = await submitLeadAction(validSubmission);
 
     expect(sixthAttempt.status).toBe('error');
-    expect(sendLeadToCrmMock).toHaveBeenCalledTimes(5);
+    expect(deliverLeadMock).toHaveBeenCalledTimes(5);
   });
 });

@@ -15,12 +15,19 @@ if (!fs.existsSync(bingFile) || fs.readFileSync(bingFile, 'utf8').includes('PEND
   failures.push('public/BingSiteAuth.xml ainda contem hash PENDENTE ou esta ausente.');
 }
 
+const deliveryMode =
+  process.env.LEAD_DELIVERY_MODE?.trim().toLowerCase() === 'email' ? 'email' : 'crm';
+
+const deliveryVars =
+  deliveryMode === 'email'
+    ? ['RESEND_API_KEY', 'LEAD_NOTIFY_EMAIL']
+    : ['KHROMA_CRM_URL', 'KHROMA_LEAD_INGESTION_SECRET'];
+
 const requiredVars = [
   'NEXT_PUBLIC_ORG_LEGAL_NAME',
   'NEXT_PUBLIC_ORG_TAX_ID',
   'NEXT_PUBLIC_ORG_DPO_EMAIL',
-  'KHROMA_CRM_URL',
-  'KHROMA_LEAD_INGESTION_SECRET',
+  ...deliveryVars,
 ];
 
 for (const envName of requiredVars) {

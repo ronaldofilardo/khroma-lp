@@ -32,7 +32,7 @@ export function LeadLgpdCheckbox({
           name="companyWebsite"
           type="text"
           tabIndex={-1}
-          autoComplete="off"
+          autoComplete="new-password"
           value={companyWebsite}
           onChange={(event) => onChange('companyWebsite', event.target.value)}
         />
