@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import type {
   ConsumerUnitType,
   LeadAudienceProfile,
@@ -27,14 +28,18 @@ export function LeadProfileSelect({
   consumerUnitType,
   onChange,
 }: LeadProfileSelectProps) {
+  const idPrefix = useId();
+  const partnerSelectId = `${idPrefix}-partner-profile`;
+  const consumerSelectId = `${idPrefix}-consumer-unit-type`;
+
   if (audienceProfile === 'PARTNER_B2B') {
     return (
       <div>
-        <label htmlFor="lead-partner-profile" className="block text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
+        <label htmlFor={partnerSelectId} className="block text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
           Perfil de atuação
         </label>
         <select
-          id="lead-partner-profile"
+          id={partnerSelectId}
           name="partnerProfile"
           value={partnerProfile}
           onChange={(event) => onChange('partnerProfile', event.target.value as PartnerInterestProfile)}
@@ -51,15 +56,15 @@ export function LeadProfileSelect({
 
   return (
     <div>
-      <label htmlFor="lead-consumer-unit-type" className="block text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
+      <label htmlFor={consumerSelectId} className="block text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
         Segmento de interesse (CPF ou CNPJ)
       </label>
       <select
-        id="lead-consumer-unit-type"
+        id={consumerSelectId}
         name="consumerUnitType"
         value={consumerUnitType}
         onChange={(event) => onChange('consumerUnitType', event.target.value as ConsumerUnitType)}
-        className="mt-1 w-full border px-3 py-2 text-base"
+        className="mt-1.5 min-h-[44px] w-full cursor-pointer px-3.5 py-2.5 text-base"
         style={selectStyle}
       >
         <option value="CONDOMINIO">Condomínio (residencial ou empresarial)</option>

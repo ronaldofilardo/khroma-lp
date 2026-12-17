@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Entenda como a Custódia de Carteira protege Integradores e Clientes Finais caso um parceiro Master deixe a rede, sem recadastro nem interrupção."
 ---
 

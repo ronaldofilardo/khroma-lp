@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import type { LeadAudienceProfile, LeadFormVariant } from '../domain/lead-schema-rules';
 import type { LeadFormValues } from '../hooks/use-lead-form';
 import { LeadExtraFields } from './LeadExtraFields';
@@ -20,10 +21,11 @@ export function LeadFormFields({
   fieldErrors,
   onChange,
 }: LeadFormFieldsProps) {
+  const idPrefix = useId();
   return (
     <div className="space-y-4">
       <LeadTextField
-        id="lead-name"
+        id={`${idPrefix}-name`}
         name="name"
         label="Nome completo"
         type="text"
@@ -34,7 +36,7 @@ export function LeadFormFields({
       />
       <div className="grid gap-4 sm:grid-cols-2">
         <LeadTextField
-          id="lead-email"
+          id={`${idPrefix}-email`}
           name="email"
           label={audienceProfile === 'CONSUMER_CLIENT' ? 'E-mail' : 'E-mail profissional'}
           type="email"
@@ -44,7 +46,7 @@ export function LeadFormFields({
           onChange={(nextValue) => onChange('email', nextValue)}
         />
         <LeadTextField
-          id="lead-phone"
+          id={`${idPrefix}-phone`}
           name="phone"
           label="WhatsApp ou telefone com DDD"
           type="tel"

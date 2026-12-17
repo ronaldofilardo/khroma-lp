@@ -16,6 +16,7 @@ export function buildGestorJsonLdGraph(
 ) {
   const pageUrl = buildCanonicalUrl('/para-gestores');
   const webpageId = `${pageUrl}/#webpage`;
+  const breadcrumbId = `${pageUrl}/#breadcrumb`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -29,7 +30,7 @@ export function buildGestorJsonLdGraph(
         description:
           'Lidere carteira regional de integradores, opere Estoque de Distribuição e participe da apuração sem split bancário com custódia nativa.',
         inLanguage: SITE_CONFIG.locale,
-        mainEntityOfPage: { '@id': webpageId },
+        breadcrumb: { '@id': breadcrumbId },
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': ORGANIZATION_ID },
       },
@@ -39,9 +40,10 @@ export function buildGestorJsonLdGraph(
         name: 'Desenvolvimento regional de mercados e distribuição autorizada KHROMA',
         serviceType: 'Gestão comercial de rede B2B e distribuição regional de hardware',
         areaServed: 'BR',
+        mainEntityOfPage: { '@id': webpageId },
         provider: { '@id': ORGANIZATION_ID },
       },
-      buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
+      buildBreadcrumbNode(breadcrumbId, [
         { name: 'KHROMA & Co.', routePath: '/' },
         { name: 'Parceiros ORBITAL', routePath: '/parceiros' },
         { name: 'Para Master e Distribuidores', routePath: '/para-gestores' },
@@ -50,6 +52,7 @@ export function buildGestorJsonLdGraph(
       {
         '@type': 'FAQPage',
         '@id': `${pageUrl}/#faq-gestores`,
+        url: pageUrl,
         isPartOf: { '@id': webpageId },
         mainEntity: faqEntries.map((entry) => ({
           '@type': 'Question',

@@ -8,6 +8,7 @@ interface HowItWorksStepCardProps {
 export function HowItWorksStepCard({ step, totalSteps }: HowItWorksStepCardProps) {
   const stepIndex = Number.parseInt(step.stepNumber, 10) || 1;
   const progressPercent = Math.round((stepIndex / Math.max(totalSteps, 1)) * 100);
+  const formattedTotal = String(totalSteps).padStart(2, '0');
 
   return (
     <div
@@ -20,14 +21,11 @@ export function HowItWorksStepCard({ step, totalSteps }: HowItWorksStepCardProps
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span
-            className="text-xs font-normal uppercase tracking-[0.16em]"
-            style={{ color: 'var(--brand-lilac)' }}
-          >
-            ETAPA {step.stepNumber} &gt;&gt;
+          <span className="text-xs font-medium tracking-wide" style={{ color: 'var(--brand-lilac)' }}>
+            Etapa {step.stepNumber}
           </span>
           <span className="font-mono text-[11px]" style={{ color: 'var(--brand-gold)' }}>
-            {step.stepNumber}/0{totalSteps}
+            {step.stepNumber}/{formattedTotal}
           </span>
         </div>
         <div

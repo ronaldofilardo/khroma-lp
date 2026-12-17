@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Compare modelos tradicionais de compra avulsa e software puro com o ecossistema integrado KHROMA ONE, KHROMA Indústria e ORBITAL."
 ---
 

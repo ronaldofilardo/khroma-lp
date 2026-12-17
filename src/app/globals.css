@@ -5,7 +5,7 @@ html {
   background-color: var(--surface-canvas);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  scroll-behavior: smooth;
+  overflow-x: clip;
   scroll-padding-top: 6.5rem;
 }
 
@@ -28,6 +28,12 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-sans);
   font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }
 
 a:focus-visible,
@@ -60,6 +66,10 @@ summary:focus-visible {
     animation: none;
     width: 100%;
     flex-wrap: wrap;
+  }
+
+  [data-marquee-clone='true'] {
+    display: none;
   }
 }
 
@@ -173,7 +183,8 @@ summary:focus-visible {
 }
 
 .khroma-marquee-viewport:hover .khroma-marquee-track,
-.khroma-marquee-viewport:focus-within .khroma-marquee-track {
+.khroma-marquee-viewport:focus-within .khroma-marquee-track,
+.khroma-marquee-paused .khroma-marquee-track {
   animation-play-state: paused;
 }
 
@@ -205,16 +216,19 @@ summary:focus-visible {
 }
 
 @media (hover: none), (pointer: coarse) {
+  .khroma-marquee-viewport,
   .khroma-hover-marquee-viewport {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
   }
 
+  .khroma-marquee-track,
   .khroma-hover-marquee-track {
     animation: none;
   }
 
+  .khroma-marquee-viewport .khroma-marquee-mask,
   .khroma-hover-marquee-viewport .khroma-marquee-mask {
     mask-image: none;
     -webkit-mask-image: none;

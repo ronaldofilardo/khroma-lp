@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Conheça os controles LGPD do CRM KHROMA: criptografia AES-256-GCM, proteção Argon2id, auditoria append-only e isolamento entre gestão e mídia."
 ---
 

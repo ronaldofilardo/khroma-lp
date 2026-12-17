@@ -7,7 +7,7 @@ export function OrbitalRecurrenceSection() {
       <Container>
         <div className="space-y-8">
           <div className="space-y-3">
-            <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+            <h2 className="text-2xl font-medium tracking-tight" style={{ color: 'var(--ink-primary)' }}>
               Recorrência, CRM e convite à parceria
             </h2>
             <div className="flex flex-wrap gap-3">
@@ -42,7 +42,7 @@ export function OrbitalRecurrenceSection() {
             <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
               CRM · Parte da estrutura operacional
             </p>
-            <h3 className="mt-1 text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
+            <h3 className="mt-1 text-lg font-medium tracking-tight" style={{ color: 'var(--ink-primary)' }}>
               O CRM integra o pacote de parceria ORBITAL
             </h3>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>

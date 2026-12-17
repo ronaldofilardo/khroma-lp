@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Veja como funciona o licenciamento 1:1 sem saldo pré-pago no CRM KHROMA: 1ª licença cheia, acerto pró-rata na 2ª e recorrência mensal da 3ª em diante."
 ---
 

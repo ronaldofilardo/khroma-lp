@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import type { LeadFormVariant } from '../domain/lead-schema-rules';
 import type { LeadFormValues } from '../hooks/use-lead-form';
 import { LeadTextField } from './LeadTextField';
@@ -17,6 +18,7 @@ export function LeadContextFields({
   fieldErrors,
   onChange,
 }: LeadContextFieldsProps) {
+  const idPrefix = useId();
   if (formVariant === 'default') {
     return null;
   }
@@ -27,7 +29,7 @@ export function LeadContextFields({
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <LeadTextField
-          id="lead-organization"
+          id={`${idPrefix}-organization`}
           name="organizationName"
           label={isOrbital ? 'Empresa ou razão social' : 'Empresa ou condomínio (opcional)'}
           type="text"
@@ -38,7 +40,7 @@ export function LeadContextFields({
           onChange={(nextValue) => onChange('organizationName', nextValue)}
         />
         <LeadTextField
-          id="lead-city-state"
+          id={`${idPrefix}-city-state`}
           name="cityState"
           label="Cidade e estado"
           type="text"
@@ -53,7 +55,7 @@ export function LeadContextFields({
       {isOrbital ? (
         <div className="grid gap-4 sm:grid-cols-3">
           <LeadTextField
-            id="lead-tax-id"
+            id={`${idPrefix}-tax-id`}
             name="taxId"
             label="CPF ou CNPJ"
             type="text"
@@ -63,7 +65,7 @@ export function LeadContextFields({
             onChange={(nextValue) => onChange('taxId', nextValue)}
           />
           <LeadTextField
-            id="lead-target-region"
+            id={`${idPrefix}-target-region`}
             name="targetRegion"
             label="Região pretendida (opcional)"
             type="text"
@@ -74,7 +76,7 @@ export function LeadContextFields({
             onChange={(nextValue) => onChange('targetRegion', nextValue)}
           />
           <LeadTextField
-            id="lead-experience"
+            id={`${idPrefix}-experience`}
             name="experienceSummary"
             label="Experiência no setor (opcional)"
             type="text"

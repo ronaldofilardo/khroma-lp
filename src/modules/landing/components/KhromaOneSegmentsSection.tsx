@@ -8,7 +8,11 @@ const SEGMENT_ICONS: readonly CircleIconName[] = ['building', 'cpu', 'network', 
 export function KhromaOneSegmentsSection() {
   return (
     <Section id="segmentos-solucoes" tone="dark" reveal ariaLabel="Aplicações por segmento">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{ backgroundColor: 'var(--surface-obsidian)' }}
+      >
         <Image
           src="/images/khroma-one-neural-core.jpg"
           alt=""
@@ -25,9 +29,10 @@ export function KhromaOneSegmentsSection() {
               <article
                 key={segmentGroup.id}
                 id={segmentGroup.id}
-                className="border border-white/20 p-6 backdrop-blur-[2px] transition-colors duration-200 hover:border-[var(--brand-violet)]"
+                className="border p-6 backdrop-blur-[2px] transition-colors duration-200 hover:border-[var(--brand-violet)]"
                 style={{
-                  backgroundColor: 'rgba(10, 9, 16, 0.42)',
+                  backgroundColor: 'var(--surface-scrim-soft)',
+                  borderColor: 'var(--border-glass-strong)',
                   borderRadius: 'var(--radius-md)',
                 }}
               >
@@ -37,7 +42,7 @@ export function KhromaOneSegmentsSection() {
                     {segmentGroup.title}
                   </h2>
                 </div>
-                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed" style={{ color: 'rgba(255, 255, 255, 0.88)' }}>
+                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed" style={{ color: 'var(--ink-inverse-soft)' }}>
                   {segmentGroup.entries.map((solutionLabel) => (
                     <li key={solutionLabel}>{solutionLabel}</li>
                   ))}

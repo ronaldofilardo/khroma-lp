@@ -42,9 +42,16 @@ export function useLeadForm(
 
   function updateField<Key extends keyof LeadFormValues>(field: Key, value: LeadFormValues[Key]) {
     setValues((previous) => ({ ...previous, [field]: value }));
+    setFormState((previous) => {
+      if (!previous.fieldErrors[field]) return previous;
+      const nextErrors = { ...previous.fieldErrors };
+      delete nextErrors[field];
+      return { ...previous, fieldErrors: nextErrors };
+    });
   }
 
   async function handleFormSubmit() {
+    if (formState.status === 'loading') return;
     const succeeded = await runLeadSubmission(
       values,
       audienceProfile,

@@ -21,6 +21,7 @@ export function buildB2bJsonLdGraph(
 ) {
   const pageUrl = buildCanonicalUrl('/para-integradores');
   const webpageId = `${pageUrl}/#webpage`;
+  const breadcrumbId = `${pageUrl}/#breadcrumb`;
 
   const nodes: Record<string, unknown>[] = [
     buildOrganizationNode(),
@@ -33,11 +34,11 @@ export function buildB2bJsonLdGraph(
       description:
         'Implante soluções de portaria, vigilância e IA com equipamentos por comercialização, locação ou comodato, autonomia de preço e licenciamento 1:1.',
       inLanguage: SITE_CONFIG.locale,
-      mainEntityOfPage: { '@id': webpageId },
+      breadcrumb: { '@id': breadcrumbId },
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': ORGANIZATION_ID },
     },
-    buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
+    buildBreadcrumbNode(breadcrumbId, [
       { name: 'KHROMA & Co.', routePath: '/' },
       { name: 'Parceiros ORBITAL', routePath: '/parceiros' },
       { name: 'Para Integradores', routePath: '/para-integradores' },
@@ -60,6 +61,7 @@ export function buildB2bJsonLdGraph(
     nodes.push({
       '@type': 'FAQPage',
       '@id': `${pageUrl}/#faq-integradores`,
+      url: pageUrl,
       isPartOf: { '@id': webpageId },
       mainEntity: faqEntries.map((entry) => ({
         '@type': 'Question',

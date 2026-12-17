@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import type { FormEvent } from 'react';
 import type {
   LeadAudienceProfile,
@@ -25,6 +26,7 @@ export function LeadForm({
   submitLabel,
   trustNote,
 }: LeadFormProps) {
+  const formRef = useRef<HTMLFormElement | null>(null);
   const { values, formState, updateField, handleFormSubmit } = useLeadForm(
     audienceProfile,
     undefined,
@@ -33,6 +35,11 @@ export function LeadForm({
   );
   const isLoading = formState.status === 'loading';
 
+  useEffect(() => {
+    if (formState.status !== 'error' || Object.keys(formState.fieldErrors).length === 0) return;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [formState.status, formState.fieldErrors]);
+
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void handleFormSubmit();
@@ -40,6 +47,7 @@ export function LeadForm({
 
   return (
     <form
+      ref={formRef}
       onSubmit={onSubmit}
       noValidate
       className="space-y-5 p-6"

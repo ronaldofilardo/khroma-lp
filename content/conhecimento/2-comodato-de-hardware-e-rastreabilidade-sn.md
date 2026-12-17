@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Entenda os modelos comerciais da KHROMA Indústria (comercialização, locação e comodato B2B) e o rastreio unitário por número de série (S/N)."
 ---
 

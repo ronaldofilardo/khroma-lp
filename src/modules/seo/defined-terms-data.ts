@@ -1,3 +1,4 @@
+import { buildCanonicalUrl } from '@/lib/site-config';
 import { TERMSET_ID } from './graph-base-entities';
 
 export const DEFINED_TERMS = [
@@ -70,19 +71,19 @@ export const DEFINED_TERMS = [
 ] as const;
 
 export function buildDefinedTermSetNode() {
-  const termSetReference = {
+  const glossaryUrl = buildCanonicalUrl('/glossario');
+  return {
     '@type': 'DefinedTermSet',
     '@id': TERMSET_ID,
     name: 'Glossário Técnico KHROMA & Co.',
-  };
-
-  return {
-    ...termSetReference,
+    url: glossaryUrl,
     hasDefinedTerm: DEFINED_TERMS.map((term) => ({
       '@type': 'DefinedTerm',
+      '@id': `${glossaryUrl}#${term.id}`,
+      url: `${glossaryUrl}#${term.id}`,
       name: term.name,
       description: term.description,
-      inDefinedTermSet: termSetReference,
+      inDefinedTermSet: { '@id': TERMSET_ID },
     })),
   };
 }

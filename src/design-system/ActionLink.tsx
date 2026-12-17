@@ -10,6 +10,7 @@ interface ActionLinkProps {
   variant?: ActionVariant;
   surface?: ActionSurface;
   magnetic?: boolean;
+  ariaLabel?: string;
   children: ReactNode;
 }
 
@@ -34,12 +35,14 @@ export function ActionLink({
   variant = 'primary',
   surface = 'light',
   magnetic = false,
+  ariaLabel,
   children,
 }: ActionLinkProps) {
   const palette = resolveActionColors(variant, surface);
   const linkElement = (
     <Link
       href={href}
+      aria-label={ariaLabel}
       className="group inline-flex min-h-[44px] cursor-pointer items-center justify-center px-6 py-2.5 text-center text-sm font-semibold transition-transform hover:opacity-95 active:scale-[0.98]"
       style={{
         background: palette.background,

@@ -15,7 +15,7 @@ const SECTION_STYLE_BY_TONE: Record<SectionTone, { background: string; color: st
   default: { background: 'var(--surface-canvas)', color: 'var(--ink-primary)' },
   muted: { background: 'var(--surface-muted)', color: 'var(--ink-primary)' },
   dark: { background: 'var(--surface-obsidian)', color: 'var(--ink-inverse)' },
-  gradient: { background: 'var(--gradient-brand-purple)', color: 'var(--ink-primary)' },
+  gradient: { background: 'var(--gradient-brand-purple)', color: 'var(--ink-on-gradient)' },
 };
 
 export function Section({ id, tone = 'default', ariaLabel, reveal = false, children }: SectionProps) {
@@ -25,7 +25,7 @@ export function Section({ id, tone = 'default', ariaLabel, reveal = false, child
     <section
       id={id}
       aria-label={ariaLabel}
-      className="relative overflow-hidden"
+      className="relative overflow-x-clip"
       style={{
         background: toneStyle.background,
         color: toneStyle.color,

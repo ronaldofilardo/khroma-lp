@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Explore os serviços KHROMA ONE e códigos KMS: Portaria Inteligente, Vigilância Colaborativa, LPR, Biometria Facial, Mapa de Calor e Perímetro."
 ---
 

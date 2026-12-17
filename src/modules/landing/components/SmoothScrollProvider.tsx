@@ -1,17 +1,19 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ReactLenis, useLenis } from 'lenis/react';
-
-const LENIS_OPTIONS = {
-  lerp: 0.09,
-  smoothWheel: true,
-  anchors: { offset: -88 },
-  respectReducedMotion: true,
-} as const;
 
 export function SmoothScrollProvider() {
   const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const [anchorOffset, setAnchorOffset] = useState(-112);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 1024px)');
+    const syncOffset = () => setAnchorOffset(mediaQuery.matches ? -88 : -112);
+    syncOffset();
+    mediaQuery.addEventListener('change', syncOffset);
+    return () => mediaQuery.removeEventListener('change', syncOffset);
+  }, []);
 
   useLenis(({ progress }) => {
     const bar = progressBarRef.current;
@@ -21,7 +23,15 @@ export function SmoothScrollProvider() {
 
   return (
     <>
-      <ReactLenis root options={LENIS_OPTIONS} />
+      <ReactLenis
+        root
+        options={{
+          lerp: 0.09,
+          smoothWheel: true,
+          anchors: { offset: anchorOffset },
+          respectReducedMotion: true,
+        }}
+      />
       <div
         ref={progressBarRef}
         aria-hidden="true"

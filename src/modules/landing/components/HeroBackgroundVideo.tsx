@@ -4,9 +4,13 @@ import { useEffect, useRef } from 'react';
 
 interface HeroBackgroundVideoProps {
   src: string;
+  poster?: string;
 }
 
-export function HeroBackgroundVideo({ src }: HeroBackgroundVideoProps) {
+export function HeroBackgroundVideo({
+  src,
+  poster = '/images/khroma-one-neural-core.jpg',
+}: HeroBackgroundVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
@@ -38,13 +42,18 @@ export function HeroBackgroundVideo({ src }: HeroBackgroundVideoProps) {
 
     observer.observe(videoEl);
     return () => observer.disconnect();
-  }, []);
+  }, [src]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+      style={{ backgroundColor: 'var(--surface-obsidian)' }}
+    >
       <video
         ref={videoRef}
         src={src}
+        poster={poster}
         muted
         loop
         playsInline

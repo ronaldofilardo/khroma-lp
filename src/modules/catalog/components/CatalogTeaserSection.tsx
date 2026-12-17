@@ -27,7 +27,7 @@ export function CatalogTeaserSection({ audience = 'hub' }: CatalogTeaserSectionP
       <Container>
         <div className="space-y-8">
           <div className="max-w-3xl space-y-3">
-            <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
+            <h2 className="text-2xl font-medium tracking-tight sm:text-3xl" style={{ color: 'var(--ink-primary)' }}>
               {isConsumer
                 ? 'Soluções inteligentes e equipamentos para a sua operação'
                 : 'Portfólio completo: soluções especializadas e equipamentos'}

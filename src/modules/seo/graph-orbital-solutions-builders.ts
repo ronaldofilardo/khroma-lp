@@ -23,12 +23,18 @@ export function buildParceirosGraph() {
         name: 'CRM KHROMA (Pacote ORBITAL)',
         description: 'CRM integrante da estrutura operacional do pacote de parceria ORBITAL, sem oferta como produto isolado.',
         url: pageUrl,
+        mainEntityOfPage: { '@id': `${pageUrl}/#webpage` },
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         featureList: [...ORBITAL_CRM_FEATURES],
         offers: {
           '@type': 'Offer',
           description: 'Cobrança recorrente mensal conforme as licenças ativas, definida na proposta comercial do pacote ORBITAL.',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            priceCurrency: 'BRL',
+            description: 'Cobrança recorrente mensal conforme licenças ativas no pacote ORBITAL.',
+          },
         },
         publisher: { '@id': ORGANIZATION_ID },
       },

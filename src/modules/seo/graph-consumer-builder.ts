@@ -16,6 +16,7 @@ export function buildConsumerJsonLdGraph(
 ) {
   const pageUrl = buildCanonicalUrl('/para-clientes');
   const webpageId = `${pageUrl}/#webpage`;
+  const breadcrumbId = `${pageUrl}/#breadcrumb`;
 
   const nodes: Record<string, unknown>[] = [
     buildOrganizationNode(),
@@ -28,7 +29,7 @@ export function buildConsumerJsonLdGraph(
       description:
         'Atualize equipamentos pagando licença de uso mensal ao integrador regional e melhore vigilância, identificação, fluxo de pessoal e comportamento (CPF/CNPJ).',
       inLanguage: SITE_CONFIG.locale,
-      mainEntityOfPage: { '@id': webpageId },
+      breadcrumb: { '@id': breadcrumbId },
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': ORGANIZATION_ID },
     },
@@ -38,9 +39,10 @@ export function buildConsumerJsonLdGraph(
       name: 'Automação, vigilância e equipamentos por licença de uso mensal KHROMA',
       serviceType: 'Licença de uso mensal de equipamentos e serviços de segurança',
       areaServed: 'BR',
+      mainEntityOfPage: { '@id': webpageId },
       provider: { '@id': ORGANIZATION_ID },
     },
-    buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
+    buildBreadcrumbNode(breadcrumbId, [
       { name: 'KHROMA & Co.', routePath: '/' },
       { name: 'Clientes', routePath: '/para-clientes' },
     ]),
@@ -60,6 +62,7 @@ export function buildConsumerJsonLdGraph(
   nodes.push({
     '@type': 'FAQPage',
     '@id': `${pageUrl}/#faq-clientes`,
+    url: pageUrl,
     isPartOf: { '@id': webpageId },
     mainEntity: faqEntries.map((entry) => ({
       '@type': 'Question',

@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Conheça os equipamentos da KHROMA Indústria (totens, estruturas de monitoramento, câmeras e conectividade 4G) e seus modelos comerciais."
 ---
 

@@ -6,7 +6,7 @@ import {
 
 export const ORGANIZATION_ID = `${SITE_CONFIG.canonicalUrl}/#organization`;
 export const WEBSITE_ID = `${SITE_CONFIG.canonicalUrl}/#website`;
-export const TERMSET_ID = `${SITE_CONFIG.canonicalUrl}/#termset`;
+export const TERMSET_ID = `${SITE_CONFIG.canonicalUrl}/glossario/#termset`;
 
 export interface HowToStepInput {
   title: string;
@@ -29,6 +29,8 @@ export function buildOrganizationNode() {
     logo: {
       '@type': 'ImageObject',
       url: buildCanonicalUrl('/icon'),
+      width: 192,
+      height: 192,
     },
     areaServed: 'BR',
     ...buildOptionalOrganizationFields(),

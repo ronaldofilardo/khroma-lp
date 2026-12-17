@@ -4,6 +4,9 @@ import {
 } from '@/content/hardware-catalog-groups';
 import { Container, Section } from '@/design-system';
 
+const VIEWPORT_STYLE = { backgroundColor: 'var(--surface-panel-deep)', borderColor: 'var(--border-glass)', borderRadius: 'var(--radius-md)' } as const;
+const CARD_STYLE = { backgroundColor: 'var(--surface-card)', borderColor: 'var(--border-subtle)', borderRadius: 'var(--radius-md)' } as const;
+
 export function HardwareShowcaseSection() {
   return (
     <>
@@ -11,17 +14,19 @@ export function HardwareShowcaseSection() {
         <Container>
           <div className="space-y-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+              <h2 className="text-2xl font-medium tracking-tight" style={{ color: 'var(--ink-primary)' }}>
                 Linhas de produtos físicos KHROMA Indústria
               </h2>
-              <span className="text-xs uppercase tracking-[0.16em]" style={{ color: 'var(--ink-accent)' }}>
+              <span className="text-xs font-medium" style={{ color: 'var(--ink-accent)' }}>
                 <span className="sm:hidden">Deslize para explorar</span>
-                <span className="hidden sm:inline">Passe o cursor para rolar</span>
+                <span className="hidden sm:inline">Passe o cursor ou foque para rolar</span>
               </span>
             </div>
             <div
-              className="khroma-hover-marquee-viewport khroma-no-scrollbar overflow-hidden border border-white/15 bg-[#09080f] py-5"
-              style={{ borderRadius: 'var(--radius-md)' }}
+              tabIndex={0}
+              aria-label="Lista rolável de linhas de produtos"
+              className="khroma-hover-marquee-viewport khroma-no-scrollbar overflow-hidden border py-5"
+              style={VIEWPORT_STYLE}
             >
               <div className="khroma-marquee-mask">
                 <div className="khroma-hover-marquee-track flex gap-4 px-4">
@@ -32,11 +37,7 @@ export function HardwareShowcaseSection() {
                         aria-hidden={copyIndex === 1 || undefined}
                         data-marquee-clone={copyIndex === 1 ? 'true' : undefined}
                         className="w-[280px] shrink-0 snap-start border p-4 sm:w-[310px]"
-                        style={{
-                          backgroundColor: 'var(--surface-card)',
-                          borderColor: 'var(--border-subtle)',
-                          borderRadius: 'var(--radius-md)',
-                        }}
+                        style={CARD_STYLE}
                       >
                         <h3 className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
                           {groupEntry.title}
@@ -63,7 +64,7 @@ export function HardwareShowcaseSection() {
         <Container>
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <h2 className="text-2xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+              <h2 className="text-2xl font-medium tracking-tight" style={{ color: 'var(--ink-primary)' }}>
                 Documentação visual e especificações confirmadas
               </h2>
               <p className="text-sm" style={{ color: 'var(--ink-secondary)' }}>
@@ -72,15 +73,7 @@ export function HardwareShowcaseSection() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-nosnippet>
               {HARDWARE_SHOWCASE_ELEMENTS.map((elementEntry) => (
-                <div
-                  key={elementEntry.title}
-                  className="border border-dashed p-4"
-                  style={{
-                    backgroundColor: 'var(--surface-card)',
-                    borderColor: 'var(--border-subtle)',
-                    borderRadius: 'var(--radius-md)',
-                  }}
-                >
+                <div key={elementEntry.title} className="border border-dashed p-4" style={CARD_STYLE}>
                   <p className="text-xs font-semibold" style={{ color: 'var(--ink-accent)' }}>
                     {elementEntry.statusLabel}
                   </p>

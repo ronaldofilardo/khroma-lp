@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Passo a passo para credenciamento como parceiro Master ou Integrador no ecossistema ORBITAL da KHROMA & Co., triagem e início no CRM."
 ---
 

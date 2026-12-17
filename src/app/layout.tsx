@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link rel="describedby" href="/llms.txt" />
       </head>
-      <body className="flex min-h-screen flex-col overflow-x-clip">
+      <body className="flex min-h-[100dvh] flex-col overflow-x-clip">
         <SmoothScrollProvider />
         <a
           href="#conteudo-principal"

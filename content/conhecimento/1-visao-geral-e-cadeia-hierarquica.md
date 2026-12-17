@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Conheça o ecossistema KHROMA & Co., os papéis de Operadora, Master, Integrador e Cliente Final, e os fluxos operacionais na rede ORBITAL."
 ---
 

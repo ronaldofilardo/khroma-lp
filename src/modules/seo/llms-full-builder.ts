@@ -5,7 +5,9 @@ import {
   HARDWARE_CATALOG_ENTRIES,
   formatCommercialModelsLabel,
 } from '@/content/hardware-catalog-content';
+import { HOME_FAQ_ENTRIES } from '@/content/home-faq-content';
 import { ROLE_COMPARISON_ROWS } from '@/content/home-hub-content';
+import { KHROMA_ONE_SEGMENTS } from '@/content/khroma-one-solutions-content';
 import {
   CRM_BASE_PRODUCT,
   SERVICE_CATEGORIES,
@@ -38,6 +40,13 @@ function formatHardwareSection(): string {
   return `## Catálogo de Equipamentos KHROMA Indústria\n${lines.join('\n')}`;
 }
 
+function formatSolutionsSection(): string {
+  const groups = KHROMA_ONE_SEGMENTS.map(
+    (segmentGroup) => `### ${segmentGroup.title}\n${segmentGroup.entries.map((label) => `- ${label}`).join('\n')}`,
+  );
+  return `## Soluções KHROMA ONE (${buildCanonicalUrl('/solucoes')})\n${groups.join('\n\n')}`;
+}
+
 export function buildLlmsFullContent(): string {
   const rolesLines = ROLE_COMPARISON_ROWS.map((row) => `- **${row.code}:** ${row.name} — ${row.primaryColumn} (${row.secondaryColumn}).`);
   const glossaryLines = DEFINED_TERMS.map((term) => `- **${term.name}:** ${term.description}`);
@@ -50,8 +59,10 @@ export function buildLlmsFullContent(): string {
     `## Separação dos 3 Públicos na Rede KHROMA\n${rolesLines.join('\n')}`,
     `## Arquitetura de Dados e Política Comercial\n- **Isolamento de Mídia no CRM:** o CRM administrativo KHROMA (parte do pacote ORBITAL) não trafega, captura nem armazena fotos ou vídeos; processa apenas sinais lógicos (ONLINE, OFFLINE, ERROR, ACCESS_GRANTED) para liberar a operação aos parceiros.\n- **Serviços com Imagem e Vídeo:** portaria inteligente, vigilância colaborativa, LPR, biometria facial e analíticos operam com áudio, imagem e vídeo na camada operacional dos parceiros credenciados sob LGPD.\n- **Autonomia de Preços:** a KHROMA não expõe preços finais na Landing Page porque cada Integrador define livremente o valor repassado à sua carteira de clientes.\n- **Modelos Comerciais KHROMA Indústria:** equipamentos físicos operam em comercialização, locação ou comodato (24, 36 ou 48 meses para parceiros elegíveis) conforme cada equipamento.`,
     formatServicesSection(),
+    formatSolutionsSection(),
     formatHardwareSection(),
     `## Glossário Técnico (${buildCanonicalUrl('/glossario')})\n${glossaryLines.join('\n')}`,
+    formatFaqSection('Perguntas Frequentes — Ecossistema KHROMA & Co. (/)', HOME_FAQ_ENTRIES),
     formatFaqSection('Perguntas Frequentes — Master e Distribuidores (/para-gestores)', FAQ_GESTOR_ENTRIES),
     formatFaqSection('Perguntas Frequentes — Integradores (/para-integradores)', FAQ_B2B_ENTRIES),
     formatFaqSection('Perguntas Frequentes — Clientes Finais (/para-clientes)', FAQ_CONSUMER_ENTRIES),

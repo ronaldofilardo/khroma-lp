@@ -36,7 +36,7 @@ export function ContextualContactBar() {
   const contactTarget = resolveContactTarget(pathname);
 
   return (
-    <div
+    <aside
       aria-label="Atalho permanente de contato"
       className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-[max(0.75rem,env(safe-area-inset-right))] z-30 flex flex-col items-end gap-2"
     >
@@ -55,6 +55,6 @@ export function ContextualContactBar() {
       >
         <span>{contactTarget.label}</span>
       </Link>
-    </div>
+    </aside>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import Link from 'next/link';
 import type { LeadFormValues } from '../hooks/use-lead-form';
 
@@ -23,12 +24,17 @@ export function LeadLgpdCheckbox({
   lgpdError,
   onChange,
 }: LeadLgpdCheckboxProps) {
+  const idPrefix = useId();
+  const websiteId = `${idPrefix}-company-website`;
+  const lgpdId = `${idPrefix}-lgpd`;
+  const lgpdErrorId = `${idPrefix}-lgpd-error`;
+
   return (
     <>
       <div aria-hidden="true" className="sr-only">
-        <label htmlFor="lead-company-website">Site da empresa</label>
+        <label htmlFor={websiteId}>Site da empresa</label>
         <input
-          id="lead-company-website"
+          id={websiteId}
           name="companyWebsite"
           type="text"
           tabIndex={-1}
@@ -40,17 +46,17 @@ export function LeadLgpdCheckbox({
 
       <div className="flex items-start gap-3">
         <input
-          id="lead-lgpd"
+          id={lgpdId}
           name="lgpdAccepted"
           type="checkbox"
           checked={lgpdAccepted}
           onChange={(event) => onChange('lgpdAccepted', event.target.checked)}
           aria-invalid={Boolean(lgpdError)}
-          aria-describedby={lgpdError ? 'lead-lgpd-error' : undefined}
+          aria-describedby={lgpdError ? lgpdErrorId : undefined}
           className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer"
           style={{ accentColor: 'var(--surface-accent)' }}
         />
-        <label htmlFor="lead-lgpd" className="cursor-pointer text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+        <label htmlFor={lgpdId} className="cursor-pointer text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
           Concordo com o tratamento dos dados para contato comercial conforme a{' '}
           <Link href="/privacidade" className="underline" style={{ color: 'var(--ink-accent)' }}>
             Política de Privacidade
@@ -59,7 +65,7 @@ export function LeadLgpdCheckbox({
         </label>
       </div>
       {lgpdError ? (
-        <p id="lead-lgpd-error" role="alert" className="border px-3 py-2 text-xs font-medium" style={errorBannerStyle}>
+        <p id={lgpdErrorId} role="alert" className="border px-3 py-2 text-xs font-medium" style={errorBannerStyle}>
           {lgpdError}
         </p>
       ) : null}

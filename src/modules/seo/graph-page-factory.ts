@@ -17,6 +17,7 @@ export function buildGraphWithPage(
 ) {
   const pageUrl = buildCanonicalUrl(routePath);
   const webpageId = `${pageUrl}/#webpage`;
+  const breadcrumbId = `${pageUrl}/#breadcrumb`;
   const pageNode = {
     '@type': pageType,
     '@id': webpageId,
@@ -24,11 +25,11 @@ export function buildGraphWithPage(
     name,
     description,
     inLanguage: SITE_CONFIG.locale,
-    mainEntityOfPage: { '@id': webpageId },
+    breadcrumb: { '@id': breadcrumbId },
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORGANIZATION_ID },
   };
-  const crumbNode = buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
+  const crumbNode = buildBreadcrumbNode(breadcrumbId, [
     { name: 'KHROMA & Co.', routePath: '/' },
     { name: crumbLabel, routePath },
   ]);

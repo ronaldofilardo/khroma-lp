@@ -23,7 +23,6 @@ export function buildHomeHubGraph(faqEntries: readonly FaqEntry[] = []) {
         description:
           'Ecossistema de tecnologia que desenvolve soluções inteligentes, equipamentos e oportunidades de negócios para diferentes segmentos do mercado.',
         inLanguage: SITE_CONFIG.locale,
-        mainEntityOfPage: { '@id': webpageId },
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': ORGANIZATION_ID },
       },
@@ -32,6 +31,7 @@ export function buildHomeHubGraph(faqEntries: readonly FaqEntry[] = []) {
         ? [{
             '@type': 'FAQPage',
             '@id': `${SITE_CONFIG.canonicalUrl}/#faq-home`,
+            url: SITE_CONFIG.canonicalUrl,
             isPartOf: { '@id': webpageId },
             mainEntity: faqEntries.map((entry) => ({
               '@type': 'Question',

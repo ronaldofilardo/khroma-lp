@@ -19,15 +19,15 @@ export function HeroSection({ content, backgroundVideoSrc }: HeroSectionProps) {
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.9) 34%, rgba(0, 0, 0, 0.25) 72%, rgba(0, 0, 0, 0) 100%)',
+                'linear-gradient(90deg, var(--surface-obsidian) 0%, rgba(0, 0, 0, 0.9) 34%, rgba(0, 0, 0, 0.25) 72%, rgba(0, 0, 0, 0) 100%)',
             }}
           />
         </div>
       )}
       <Container>
         <div className="relative z-10 max-w-3xl space-y-6">
-          <p className="text-xs font-normal uppercase tracking-[0.18em]" style={{ color: 'var(--brand-gold)' }}>
-            {content.eyebrow} &gt;&gt;
+          <p className="text-xs font-medium tracking-wide" style={{ color: 'var(--brand-gold)' }}>
+            {content.eyebrow}
           </p>
           <h1 className="text-3xl font-medium leading-tight tracking-tight sm:text-5xl" style={{ color: 'var(--ink-inverse)' }}>
             {content.headline}

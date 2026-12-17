@@ -22,12 +22,20 @@ export function BusinessAreaCardItem({ areaEntry, showConnector }: BusinessAreaC
   return (
     <div className="relative flex flex-col">
       <article
-        className="group relative flex h-full flex-col justify-between border border-white/15 px-5 pb-6 pt-10 transition-colors duration-200 hover:border-[var(--brand-violet)]"
-        style={{ backgroundColor: '#09080f', borderRadius: 'var(--radius-md)' }}
+        className="group relative flex h-full flex-col justify-between border px-5 pb-6 pt-10 transition-colors duration-200 hover:border-[var(--brand-violet)]"
+        style={{
+          backgroundColor: 'var(--surface-panel-deep)',
+          borderColor: 'var(--border-glass)',
+          borderRadius: 'var(--radius-md)',
+        }}
       >
         <div
           aria-hidden="true"
-          className="absolute -top-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-xl border border-white/20 bg-[#0d0c16]"
+          className="absolute -top-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-xl border"
+          style={{
+            backgroundColor: 'var(--surface-panel-badge)',
+            borderColor: 'var(--border-glass-strong)',
+          }}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             {visualSpec.iconStrokes.map((segment, index) => (
@@ -71,7 +79,7 @@ export function BusinessAreaCardItem({ areaEntry, showConnector }: BusinessAreaC
         </div>
 
         <div className="mt-6 flex justify-center">
-          <ActionLink href={areaEntry.href} variant="secondary" surface="dark">
+          <ActionLink href={areaEntry.href} variant="secondary" surface="dark" ariaLabel={`Ver frente ${areaEntry.title}`}>
             Ver frente
           </ActionLink>
         </div>

@@ -53,7 +53,14 @@ export function buildHardwareGraph() {
         '@type': 'Offer',
         availability: 'https://schema.org/InStock',
         areaServed: 'BR',
-        businessFunction: 'http://purl.org/goodrelations/v1#Sell',
+        businessFunction: entry.commercialModels.includes('comercializacao')
+          ? 'http://purl.org/goodrelations/v1#Sell'
+          : 'http://purl.org/goodrelations/v1#LeaseOut',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          priceCurrency: 'BRL',
+          description: 'Valor definido sob proposta comercial via parceiro credenciado.',
+        },
       },
     },
   }));

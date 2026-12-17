@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Saiba como funciona a cobrança por cliente via Canal Próprio ou Gateway Asaas integrado no CRM KHROMA e a distribuição por apuração sem split bancário."
 ---
 

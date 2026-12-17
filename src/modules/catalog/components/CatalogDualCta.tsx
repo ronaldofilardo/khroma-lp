@@ -18,7 +18,7 @@ export function CatalogDualCta() {
               <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
                 Para Clientes Finais (CPF ou CNPJ)
               </p>
-              <h2 className="text-xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+              <h2 className="text-xl font-medium tracking-tight" style={{ color: 'var(--ink-primary)' }}>
                 Implante no condomínio, empresa, indústria ou residência
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
@@ -44,7 +44,7 @@ export function CatalogDualCta() {
               <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-accent)' }}>
                 Para Parceiros B2B
               </p>
-              <h2 className="text-xl font-bold" style={{ color: 'var(--ink-primary)' }}>
+              <h2 className="text-xl font-medium tracking-tight" style={{ color: 'var(--ink-primary)' }}>
                 Oferte na sua carteira ou opere uma carteira regional
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>

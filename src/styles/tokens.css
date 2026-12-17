@@ -3,15 +3,20 @@
   --surface-canvas: #000000;
   --surface-muted: #08080d;
   --surface-card: #111018;
+  --surface-panel-deep: #09080f;
+  --surface-panel-badge: #0d0c16;
+  --surface-scrim-soft: rgba(10, 9, 18, 0.44);
+  --surface-scrim-strong: rgba(10, 9, 18, 0.62);
   --surface-obsidian: #000000;
   --surface-obsidian-elevated: #0d0c12;
   --surface-accent: #7564cf;
-  --surface-accent-hover: #8776e0;
+  --surface-accent-hover: #5e4eb8;
 
   --ink-primary: #ffffff;
   --ink-secondary: #c4c1d4;
   --ink-inverse: #ffffff;
   --ink-inverse-muted: #c4c1d4;
+  --ink-inverse-soft: rgba(255, 255, 255, 0.88);
   --ink-on-gradient: #000000;
   --ink-accent: #ea84f2;
 
@@ -24,6 +29,8 @@
 
   --border-subtle: rgba(255, 255, 255, 0.14);
   --border-obsidian: rgba(255, 255, 255, 0.16);
+  --border-glass: rgba(255, 255, 255, 0.15);
+  --border-glass-strong: rgba(255, 255, 255, 0.2);
   --border-strong: #7564cf;
   --border-frame: 1px;
   --focus-ring: #ea84f2;
@@ -55,7 +62,7 @@
   --surface-accent-hover: #5e4eb8;
   --ink-primary: #000000;
   --ink-secondary: #3f3d4d;
-  --ink-accent: #7564cf;
+  --ink-accent: #5e4eb8;
   --border-subtle: #dad8e6;
   --focus-ring: #7564cf;
   --status-error-bg: #fef2f2;

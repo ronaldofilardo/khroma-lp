@@ -48,7 +48,7 @@ export function SiteFooter() {
               <Link
                 key={footerLink.href}
                 href={footerLink.href}
-                className="inline-flex min-h-[40px] items-center py-1 transition-colors hover:text-white"
+                className="inline-flex min-h-[44px] items-center py-1 transition-colors hover:text-white"
                 style={{ transitionDuration: 'var(--motion-duration-fast)' }}
               >
                 {footerLink.label}

@@ -34,12 +34,13 @@ export function buildKnowledgeHubGraph() {
 export function buildKnowledgeDocGraph(docMeta: KnowledgeDocGraphInput) {
   const pageUrl = buildCanonicalUrl(`/conhecimento/${docMeta.slug}`);
   const webpageId = `${pageUrl}/#webpage`;
+  const breadcrumbId = `${pageUrl}/#breadcrumb`;
   const dateFields = docMeta.dateModified
     ? { datePublished: docMeta.dateModified, dateModified: docMeta.dateModified }
     : {};
   const faqNodes = docMeta.faqs && docMeta.faqs.length > 0
     ? [{
-        '@type': 'FAQPage', '@id': `${pageUrl}/#faq`, isPartOf: { '@id': webpageId },
+        '@type': 'FAQPage', '@id': `${pageUrl}/#faq`, url: pageUrl, isPartOf: { '@id': webpageId },
         mainEntity: docMeta.faqs.map((entry) => ({
           '@type': 'Question', name: entry.question, acceptedAnswer: { '@type': 'Answer', text: entry.answer },
         })),
@@ -50,7 +51,7 @@ export function buildKnowledgeDocGraph(docMeta: KnowledgeDocGraphInput) {
     '@context': 'https://schema.org',
     '@graph': [
       buildOrganizationNode(), buildWebSiteNode(),
-      { '@type': 'WebPage', '@id': webpageId, url: pageUrl, name: docMeta.title, description: docMeta.description, inLanguage: SITE_CONFIG.locale, isPartOf: { '@id': WEBSITE_ID } },
+      { '@type': 'WebPage', '@id': webpageId, url: pageUrl, name: docMeta.title, description: docMeta.description, inLanguage: SITE_CONFIG.locale, breadcrumb: { '@id': breadcrumbId }, isPartOf: { '@id': WEBSITE_ID } },
       {
         '@type': 'TechArticle', '@id': `${pageUrl}/#techarticle`, headline: docMeta.title,
         description: docMeta.description, url: pageUrl, mainEntityOfPage: { '@id': webpageId },
@@ -58,7 +59,7 @@ export function buildKnowledgeDocGraph(docMeta: KnowledgeDocGraphInput) {
         isPartOf: { '@id': WEBSITE_ID }, author: { '@id': ORGANIZATION_ID }, publisher: { '@id': ORGANIZATION_ID },
       },
       ...faqNodes,
-      buildBreadcrumbNode(`${pageUrl}/#breadcrumb`, [
+      buildBreadcrumbNode(breadcrumbId, [
         { name: 'KHROMA & Co.', routePath: '/' },
         { name: 'Base de Conhecimento', routePath: '/conhecimento' },
         { name: docMeta.title, routePath: `/conhecimento/${docMeta.slug}` },

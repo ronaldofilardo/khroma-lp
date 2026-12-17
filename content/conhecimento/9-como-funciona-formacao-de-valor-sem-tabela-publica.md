@@ -1,5 +1,6 @@
 ---
 version: "2.0"
+dateModified: "2026-12-16"
 description: "Entenda por que a KHROMA não publica tabela de preços ao consumidor e como o Integrador define sua proposta comercial regional."
 ---
 
