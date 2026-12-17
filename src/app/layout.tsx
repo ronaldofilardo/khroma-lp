@@ -35,7 +35,11 @@ export const metadata: Metadata = {
   description:
     'Ecossistema KHROMA & Co.: soluções inteligentes KHROMA ONE, equipamentos KHROMA Indústria, rede de parceiros ORBITAL e atendimento a clientes.',
   icons: {
-    icon: [{ url: '/icon', sizes: '192x192', type: 'image/png' }],
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icon', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
     apple: '/icon',
   },
   verification:

@@ -39,8 +39,8 @@ export default function Icon() {
             cx={KHROMA_CORE_CIRCLE.cx}
             cy={KHROMA_CORE_CIRCLE.cy}
             r={KHROMA_CORE_CIRCLE.radius}
-            fill={BRAND_OG_PALETTE.obsidian}
-            stroke={BRAND_OG_PALETTE.canvas}
+            fill={BRAND_OG_PALETTE.canvas}
+            stroke={BRAND_OG_PALETTE.frameBorder}
             strokeWidth="2"
           />
         </svg>
